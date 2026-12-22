@@ -265,6 +265,9 @@ html[data-contraste="renforce"] {
 }
 html[data-contraste="renforce"] :is(input, textarea, select):not(:focus) { border-color: #000; border-width: 2px; }
 
+/* « ia » du nom, dans l'ambre de l'étoile du logo : 6:1 au moins sur le bandeau bleu nuit. */
+.nom-ia { color: #FBBF24; }
+
 /* Titre de partie précédé d'une barre bleue, comme sur les pages d'Inclus'IA. */
 .titre-barre { border-left: 0.25rem solid var(--color-accent); padding-left: 0.75rem; }
 

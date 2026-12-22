@@ -9,7 +9,7 @@ const {
   title,
   description = "Rendre une leçon accessible à toute la classe avec la conception universelle de l'apprentissage (CUA) et le PER, de la 1P à la 8P. L'application prépare les instructions à donner à l'IA.",
 } = Astro.props;
-const pageTitle = title ? `${title} - Accessibl-IA` : 'Accessibl-IA - Des leçons accessibles à toute la classe, de la 1P à la 8P';
+const pageTitle = title ? `${title} - Accessibilia` : 'Accessibilia - Rendre les apprentissages accessibles avec l’IA';
 const versionTest = import.meta.env.PUBLIC_VERSION_TEST === 'oui';
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -26,7 +26,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   <link rel="canonical" href={canonicalURL} />
   <link rel="icon" type="image/svg+xml" href={lien('favicon.svg')} />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Accessibl-IA" />
+  <meta property="og:site_name" content="Accessibilia" />
   <meta property="og:locale" content="fr_CH" />
   <meta property="og:title" content={pageTitle} />
   <meta property="og:description" content={description} />

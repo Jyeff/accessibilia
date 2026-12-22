@@ -1,4 +1,4 @@
-# Accessibl-IA
+# Accessibilia
 
 Prépare des instructions à copier dans une IA (Copilot, Euria) pour adapter une activité à l'école vaudoise, de la 1P à la 8P, avec le Plan d'études romand (PER). L'application indique aussi quels documents officiels joindre, et à quelles pages. Elle n'envoie rien et ne contient pas d'IA.
 

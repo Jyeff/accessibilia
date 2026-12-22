@@ -2,7 +2,7 @@
   "name": "accessibl-ia",
   "version": "0.1.0",
   "private": true,
-  "description": "Accessibl-IA - instructions pour l'IA, adaptées à l'école vaudoise (1P à 8P)",
+  "description": "Accessibilia - instructions pour l'IA, adaptées à l'école vaudoise (1P à 8P)",
   "type": "module",
   "scripts": {
     "dev": "astro dev",

@@ -174,10 +174,10 @@ export function htmlVersMarkdown(html) {
  * @returns {string}
  */
 export function documentMarkdown(html, opts) {
-  const titre = (opts && opts.titre ? String(opts.titre).trim() : '') || "Accessibl-IA";
+  const titre = (opts && opts.titre ? String(opts.titre).trim() : '') || "Accessibilia";
   const corps = sansTiretLong(htmlVersMarkdown(html));
   return `*${titre} · ${dateEnClair(opts && opts.date)}*\n\n${corps}\n\n---\n\n`
-    + "*Document préparé avec Accessibl-IA, à partir d'instructions confiées à une IA. "
+    + "*Document préparé avec Accessibilia, à partir d'instructions confiées à une IA. "
     + "À relire et à adapter avant de l'utiliser avec un élève.*\n";
 }
 
@@ -191,7 +191,7 @@ export function downloadMarkdown(html, filename, opts) {
   const blob = new Blob([documentMarkdown(html, opts)], { type: 'text/markdown;charset=utf-8' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = nomHorodate(filename || 'accessibl-ia-resultat.md');
+  a.download = nomHorodate(filename || 'accessibilia-resultat.md');
   a.click();
   URL.revokeObjectURL(a.href);
 }

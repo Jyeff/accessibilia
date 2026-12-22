@@ -1,7 +1,7 @@
 /**
  * Export de documents .doc accessibles (CUA / CAST 2018).
  *
- * Tous les documents générés par Accessibl-IA sont destinés aux élèves : on applique
+ * Tous les documents générés par Accessibilia sont destinés aux élèves : on applique
  * « à la lettre » les règles de lisibilité de la Conception Universelle de
  * l'Apprentissage - police sans empattement Arial, corps 14, interligne 1,5,
  * AUCUN italique (l'emphase passe en gras), alignement à gauche, contraste fort.
@@ -29,7 +29,7 @@ export function buildDocHtml(bodyHtml, title, opts) {
   var avecGabarit = !!(opts && opts.gabarit);
   if (avecGabarit) bodyHtml = habiller(bodyHtml, opts);
   bodyHtml = demathHtml(bodyHtml || '');   // LaTeX → texte lisible dans l'export
-  var safeTitle = title || "Accessibl-IA - Document";
+  var safeTitle = title || "Accessibilia - Document";
   var css = [
     '@page { margin: 2cm; }',
     'body { font-family: Arial, Verdana, Tahoma, sans-serif; font-size: 14pt; line-height: 1.5; text-align: left; color: #1A1A1A; }',
@@ -135,11 +135,11 @@ export function buildDocHtml(bodyHtml, title, opts) {
  * @param {string} [filename]
  */
 export function downloadDoc(bodyHtml, filename, opts) {
-  var html = buildDocHtml(bodyHtml, (opts && opts.titre) || "Accessibl-IA", opts);
+  var html = buildDocHtml(bodyHtml, (opts && opts.titre) || "Accessibilia", opts);
   var blob = new Blob([html], { type: 'application/msword' });
   var a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = nomHorodate(filename || 'accessibl-ia-document.doc');
+  a.download = nomHorodate(filename || 'accessibilia-document.doc');
   a.click();
   URL.revokeObjectURL(a.href);
 }
