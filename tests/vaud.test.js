@@ -10,6 +10,7 @@ import { saisieFinale, relireSaisie } from '../src/scripts/module-vaud.js';
 import { constats, partie } from '../src/scripts/constats.js';
 import { CHAMPS, EXEMPLES, CHOIX } from '../src/data/formulaires.js';
 import { ETAPES, PRINCIPES, CHOISIR, SUPPORT, PIEGES, SOURCES } from '../src/data/cua.js';
+import { MOYENS, moyenOfficiel } from '../src/data/moyens.js';
 import { MODULES } from '../src/data/modules.js';
 
 const slugs = MODULES.map((m) => m.slug);
@@ -66,6 +67,29 @@ describe('documents à joindre', () => {
       const connus = objectifsPour(a[0] + 'P', d).map((o) => o.code);
       for (const c of Object.keys(codes)) assert.ok(connus.includes(c), `${d} ${a} ${c}`);
     }
+  });
+  it('ajoute l’aide à la planification en mathématiques 1P-2P, sans la confondre avec les Balises', () => {
+    const p = (niveau, discipline, codes = []) => documentsAJoindre({ module: 'concevoir-seance', niveau, discipline, codes }).filter((x) => x.planification).map((x) => x.pages);
+    assert.deepEqual(p('1P', 'Mathématiques', ['MSN 12']), ['pages 1 à 2, 4']);
+    assert.deepEqual(p('2P', 'Mathématiques', ['MSN 15']), ['pages 1 à 2']);
+    assert.deepEqual(p('Classe multi-âges du cycle 1', 'Mathématiques'), ['pages 1 à 5']);
+    assert.deepEqual([p('3P', 'Mathématiques'), p('1P', 'Français')], [[], []]);
+    for (const m of slugs) for (const cadre of m === 'allophone' ? CHOIX.cadres : ['']) for (const niveau of ['1P', 'Classe multi-âges du cycle 1']) {
+      const t = assembler(m, saisieFinale(m, { ...CHAMPS[m], ...EXEMPLES[m], cadre, niveau, discipline: 'Mathématiques', codes: ['MSN 12'] }));
+      assert.equal(/pas le minimum attendu/.test(t), m !== 'amenager-evaluation', m);
+      assert.equal(/Balises :/.test(t), niveau !== '1P', m);
+      assert.ok(t.length < 8000, `${m} ${cadre} ${niveau} : ${t.length}`);
+    }
+  });
+  it('rappelle le moyen officiel de l’année, et interdit d’en citer le contenu de mémoire', () => {
+    assert.equal(moyenOfficiel('6P', 'Géographie'), 'Mon canton, un espace…');
+    assert.match(moyenOfficiel('3P', 'Français'), /romand ; Mes premiers pas/);
+    assert.match(moyenOfficiel('Classe multi-âges du cycle 2', 'Allemand'), /grüne Max.*Junior 8/);
+    for (const [n, d] of [['5P', 'Arts visuels'], ['5P', 'Éducation numérique'], ['', 'Français']]) assert.equal(moyenOfficiel(n, d), '');
+    for (const d of Object.keys(MOYENS)) assert.ok(DISCIPLINES.some((x) => x.nom === d), d);
+    for (const m of slugs) assert.equal(/Moyen officiel : [^\n]+de mémoire/.test(exemple(m)), m !== 'amenager-evaluation', m);
+    // Une discipline n'a jamais le moyen d'une autre année.
+    for (const l of Object.values(MOYENS)) for (const [a, b] of l) assert.ok(a <= b && a >= 1 && b <= 8);
   });
   it('les modules présentent les Balises comme un minimum, seulement quand il y en a', () => {
     for (const m of slugs) {

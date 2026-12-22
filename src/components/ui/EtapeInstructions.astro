@@ -42,6 +42,11 @@ const bloc = 'card rounded-lg p-4 space-y-3';
         <p class="text-xs text-[var(--color-text-secondary)]">Le PER est protégé (© CIIP). Son site ne précise pas s’il peut être déposé dans une IA : en cas de doute, recopiez dans vos mots l’attente visée, dans le champ prévu à l’étape 1.</p>
       </div>
     </template>
+    <div x-show="moyen" class="rounded-lg border border-[var(--color-border)] p-3 text-sm">
+      <p class="font-semibold text-[var(--color-text-primary)]">Moyen d’enseignement officiel <span x-text="anneeMoyens"></span></p>
+      <p x-text="moyen"></p>
+      <p class="text-[var(--color-text-secondary)]">Si vous partez d’une de ses activités, donnez à l’IA son titre et sa page, et décrivez-la dans vos mots à l’étape 1. L’IA ne connaît pas le contenu exact du moyen et risque de l’inventer. L’ouvrage est protégé : ne le déposez pas en entier.</p>
+    </div>
     <p x-show="!documents.length" class="text-sm text-[var(--color-text-secondary)]">Aucun cahier précis pour cette discipline. Choisissez une discipline du PER à l’étape 1 pour savoir lequel joindre.</p>
   </section>
 

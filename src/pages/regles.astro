@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { URL_CGE, URL_360, URL_ALLOPHONES, URL_FLS, URL_CUA, URL_PER, URL_CAHIERS } from '../data/documents.js';
+import { ANNEE_MOYENS } from '../data/moyens.js';
+import { URL_CGE, URL_360, URL_ALLOPHONES, URL_FLS, URL_CUA, URL_PER, URL_CAHIERS, URL_PLANIFICATION } from '../data/documents.js';
 const h2 = 'text-xl font-bold mt-8 mb-2';
 const ul = 'list-disc pl-5 space-y-1.5';
 ---
@@ -43,6 +44,8 @@ const ul = 'list-disc pl-5 space-y-1.5';
       <li><a href={URL_ALLOPHONES}>Élèves allophones dans l’école vaudoise</a></li>
       <li><a href={URL_FLS}>Référentiel français langue seconde</a>, cycles 1 à 3 (DGEO)</li>
       <li>Balises du PER (DGEO, octobre 2020) : le minimum attendu, année par année, en français, mathématiques et sciences de la 3P à la 8P, et en allemand de la 5P à la 8P. Un plancher pour repérer qui a besoin de plus d’appui, jamais le but de l’enseignement. Annoncées comme une version à l’essai en 2020-2021 : vérifiez qu’il n’en existe pas de plus récente. Nous n’avons pas trouvé de lien public.</li>
+      <li><a href={URL_PLANIFICATION}>Aide à la planification de mathématiques 1P-2P</a> (DGEO, année scolaire 2026-2027), sur le portail pédagogique vaudois : répartition sur l’année et activités du moyen romand. Ce n’est pas l’équivalent des Balises, qui ne couvrent pas ces deux années ici. Prenez l’édition de l’année en cours.</li>
+      <li>Liste des moyens d’enseignement officiels de la DGEO, année scolaire {ANNEE_MOYENS} : l’application rappelle le titre du moyen selon l’année et la discipline. Elle ne contient aucun extrait de ces ouvrages.</li>
     </ul>
   </article>
 </BaseLayout>

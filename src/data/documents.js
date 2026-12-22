@@ -67,6 +67,29 @@ function balisesPour(module, niveau, discipline, codes) {
   });
 }
 
+/**
+ * Aide à la planification du moyen romand de mathématiques 1-2P (DGEO, juin 2026) : répartition
+ * sur l'année et activités du moyen. À ne pas confondre avec les Balises : ce n'est pas un
+ * minimum attendu. Valable une année scolaire : à remplacer quand la DGEO publie la suivante.
+ * Pages 1 et 2 : légende et vue de l'année ; puis la page de l'axe.
+ */
+export const URL_PLANIFICATION = 'https://pedagogie.edu-vd.ch/moyens-enseignements/mathematiques-1-2';
+const PLANIFICATION = { 'MSN 11': 3, 'MSN 12': 4, 'MSN 13': 4, 'MSN 14': 5 };
+
+function planificationPour(module, niveau, discipline, codes) {
+  if (module === 'amenager-evaluation' || discipline !== 'Mathématiques' || !['1P', '2P', 'Classe multi-âges du cycle 1'].includes(niveau)) return [];
+  const axes = Object.entries(PLANIFICATION).filter(([c]) => !codes.length || codes.includes(c)).map(([, p]) => [p, p]);
+  return [{
+    titre: 'Aide à la planification, mathématiques 1P-2P (DGEO, année scolaire 2026-2027)',
+    pages: formatPages([[1, 2], ...axes]),
+    pourquoi: 'Ce qui se travaille à chaque période de l’année, et les activités du moyen romand. Ce n’est pas un minimum attendu. L’IA peut mal lire les couleurs du tableau : précisez vous-même la période. Prenez l’édition de l’année en cours.',
+    priorite: module === 'concevoir-seance' || module === 'relire-seance',
+    planification: true,
+    url: URL_PLANIFICATION,
+    ou: 'portail pédagogique vaudois',
+  }];
+}
+
 /** « pages 24 à 33 » : pages voisines réunies, dans l'ordre. */
 export function formatPages(plages) {
   const triees = plages.map((p) => [...p]).sort((a, b) => a[0] - b[0]);
@@ -103,6 +126,7 @@ export function documentsAJoindre({ module, niveau, discipline, codes = [] }) {
       ...lien(d.cahier),
     });
     out.push(...balisesPour(module, niveau, discipline, codes));
+    out.push(...planificationPour(module, niveau, discipline, codes));
   }
   if (module === 'allophone' && discipline !== FLS) {
     const f = trouverDiscipline(niveau, FLS);

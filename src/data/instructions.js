@@ -54,6 +54,13 @@ export const REGLE_DOCUMENTS = {
 
 /** Ajoutée quand des Balises existent pour l'année et la discipline ; la fin dépend du module. */
 export const REGLE_BALISES = "Balises : minimum attendu dans la colonne de l'année, pour repérer qui a besoin d'appui, jamais le but de la leçon. Dans les notes, {suite}.";
+
+/** Moyen officiel de l'année (moyens.js) : l'IA connaît parfois son titre, jamais son contenu exact. */
+export const REGLE_MOYEN = "Moyen officiel : {moyen}. N'en cite rien de mémoire (activité, page) : seulement ce qui est fourni.";
+
+/** Ajoutée en mathématiques 1P-2P, où l'aide à la planification existe et les Balises non. */
+export const REGLE_PLANIFICATION = "L'aide à la planification 1P-2P répartit l'année ; ce n'est pas le minimum attendu. Une activité qui y figure peut être citée, sans inventer son déroulement.";
+
 export const SUITE_BALISES = {
   'concevoir-seance': "dis laquelle observer",
   'relire-seance': "dis laquelle observer",
@@ -95,6 +102,21 @@ export const CADRES = {
   },
 };
 
+const NIVEAUX_FLS = {
+  Grand: "Grand débutant à l'écrit (A1.1-A1.2, peu ou pas scolarisé, ou lisant une autre écriture) : lettres, mots, copie courte, textes déjà connus à l'oral.",
+  Débutant: "Débutant (A1-A2) : phrases très simples, consigne montrée et dite, réponses par le geste, le dessin, un mot, une phrase à compléter.",
+  Intermédiaire: "Intermédiaire (A2-B1) : phrases reliées, amorces, reformulation des consignes.",
+  Avancé: "Avancé (B1-B2) : consigne de la classe, lexique et attendus explicités.",
+  Niveau: "Niveau inconnu : donne la consigne principale en trois versions, débutant, intermédiaire, avancé.",
+};
+
+/** Ce que veulent dire les seuls niveaux de français choisis ; tous, si l'un est inconnu ou vide. */
+export function regleNiveauxFls(oral, ecrit) {
+  const premiers = [oral, ecrit].map((n) => String(n || 'Niveau').split(' ')[0]).filter((n) => NIVEAUX_FLS[n]);
+  const utiles = premiers.length && !premiers.includes('Niveau') ? premiers : Object.keys(NIVEAUX_FLS);
+  return Object.keys(NIVEAUX_FLS).filter((n) => utiles.includes(n)).map((n) => NIVEAUX_FLS[n]).join(' ');
+}
+
 /** Ce que le Cadre général de l'évaluation prévoit selon l'année (points 2.3, 2.4 et 2.6.2). */
 export function regleEvaluation(niveau) {
   const petits = "En 1P-2P, l'évaluation est seulement formative : observation et productions de l'élève, sans épreuve, points, barème ni note. Remplace alors la feuille par ce que l'adulte propose, montre et observe, et n'invente aucun point.";
@@ -104,6 +126,11 @@ export function regleEvaluation(niveau) {
   if (/cycle 1/.test(niveau)) return petits + ' ' + moyens;
   return "Dès la 5P, une épreuve sommative reçoit une note de 1 à 6 ; le seuil de suffisance est la note 4.";
 }
+
+/** Troisième partie du module d'évaluation : décrite seulement si la fiche est demandée. */
+export const planAnnonce = (annonce) => (annonce === 'oui'
+  ? "Date « à compléter », type, objectifs, critères, façon de se préparer, matériel et aides permises, sans dévoiler les questions."
+  : "Écris seulement « Non demandée. »");
 
 const CUA_USAGE = "Cite une directive par son numéro et son nom, seulement là où la séance la met vraiment en œuvre : ne cherche pas à cocher les neuf. Un choix sert l'objectif ; deux ou trois options suffisent. La CUA ne remplace pas les aménagements décidés pour un élève. Un outil numérique ne fait jamais à la place de l'élève ce qui est visé : prévois aussi une solution sans écran.";
 const EVALUER = "distingue ce qui est évalué de ce que la tâche exige en plus (lire, écrire, tracer) et n'ouvre des choix que sur ce second point";
@@ -185,7 +212,7 @@ export const INSTRUCTIONS = {
     contraintes: [
       "{conseil}",
       "Les attentes précisées par l'enseignant priment. Rappelle dans les notes de vérifier l'activité si un élève suit un programme personnalisé.",
-      "Règle la langue sur les niveaux indiqués, l'oral et l'écrit pouvant différer. Grand débutant à l'écrit (A1.1-A1.2, peu ou pas scolarisé, ou lisant une autre écriture) : lettres, mots, copie courte, textes déjà connus à l'oral. Débutant (A1-A2) : phrases très simples, consigne montrée et dite, réponses par le geste, le dessin, un mot, une phrase à compléter. Intermédiaire (A2-B1) : phrases reliées, amorces, reformulation des consignes. Avancé (B1-B2) : consigne de la classe, lexique et attendus explicités. Niveau inconnu : donne la consigne principale en trois versions, débutant, intermédiaire, avancé.",
+      "Règle la langue sur les niveaux indiqués, l'oral et l'écrit pouvant différer. {regle_niveaux}",
       "Au cycle 1, travaille surtout l'oral : comptines, jeux, histoires. En 1P-2P, ni lecture ni écriture autonomes.",
       "Débuter en français n'est pas débuter en pensée : supports de son âge, mots de la discipline gardés et expliqués (image, exemple, traduction).",
       "Un élève allophone peut être né en Suisse ou arrivé récemment. Ce n'est pas un trouble, et les erreurs de français sont des étapes.",
@@ -234,19 +261,19 @@ export const INSTRUCTIONS = {
   },
 
   'amenager-evaluation': {
-    role: "enseignant·e spécialisé·e dans l'école vaudoise, et tu aides une ou un collègue à aménager une évaluation. Tu t'appuies sur le Cadre général de l'évaluation (CGE) et sur le Concept 360° de la DGEO",
+    role: "enseignant·e spécialisé·e dans l'école vaudoise, et tu aides une ou un collègue à aménager une évaluation",
     contexte: [
       "Année : {niveau}. Discipline : {discipline}. Type : {type}.",
       "Objectif du PER : {objectifs}.",
       "Attentes précisées par l'enseignant : {attentes}.",
-      "Ce que l'évaluation vérifie, selon l'enseignant : {cible}.",
-      "Obstacles observés en classe, sans lien avec un élève nommé : {obstacles}.",
+      "Ce que l'évaluation vérifie : {cible}.",
+      "Obstacles observés en classe : {obstacles}.",
       "Aménagements déjà décidés : {decides}.",
       "Temps disponible : {temps}. Fiche d'annonce demandée : {annonce}.",
     ],
     tache: "Classe ce que chaque exercice exige, puis propose la même évaluation, aménagée seulement sur ce qui n'est pas évalué.",
     contraintes: [
-      "Ici, la CUA porte sur la clarté et l'accès à l'épreuve, jamais sur les objectifs, les questions ou le barème. Un choix de réponse n'est ouvert que s'il laisse vérifier la même chose.",
+      "Ici, la CUA porte sur la clarté et l'accès à l'épreuve. Un choix de réponse n'est ouvert que s'il laisse vérifier la même chose.",
       "Un aménagement change les modalités, jamais la quantité de matière à apprendre, les objectifs ni le barème. Sinon c'est une adaptation (programme personnalisé) : signale-la seulement dans les notes.",
       "Seule réserve : moins de questions, si chaque élément évalué reste vérifié et si le barème est revu en proportion, seuil de suffisance au même pourcentage. Indique le calcul.",
       "{regle_annee}",
@@ -263,9 +290,9 @@ export const INSTRUCTIONS = {
       "## 2. Feuille de l'élève",
       "Même titre que celle de la classe, sans mention d'aménagement. Objectifs en « je », puis chaque exercice : points, consignes une par ligne, place pour répondre.",
       "## 3. Fiche d'annonce",
-      "Si elle est demandée, sinon « Non demandée. » : date « à compléter », type, objectifs, critères, façon de se préparer, matériel et aides permises, sans dévoiler les questions.",
+      "{plan_annonce}",
       "## 4. Notes pour l'enseignant·e",
-      "« Pour toute la classe » : ce qui rend déjà l'épreuve plus accessible (consignes, mise en page, critères). « Aménagements retenus », pour l'obstacle qui reste, trois à six : l'aide, l'exigence allégée, aide provisoire (dis à quel signe la retirer) ou compensation. « Contrôle du barème ». « À ne pas aménager », et pourquoi. Dernière ligne, mot pour mot : « Aménagements à faire autoriser par le conseil de direction, parents informés ; cette proposition ne remplace ni sa décision ni un programme personnalisé. »",
+      "« Pour toute la classe » : ce qui rend déjà l'épreuve plus accessible. « Aménagements retenus », pour l'obstacle qui reste, trois à six : l'aide, l'exigence allégée, aide provisoire (dis à quel signe la retirer) ou compensation. « Contrôle du barème ». « À ne pas aménager », et pourquoi. Dernière ligne, mot pour mot : « Aménagements à faire autoriser par le conseil de direction, parents informés ; cette proposition ne remplace ni sa décision ni un programme personnalisé. »",
     ],
     source: "Évaluation de la classe",
   },

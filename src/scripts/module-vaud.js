@@ -5,6 +5,7 @@
 import { CHAMPS, EXEMPLES } from '../data/formulaires.js';
 import { cycleDuNiveau, disciplinesDuNiveau, objectifsPour } from '../data/per.js';
 import { documentsAJoindre } from '../data/documents.js';
+import { moyenOfficiel, ANNEE_MOYENS } from '../data/moyens.js';
 import { assembler } from './assembleur.js';
 import { constats } from './constats.js';
 
@@ -61,6 +62,8 @@ export function creerModule(module, outils) {
     vigilancePoints: [],
     rgpdAlerts: [],
 
+    anneeMoyens: ANNEE_MOYENS,
+    get moyen() { return module === 'amenager-evaluation' ? '' : moyenOfficiel(this.niveau, this.discipline); },
     get sansEpreuve() { return /^[12]P$/.test(this.niveau); },
     get cycle() { return cycleDuNiveau(this.niveau); },
     get disciplines() { return disciplinesDuNiveau(this.niveau); },

@@ -2,9 +2,10 @@
  * Assemble les instructions à copier dans une IA. Fonctions pures : la page les affiche,
  * les tests les relisent.
  */
-import { INSTRUCTIONS, SOCLE_CUA, cuaSelonCycle, CADRES, regleEvaluation, REGLES_COMMUNES, REGLES_REDACTION, REGLE_DOCUMENTS, REGLE_BALISES, SUITE_BALISES } from '../data/instructions.js';
+import { INSTRUCTIONS, SOCLE_CUA, cuaSelonCycle, CADRES, regleEvaluation, REGLES_COMMUNES, REGLES_REDACTION, REGLE_DOCUMENTS, REGLE_BALISES, SUITE_BALISES, REGLE_PLANIFICATION, REGLE_MOYEN, planAnnonce, regleNiveauxFls } from '../data/instructions.js';
 import { objectifsPour } from '../data/per.js';
 import { documentsAJoindre } from '../data/documents.js';
+import { moyenOfficiel } from '../data/moyens.js';
 
 const VIDE = 'non précisé';
 
@@ -43,6 +44,8 @@ export function assembler(module, saisie) {
     ...saisie,
     ...(module === 'allophone' ? CADRES[saisie.cadre] || CADRES['Classe ordinaire'] : {}),
     regle_annee: regleEvaluation(saisie.niveau),
+    plan_annonce: planAnnonce(saisie.annonce),
+    regle_niveaux: regleNiveauxFls(saisie.niveau_oral, saisie.niveau_ecrit),
     objectifs: texteObjectifs(saisie.niveau, saisie.discipline, saisie.codes),
     documents: docs.map((d) => `${titreCourt(d.titre)}, ${d.pages}`).join(' ; '),
   };
@@ -51,6 +54,10 @@ export function assembler(module, saisie) {
     .map((c) => remplir(c, valeurs));
   const regleDocs = remplir(docs.length ? REGLE_DOCUMENTS.avec : REGLE_DOCUMENTS.sans, valeurs);
   const balises = docs.some((d) => d.balises) ? [remplir(REGLE_BALISES, { suite: SUITE_BALISES[module] || 'dis laquelle observer' })] : [];
+  // Une évaluation part de l'épreuve fournie : le moyen n'y sert à rien.
+  const nomMoyen = module === 'amenager-evaluation' ? '' : moyenOfficiel(saisie.niveau, saisie.discipline);
+  const moyen = nomMoyen ? [remplir(REGLE_MOYEN, { moyen: nomMoyen })] : [];
+  const planification = docs.some((d) => d.planification) ? [REGLE_PLANIFICATION] : [];
   return [
     '# Rôle',
     'Tu es ' + remplir(m.role, valeurs) + '.',
@@ -64,6 +71,8 @@ export function assembler(module, saisie) {
     '# Documents officiels',
     regleDocs,
     ...balises,
+    ...moyen,
+    ...planification,
     '',
     '# Situation',
     puces(m.contexte.map((c) => remplir(c, valeurs).replace(/([.?!])\.(?=\s|$)/g, '$1'))),
