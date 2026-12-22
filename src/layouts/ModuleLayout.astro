@@ -4,7 +4,7 @@ import DecorHaut from '../components/ui/DecorHaut.astro';
 import RobotHaut from '../components/ui/RobotHaut.astro';
 const { module } = Astro.props;
 ---
-<BaseLayout title={module.titre} description={module.description}>
+<BaseLayout title={module.titre} description={module.intro}>
   <!-- Bandeau repris d'Inclus'IA : même fond que l’en-tête et liseré ; robot propre à Accessibilia. -->
   <div class="no-print relative overflow-hidden text-white surface-marque">
     <DecorHaut />
@@ -12,7 +12,7 @@ const { module } = Astro.props;
       <div class="min-w-0 max-w-3xl">
         <p class="text-sm font-semibold text-blue-100 mb-0.5">{module.sousTitre}</p>
         <h1 class="text-2xl font-bold" style={`color:${module.couleur.titre}`}>{module.titre}</h1>
-        <p class="text-sm mt-1 text-white/90">{module.description}</p>
+        <p class="text-sm mt-1 text-white/90">{module.intro}</p>
       </div>
       <RobotHaut taille="petit" />
     </div>

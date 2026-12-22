@@ -244,12 +244,9 @@ describe('règles du projet', () => {
 });
 
 describe('la CUA se voit dans l’application', () => {
-  it('chaque module dit ce que la CUA y fait, dans les trois temps de la démarche', () => {
+  it('la démarche a trois temps, et chaque module se présente en une phrase', () => {
     assert.equal(DEMARCHE.length, 3);
-    for (const m of MODULES) {
-      assert.equal(m.cua?.length, 3, m.slug);
-      assert.match(m.cua[1], /classe|tous/, m.slug);
-    }
+    for (const m of MODULES) for (const t of [m.description, m.intro]) assert.match(t, /^[^.]+\.$/, m.slug);
   });
   it('chaque module a sa couleur de titre, lisible sur le bandeau et sur l’icône', () => {
     const lum = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255)
