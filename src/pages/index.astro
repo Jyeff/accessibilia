@@ -1,78 +1,101 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Demarche from '../components/ui/Demarche.astro';
-import Chemins from '../components/ui/Chemins.astro';
-import { MODULES, GROUPES } from '../data/modules.js';
+import DecorHaut from '../components/ui/DecorHaut.astro';
+import EtoilesHaut from '../components/ui/EtoilesHaut.astro';
+import { MODULES, GROUPES, DEMARCHE } from '../data/modules.js';
 import { PRINCIPES } from '../data/cua.js';
 import { lien } from '../scripts/liens.js';
+
+const trait = (d) => `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${d}"/>`;
+const ETAPES = [
+  { texte: 'La consigne est longue. L’obstacle est dans la feuille, pas dans l’élève.', icone: trait('M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z') },
+  { texte: 'Elle est dite, montrée et affichée en trois étapes. Toute la classe en profite.', icone: trait('M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M13 7a4 4 0 11-8 0 4 4 0 018 0zM22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75') },
+  { texte: 'Un élève qui découvre le français reçoit en plus un petit lexique.', icone: trait('M12 5v14M5 12h14') },
+];
+const ICONES = {
+  comprendre: trait('M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM15 12a3 3 0 11-6 0 3 3 0 016 0z'),
+  engager: trait('M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z'),
+  repondre: trait('M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2zM8 8h8M8 12h5'),
+};
+const principes = ['comprendre', 'engager', 'repondre'].map((id) => PRINCIPES.find((p) => p.id === id));
+const cadre = 'max-w-6xl mx-auto px-4 sm:px-6 lg:px-8';
+const rond = 'w-11 h-11 rounded-full bg-[var(--color-module-active)] text-[var(--color-accent)] flex items-center justify-center mb-3';
 ---
 <BaseLayout>
-  <section class="text-white surface-marque overflow-hidden">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-10 grid md:grid-cols-2 gap-8 items-center">
-      <div class="min-w-0">
-        <h1 class="text-3xl sm:text-4xl font-bold leading-tight">Une leçon accessible à toute la classe, dès le départ</h1>
-        <p class="mt-4 text-lg">Un même objectif du PER, plusieurs chemins pour l’atteindre : c’est la conception universelle de l’apprentissage (CUA). Tous les modules partent d’elle.</p>
-        <p class="mt-3">De la 1P à la 8P. L’application prépare les instructions, vous les donnez à Copilot ou à Euria.</p>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a href={lien('modules/concevoir-seance/')} class="bouton-clair">Concevoir une séance</a>
-          <a href={lien('cua/')} class="bouton-contour">La CUA en pratique</a>
+  <!-- Haut de page repris d'Inclus'IA (Emmanuel Gaunard) : fond uni, pointillé, étoiles et liseré. -->
+  <section class="relative overflow-hidden text-white surface-marque" aria-labelledby="accueil-titre">
+    <DecorHaut />
+    <div class={`relative ${cadre} pt-7 pb-10`}>
+      <EtoilesHaut taille="grand" />
+      <div class="relative lg:max-w-[46rem]">
+        <h1 id="accueil-titre" class="text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight mb-3">InclusIA Vaud<span class="text-blue-100">&nbsp;: des leçons accessibles à toute la classe</span></h1>
+        <p class="text-lg font-medium mb-3">Avec la conception universelle de l’apprentissage (CUA) : prévoir la diversité des élèves dès le départ, en gardant le même objectif du PER.</p>
+        <p class="text-sm text-white/90 mb-5">De la 1P à la 8P. Les modules rédigent pour vous des instructions précises. Vous les donnez à Copilot ou à Euria.</p>
+        <div class="flex flex-wrap gap-2.5">
+          <a href={lien('cua/')} class="btn btn-on-dark">Découvrir la CUA en pratique</a>
+          <a href="#modules-titre" class="btn btn-ghost-light">Voir les modules</a>
         </div>
       </div>
-      <Chemins />
     </div>
   </section>
 
-  <section class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-4" aria-labelledby="demarche-titre">
-    <h2 id="demarche-titre" class="text-2xl font-bold">D’abord ce qui sert à tous</h2>
-    <p class="mt-1 mb-6 max-w-3xl">Chaque module demande à l’IA de suivre cet ordre. Par exemple, pour une consigne de cinq lignes :</p>
-    <Demarche niveau={3} textes={[
-      'La consigne est longue. L’obstacle est dans la feuille, pas dans l’élève.',
-      'Elle est dite, montrée et affichée en trois étapes. Toute la classe en profite.',
-      'Un élève qui découvre le français reçoit en plus un petit lexique.',
-    ]} />
-  </section>
-
-  <section class="max-w-5xl mx-auto px-4 sm:px-6 py-8" aria-labelledby="modules-titre">
-    <h2 id="modules-titre" class="text-2xl font-bold mb-4">Que voulez-vous faire ?</h2>
-    {GROUPES.map((g) => (
-    <div class="mb-7">
-    <h3 class="text-lg font-bold">{g.titre}</h3>
-    <p class="text-sm text-[var(--color-text-secondary)] mb-3">{g.aide}</p>
-    <ul role="list" class={`grid grid-cols-1 gap-4 ${g.id === 'cua' ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
-      {MODULES.filter((m) => m.groupe === g.id).map((m) => (
-        <li>
-          <a href={lien(`modules/${m.slug}/`)} class="carte-module h-full flex flex-row md:flex-col gap-4 bg-white rounded-xl border border-[var(--color-border-strong)] p-5 no-underline transition-colors hover:border-[var(--color-accent)]">
-            <span class="w-11 h-11 rounded-lg flex items-center justify-center shrink-0" style={`background:${m.couleur.fond};color:${m.couleur.trait}`}>
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><Fragment set:html={m.icone} /></svg>
-            </span>
-            <span>
-              <span class="block text-lg font-bold text-[var(--color-text-primary)]">{m.titre}</span>
-              <span class="block text-sm mt-1 text-[var(--color-text-secondary)] leading-relaxed">{m.description}</span>
-            </span>
-          </a>
+  <section class={`${cadre} pt-8 pb-2`} aria-labelledby="demarche-titre">
+    <h2 id="demarche-titre" class="titre-barre text-xl font-bold">La CUA, dans tous les modules</h2>
+    <p class="mt-1 mb-4 text-sm text-[var(--color-text-secondary)]">L’IA doit toujours suivre cet ordre. Exemple avec une consigne de cinq lignes :</p>
+    <ol role="list" class="grid md:grid-cols-3 gap-4">
+      {DEMARCHE.map((nom, i) => (
+        <li class="card rounded-xl p-5">
+          <span class={rond}><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><Fragment set:html={ETAPES[i].icone} /></svg></span>
+          <h3 class="text-base font-bold">{i + 1}. {nom}</h3>
+          <p class="text-sm text-[var(--color-text-secondary)] mt-1">{ETAPES[i].texte}</p>
         </li>
       ))}
-    </ul>
-    </div>
+    </ol>
+  </section>
+
+  <section class={`${cadre} py-8`} aria-labelledby="modules-titre">
+    <h2 id="modules-titre" class="titre-barre text-xl font-bold mb-5 scroll-mt-24">Choisissez un module</h2>
+    {GROUPES.map((g) => (
+      <div class="mb-9">
+        <div class="flex flex-wrap items-baseline gap-x-3 mb-4 pb-2 border-b border-[var(--color-border)]">
+          <h3 class="text-base font-bold">{g.titre}</h3>
+          <p class="text-sm text-[var(--color-text-secondary)]">{g.aide}</p>
+        </div>
+        <ul role="list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {MODULES.filter((m) => m.groupe === g.id).map((m) => (
+            <li class="grid">
+              <a href={lien(`modules/${m.slug}/`)} class="carte-module group flex flex-col gap-2 bg-white rounded-2xl border border-[var(--color-border)] p-6 no-underline shadow-sm transition-all duration-200 hover:shadow-lg hover:border-[var(--color-accent)]/40 hover:-translate-y-0.5">
+                <span class="w-12 h-12 mb-1 rounded-xl flex items-center justify-center" style={`background:${m.couleur.fond};color:${m.couleur.trait}`}>
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><Fragment set:html={m.icone} /></svg>
+                </span>
+                <span class="text-lg font-bold leading-snug text-[var(--color-text-primary)] group-hover:text-[var(--color-accent)]">{m.titre}</span>
+                <span class="text-xs font-bold text-[var(--color-accent)]">{m.sousTitre}</span>
+                <span class="text-sm text-[var(--color-text-secondary)] leading-relaxed">{m.description}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     ))}
   </section>
 
-  <section class="max-w-5xl mx-auto px-4 sm:px-6 pb-10" aria-labelledby="principes-titre">
-    <h2 id="principes-titre" class="text-2xl font-bold">Les trois principes de la CUA</h2>
-    <p class="mt-1 mb-4 max-w-3xl">Les choix sont ouverts à toute la classe, et chacun mène au même objectif.</p>
+  <section class={`${cadre} pb-10`} aria-labelledby="principes-titre">
+    <h2 id="principes-titre" class="titre-barre text-xl font-bold">Les trois principes de la CUA</h2>
+    <p class="mt-1 mb-4 text-sm text-[var(--color-text-secondary)]">Les choix sont ouverts à toute la classe, et chacun mène au même objectif.</p>
     <ul role="list" class="grid md:grid-cols-3 gap-4">
-      {['comprendre', 'engager', 'repondre'].map((id) => PRINCIPES.find((p) => p.id === id)).map((p) => (
-        <li class="rounded-xl p-5 text-[#1A1A2E] flex flex-col" style={`background:var(--color-${p.id})`}>
-          <h3 class="text-lg font-bold">{p.court}</h3>
-          <p class="mt-1 mb-3">{p.idee}</p>
-          <p class="mt-auto"><a href={lien('cua/') + '#' + p.id} class="font-bold">Idées pour les cycles 1 et 2<span class="sr-only"> : {p.court}</span></a></p>
+      {principes.map((p) => (
+        <li class="card rounded-xl p-5 flex flex-col">
+          <span class={rond}><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><Fragment set:html={ICONES[p.id]} /></svg></span>
+          <h3 class="text-base font-bold">{p.court}</h3>
+          <p class="text-sm text-[var(--color-text-secondary)] mt-1 mb-3">{p.idee}</p>
+          <p class="mt-auto text-sm"><a href={lien('cua/') + '#' + p.id} class="text-[var(--color-accent)]">Idées pour la classe<span class="sr-only"> : {p.court}</span></a></p>
         </li>
       ))}
     </ul>
   </section>
 
-  <section class="max-w-5xl mx-auto px-4 sm:px-6 pb-8" aria-labelledby="etapes-titre">
-    <h2 id="etapes-titre" class="text-2xl font-bold mb-3">Comment cela se passe</h2>
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-8" aria-labelledby="etapes-titre">
+    <h2 id="etapes-titre" class="titre-barre text-xl font-bold mb-3">Comment cela se passe</h2>
     <ol class="list-decimal pl-5 space-y-2 max-w-3xl">
       <li>Vous décrivez l’activité et choisissez l’année, la discipline et l’objectif.</li>
       <li>L’application indique le cahier du PER et les pages à joindre, puis assemble les instructions.</li>

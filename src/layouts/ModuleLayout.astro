@@ -1,13 +1,21 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import DecorHaut from '../components/ui/DecorHaut.astro';
+import EtoilesHaut from '../components/ui/EtoilesHaut.astro';
 const { module } = Astro.props;
 ---
 <BaseLayout title={module.titre} description={module.description}>
-  <div class="no-print text-white surface-marque">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-3 pb-6">
-      <h1 class="text-2xl font-bold">{module.titre}</h1>
-      <p class="text-sm mt-1 text-white/90 max-w-3xl">{module.description}</p>
+  <!-- Bandeau repris d'Inclus'IA : même fond que l'en-tête, étoiles et liseré. -->
+  <div class="no-print relative overflow-hidden text-white surface-marque">
+    <DecorHaut />
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-6">
+      <div class="lg:max-w-3xl">
+        <p class="text-sm font-semibold text-blue-100 mb-0.5">{module.sousTitre}</p>
+        <h1 class="text-2xl font-bold">{module.titre}</h1>
+        <p class="text-sm mt-1 text-white/90">{module.description}</p>
+      </div>
+      <EtoilesHaut taille="petit" />
     </div>
   </div>
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6"><slot /></div>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6"><slot /></div>
 </BaseLayout>

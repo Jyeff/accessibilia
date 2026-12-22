@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { ETAPES, PRINCIPES, CHOISIR, SUPPORT, PIEGES, SOURCES } from '../data/cua.js';
 import { lien } from '../scripts/liens.js';
-const h2 = 'text-xl font-bold mt-9 mb-2';
+const h2 = 'titre-barre text-xl font-bold mt-9 mb-3';
 const ul = 'list-disc pl-5 space-y-1.5';
 const ordre = Object.keys(SOURCES);
 const numero = (cle) => ordre.indexOf(cle) + 1;
@@ -30,7 +30,7 @@ const listes = [
 
     {PRINCIPES.map((p) => (
       <section id={p.id} class="scroll-mt-20">
-        <h2 class="text-xl font-bold mt-9 mb-3 rounded-lg px-4 py-2.5" style={`background:var(--color-${p.id});color:#1A1A2E`}>{p.titre}</h2>
+        <h2 class={h2}>{p.titre}</h2>
         <div class="grid sm:grid-cols-2 gap-x-8 gap-y-4">
           {[['Cycle 1 (1P à 4P)', p.c1], ['Cycle 2 (5P à 8P)', p.c2]].map(([nom, idees]) => (
             <div>

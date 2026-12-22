@@ -1,0 +1,54 @@
+---
+// Étoiles à quatre branches, reprises de celle du logo, à droite du bandeau.
+// Placées dans la colonne de contenu (`relative max-w-6xl`) et seulement à partir
+// de 1024 px : en dessous, le texte occupe toute la largeur et les étoiles
+// passeraient sous lui. Volontairement petites : une première version, deux fois
+// plus grande, disputait l'attention à un texte de présentation déjà long.
+// Couleurs des familles de modules, comme le liseré : c'est d'elles que vient
+// la vivacité du haut de page, le fond restant uni.
+interface Props { taille?: 'grand' | 'petit' }
+const { taille = 'grand' } = Astro.props;
+
+// Étoile centrée en (x, y), de rayon r ; branches fines comme celle du logo.
+const etoile = (x: number, y: number, r: number) => {
+  const i = r * 0.23;
+  return `M${x} ${y - r}L${x + i} ${y - i}L${x + r} ${y}L${x + i} ${y + i}L${x} ${y + r}L${x - i} ${y + i}L${x - r} ${y}L${x - i} ${y - i}Z`;
+};
+
+const AMBRE = '#FBBF24', ROSE = '#F472B6', TURQUOISE = '#2DD4BF', CIEL = '#38BDF8';
+
+const grand = {
+  vue: '0 0 200 160',
+  classe: 'w-[8rem] xl:w-[9.5rem]',
+  anneau: { x: 100, y: 80, r: 46 },
+  etoiles: [
+    { x: 100, y: 80, r: 30, c: AMBRE },
+    { x: 168, y: 34, r: 11, c: ROSE },
+    { x: 34, y: 42, r: 7, c: TURQUOISE },
+    { x: 170, y: 128, r: 14, c: CIEL },
+    { x: 48, y: 132, r: 5, c: ROSE },
+  ],
+};
+const petit = {
+  vue: '0 0 200 90',
+  classe: 'w-[6.5rem] xl:w-[7.5rem]',
+  anneau: { x: 104, y: 45, r: 34 },
+  etoiles: [
+    { x: 104, y: 45, r: 22, c: AMBRE },
+    { x: 172, y: 18, r: 9, c: ROSE },
+    { x: 34, y: 58, r: 7, c: TURQUOISE },
+    { x: 176, y: 70, r: 11, c: CIEL },
+  ],
+};
+const d = taille === 'petit' ? petit : grand;
+---
+
+<svg
+  class:list={['decor-haut hidden lg:block absolute right-4 sm:right-6 lg:right-8 top-1/2 -translate-y-1/2 pointer-events-none', d.classe]}
+  viewBox={d.vue}
+  aria-hidden="true"
+  focusable="false"
+>
+  <circle cx={d.anneau.x} cy={d.anneau.y} r={d.anneau.r} fill="none" stroke="white" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="2 7" stroke-linecap="round" />
+  {d.etoiles.map((e) => <path d={etoile(e.x, e.y, e.r)} fill={e.c} />)}
+</svg>
