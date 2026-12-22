@@ -2,7 +2,8 @@
  * Comportement commun des modules (composant Alpine) : formulaire, instructions, réponse
  * collée. Rien n'est envoyé : tout reste dans le navigateur jusqu'à ce que l'enseignant·e copie.
  */
-import { CHAMPS, EXEMPLES } from '../data/formulaires.js';
+import { CHAMPS } from '../data/formulaires.js';
+import { EXEMPLES } from '../data/exemples.js';
 import { cycleDuNiveau, disciplinesDuNiveau, objectifsPour } from '../data/per.js';
 import { documentsAJoindre } from '../data/documents.js';
 import { moyenOfficiel, ANNEE_MOYENS } from '../data/moyens.js';
@@ -100,7 +101,7 @@ export function creerModule(module, outils) {
       const textes = Object.values(this.champs()).filter((v) => typeof v === 'string');
       this.rgpdAlerts = outils.verifierDonnees(textes.join('\n'));
     },
-    fillExample() { Object.assign(this, copie(CHAMPS[module]), copie(EXEMPLES[module])); this.checkRGPD(); },
+    fillExample(niveau) { Object.assign(this, copie(CHAMPS[module]), copie(EXEMPLES[module][niveau])); this.checkRGPD(); },
 
     generatePrompt() {
       this.checkRGPD();

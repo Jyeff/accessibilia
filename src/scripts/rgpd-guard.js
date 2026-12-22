@@ -20,7 +20,8 @@ const PHONE_PATTERN = /(?:(?:\+|00)41[\s.]?(?:\(0\))?|\b0)[1-9]\d[\s./]*\d{3}[\s
 const EMAIL_PATTERN = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/;
 const ADDRESS_PATTERN = /\b(?:rue|avenue|av\.|boulevard|impasse|chemin|ch\.|allée|route|rte) +[^\n,.]{2,40}? \d{1,3}[a-z]?\b/i;
 const BIRTH_PATTERN = /\bnée?\s+(?:le|en)\s+\d|\bdate de naissance\b/i;
-const NAME_PATTERN = /(?<=\S[ ,])\p{Lu}\p{Ll}+[ -]\p{Lu}\p{Ll}+/u;
+// « au Moyen Âge » n'est pas un nom de personne : sans cette exception, chaque séance d'histoire alerte.
+const NAME_PATTERN = /(?<=\S[ ,])(?!Moyen[ -]Âge)\p{Lu}\p{Ll}+[ -]\p{Lu}\p{Ll}+/u;
 
 const MESSAGES = {
   diagnosis: "Un terme médical apparaît. Ce que l'on observe en classe renseigne mieux l'IA, et évite de lui confier une donnée de santé.",

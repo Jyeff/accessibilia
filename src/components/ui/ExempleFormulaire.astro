@@ -1,5 +1,6 @@
 ---
-/** « Remplir avec un exemple », « Effacer le formulaire » et « Rétablir ». */
+/** « Remplir avec un exemple », au niveau choisi, « Effacer le formulaire » et « Rétablir ». */
+import { NIVEAUX_EXEMPLES } from '../../data/exemples.js';
 interface Props {
   /** Sans le lien « Remplir avec un exemple » (modules à pictogrammes, qui ont leurs « Essayez : ») */
   exemple?: boolean;
@@ -15,11 +16,11 @@ const lien = 'text-sm py-1 underline underline-offset-4 cursor-pointer';
       sauvegarde: null,
       // Écouté avec VoiceOver le 2026-11-08 : « Remplir avec un exemple » ne disait rien, et rien
       // n'indiquait à qui ne voit pas l'écran que le formulaire venait de se remplir.
-      remplir() {
+      remplir(niveau) {
         if (typeof this.fillExample !== 'function') return;
         this.sauvegarde = null;
-        this.fillExample();
-        this.$dispatch('inclusia-feedback', 'Formulaire rempli avec un exemple, que vous pouvez modifier.');
+        this.fillExample(niveau);
+        this.$dispatch('inclusia-feedback', 'Formulaire rempli avec un exemple de ' + niveau + ', que vous pouvez modifier.');
       },
       effacer() {
         if (typeof this.resetForm !== 'function') return;
@@ -41,9 +42,12 @@ const lien = 'text-sm py-1 underline underline-offset-4 cursor-pointer';
   });
 </script>
 <span x-data="effacerFormulaire" @input.window="sauvegarde = null"
-  class={`inline-flex flex-wrap gap-x-3 gap-y-0 ${vertical ? 'flex-col items-end shrink-0 mt-1' : 'items-center justify-end'}`}>
+  class={`inline-flex flex-wrap gap-x-3 gap-y-0 ${vertical ? 'flex-col items-end shrink-0 mt-1' : 'items-center sm:justify-end'}`}>
   {exemple && (
-    <button type="button" @click="remplir()" class={`${lien} text-[var(--color-accent)]`}>Remplir avec un exemple</button>
+    <span role="group" aria-labelledby="remplir-exemple" class="inline-flex flex-wrap items-center gap-x-3">
+      <span id="remplir-exemple" class="w-full sm:w-auto text-sm text-[var(--color-text-secondary)]">Remplir avec un exemple :</span>
+      {NIVEAUX_EXEMPLES.map((n) => <button type="button" @click={`remplir('${n}')`} class={`${lien} text-[var(--color-accent)]`}>{n}</button>)}
+    </span>
   )}
   <button type="button" @click="effacer()" class={`${lien} text-[var(--color-text-secondary)] hover:text-[var(--color-accent)]`}>Effacer le formulaire</button>
   <button type="button" x-show="sauvegarde" x-cloak @click="retablir()" class={`${lien} text-[var(--color-accent)]`}>Rétablir</button>

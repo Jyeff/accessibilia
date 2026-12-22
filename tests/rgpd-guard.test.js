@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { verifierDonnees } from '../src/scripts/rgpd-guard.js';
-import { EXEMPLES } from '../src/data/formulaires.js';
+import { EXEMPLES } from '../src/data/exemples.js';
 
 const ids = (t) => verifierDonnees(t).map((a) => a.id);
 describe('garde-fou sur les données personnelles', () => {
@@ -18,8 +18,9 @@ describe('garde-fou sur les données personnelles', () => {
     for (const t of textes) it(`${id} : ${t}`, () => assert.ok(ids(t).includes(id), ids(t).join()));
   }
   it('laisse passer les exemples du site et un énoncé ordinaire', () => {
-    for (const e of Object.values(EXEMPLES)) assert.deepEqual(ids(Object.values(e).filter((v) => typeof v === 'string').join('\n')), []);
+    for (const e of Object.values(EXEMPLES).flatMap((x) => Object.values(x))) assert.deepEqual(ids(Object.values(e).filter((v) => typeof v === 'string').join('\n')), []);
     assert.deepEqual(ids('En 1848, 26 cantons. Calcule 021 + 316. Place 12 jetons.'), []);
+    assert.deepEqual(ids('Les villes au Moyen Âge et les Temps modernes.'), []);
     assert.deepEqual(ids(''), []);
   });
 });

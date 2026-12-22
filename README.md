@@ -28,4 +28,5 @@ GitHub Pages publie le dossier `docs/` de la branche `main`.
 - `src/data/objectifs.js` : objectifs du PER et pages des cahiers
 - `src/data/documents.js` : documents à joindre
 - `src/data/instructions.js` : textes donnés à l'IA
-- `src/data/formulaires.js` : choix et exemples des formulaires
+- `src/data/formulaires.js` : champs et choix des formulaires
+- `src/data/exemples.js` : exemples, un par module et par niveau

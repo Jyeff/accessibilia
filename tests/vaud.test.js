@@ -8,14 +8,17 @@ import { documentsAJoindre, formatPages, CAHIERS, BALISES } from '../src/data/do
 import { assembler } from '../src/scripts/assembleur.js';
 import { saisieFinale, relireSaisie } from '../src/scripts/module-vaud.js';
 import { constats, partie } from '../src/scripts/constats.js';
-import { CHAMPS, EXEMPLES, CHOIX } from '../src/data/formulaires.js';
+import { CHAMPS, CHOIX } from '../src/data/formulaires.js';
+import { EXEMPLES, NIVEAUX_EXEMPLES } from '../src/data/exemples.js';
 import { ETAPES, PRINCIPES, CHOISIR, SUPPORT, PIEGES, SOURCES } from '../src/data/cua.js';
 import { MOYENS, moyenOfficiel } from '../src/data/moyens.js';
 import { MODULES, DEMARCHE } from '../src/data/modules.js';
 
 const slugs = MODULES.map((m) => m.slug);
 const HORS_VAUD = /\b(PAP|PPS|AESH|CASNAV|UPE2A|EANA|MDPH|LPI|CE1|CE2|CM1|CM2)\b|Éduscol|Canopé|Cnesco|Éducation nationale|baccalauréat|brevet|soixante-dix|quatre-vingt/;
-const exemple = (m) => assembler(m, saisieFinale(m, { ...CHAMPS[m], ...EXEMPLES[m] }));
+/** Un exemple par module, pour les tests où le niveau ne compte pas. */
+const EX = Object.fromEntries(Object.entries(EXEMPLES).map(([m, e]) => [m, e['5P-6P']]));
+const exemple = (m, n = '5P-6P') => assembler(m, saisieFinale(m, { ...CHAMPS[m], ...EXEMPLES[m][n] }));
 
 describe('table du PER', () => {
   it('range chaque objectif dans le bon cycle, avec un titre et des pages', () => {
@@ -81,7 +84,7 @@ describe('documents à joindre', () => {
     const transition = (niveau) => documentsAJoindre({ module: 'concevoir-seance', niveau, discipline: 'Mathématiques' }).some((x) => /^Transition/.test(x.titre));
     assert.deepEqual(['1P', '2P', '3P', '4P'].map(transition), [false, true, true, false]);
     for (const m of slugs) for (const cadre of m === 'allophone' ? CHOIX.cadres : ['']) for (const niveau of ['1P', '3P', '5P', 'Classe multi-âges du cycle 1']) {
-      const t = assembler(m, saisieFinale(m, { ...CHAMPS[m], ...EXEMPLES[m], cadre, niveau, discipline: 'Mathématiques', codes: [niveau === '5P' ? 'MSN 22' : 'MSN 12'] }));
+      const t = assembler(m, saisieFinale(m, { ...CHAMPS[m], ...EX[m], cadre, niveau, discipline: 'Mathématiques', codes: [niveau === '5P' ? 'MSN 22' : 'MSN 12'] }));
       assert.equal(/pas le minimum attendu/.test(t), m !== 'amenager-evaluation', m);
       assert.equal(/Balises :/.test(t), niveau !== '1P', m);
       assert.ok(t.length < 8000, `${m} ${cadre} ${niveau} : ${t.length}`);
@@ -119,22 +122,28 @@ describe('documents à joindre', () => {
 });
 
 describe('instructions', () => {
-  for (const m of slugs) {
-    it(`${m} : complètes, vaudoises, sans champ oublié`, () => {
-      const t = exemple(m);
+  it('un exemple par module et par niveau, dans la bonne année', () => {
+    for (const m of slugs) {
+      assert.deepEqual(Object.keys(EXEMPLES[m]), NIVEAUX_EXEMPLES);
+      for (const [n, e] of Object.entries(EXEMPLES[m])) assert.ok(n.split('-').includes(e.niveau), `${m} ${n}`);
+    }
+  });
+  for (const m of slugs) for (const n of NIVEAUX_EXEMPLES) {
+    it(`${m} ${n} : complètes, vaudoises, sans champ oublié`, () => {
+      const t = exemple(m, n);
       assert.doesNotMatch(t, /\{\w+\}|undefined|\[object/);
       assert.doesNotMatch(t, HORS_VAUD);
       assert.doesNotMatch(t, /[—–]|\p{Extended_Pictographic}/u);
-      assert.ok(t.includes(EXEMPLES[m].source));
-      assert.ok(t.includes(EXEMPLES[m].codes[0]));
+      assert.ok(t.includes(EXEMPLES[m][n].source));
+      assert.ok(t.includes(EXEMPLES[m][n].codes[0]));
       assert.match(t, /pages \d+ à \d+/);
       assert.doesNotMatch(t, /[^.]\.\.(\s|$)/);
       assert.ok(t.length < 8000, `${t.length} caractères`);
     });
-    it(`${m} : l’exemple n’emploie que des choix du formulaire`, () => {
-      const e = EXEMPLES[m];
+    it(`${m} ${n} : l’exemple n’emploie que des choix du formulaire`, () => {
+      const e = EXEMPLES[m][n];
       assert.deepEqual(Object.keys(e).filter((k) => !(k in CHAMPS[m])), []);
-      assert.ok(exemple(m).includes((e.attentes || e.but || e.cible).replace(/\.$/, '')));
+      assert.ok(exemple(m, n).includes((e.attentes || e.but || e.cible).replace(/\.$/, '')));
       assert.ok(disciplinesDuNiveau(e.niveau).includes(e.discipline));
       const codes = objectifsPour(e.niveau, e.discipline).map((o) => o.code);
       assert.ok(e.codes.every((c) => codes.includes(c)));
@@ -148,7 +157,7 @@ describe('instructions', () => {
     });
   }
   it('allophone : rôle, but et liens suivent le cadre de travail', () => {
-    const t = (cadre) => assembler('allophone', saisieFinale('allophone', { ...CHAMPS.allophone, ...EXEMPLES.allophone, cadre }));
+    const t = (cadre) => assembler('allophone', saisieFinale('allophone', { ...CHAMPS.allophone, ...EX.allophone, cadre }));
     assert.equal(CHOIX.cadres.length, 4);
     for (const cadre of CHOIX.cadres) {
       assert.doesNotMatch(t(cadre), /\{\w+\}|undefined/);
@@ -214,7 +223,7 @@ describe('instructions', () => {
 describe('saisie gardée dans le navigateur', () => {
   it('reprend la durée précisée à la main', () => {
     const m = 'concevoir-seance';
-    const t = assembler(m, saisieFinale(m, { ...CHAMPS[m], ...EXEMPLES[m], duree: '__autre__', dureeAutre: ' 3 périodes ' }));
+    const t = assembler(m, saisieFinale(m, { ...CHAMPS[m], ...EX[m], duree: '__autre__', dureeAutre: ' 3 périodes ' }));
     assert.match(t, /Durée : 3 périodes\./);
     assert.doesNotMatch(t, /__autre__/);
   });
