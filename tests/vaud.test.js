@@ -9,6 +9,7 @@ import { assembler } from '../src/scripts/assembleur.js';
 import { saisieFinale, relireSaisie } from '../src/scripts/module-vaud.js';
 import { constats, partie } from '../src/scripts/constats.js';
 import { CHAMPS, EXEMPLES, CHOIX } from '../src/data/formulaires.js';
+import { PRINCIPES, CHOISIR, SUPPORT, PIEGES, SOURCES } from '../src/data/cua.js';
 import { MODULES } from '../src/data/modules.js';
 
 const slugs = MODULES.map((m) => m.slug);
@@ -84,7 +85,7 @@ describe('instructions', () => {
       assert.ok((e.supports || []).every((x) => CHOIX.supports.includes(x)));
       assert.ok((e.options || []).every((x) => CHOIX.options.includes(x)));
       assert.ok((e.obstacles || []).every((x) => obst.includes(x)));
-      for (const k of ['besoins', 'problemes', 'moyens']) assert.ok((e[k] || []).every((x) => CHOIX[k].includes(x)), k);
+      for (const k of ['besoins', 'universels', 'problemes', 'moyens']) assert.ok((e[k] || []).every((x) => CHOIX[k].includes(x)), k);
       if (e.duree) assert.ok(CHOIX.durees.includes(e.duree) && CHOIX.demarches.includes(e.demarche));
       if (e.temps) assert.ok(CHOIX.temps.includes(e.temps));
     });
@@ -109,6 +110,19 @@ describe('instructions', () => {
     }
     for (const m of slugs) for (let n = 1; n <= 9; n++) assert.ok(exemple(m).includes(`(${n}) `), `${m} ${n}`);
     for (const m of slugs) assert.match(exemple(m), /conception universelle/i, m);
+  });
+  it('CUA : la dernière ligne du socle suit le cycle, dans tous les modules', () => {
+    for (const m of slugs) {
+      const t = (niveau) => assembler(m, saisieFinale(m, { ...CHAMPS[m], niveau }));
+      assert.ok(/Au cycle 1 : montrer/.test(t('2P')) && !/Au cycle 2 : deux/.test(t('2P')), m);
+      assert.ok(/Au cycle 2 : deux/.test(t('7P')) && !/Au cycle 1 : montrer/.test(t('7P')), m);
+    }
+  });
+  it('CUA : la page ne cite que des sources connues, et les cite toutes', () => {
+    const idees = [...PRINCIPES.flatMap((p) => [...p.c1, ...p.c2]), ...CHOISIR, ...SUPPORT, ...PIEGES];
+    const cites = new Set(idees.flatMap((i) => i.src || []));
+    for (const s of cites) assert.ok(SOURCES[s], s);
+    for (const s of Object.keys(SOURCES)) assert.ok(cites.has(s) || s === 'ok', s);
   });
   it('sans document de départ, n’ajoute pas de partie vide', () => {
     const t = assembler('concevoir-seance', { ...CHAMPS['concevoir-seance'], sujet: 'Les plantes' });

@@ -19,6 +19,7 @@ export function partie(texte, n) {
 const RAPPELS = {
   'concevoir-seance': [
     'Vérifiez que chaque choix proposé mène bien au même objectif, et que la durée est tenable.',
+    'Présentez un choix nouveau à la fois et essayez-le avec toute la classe avant de laisser choisir.',
     'Une séance conçue pour tous ne remplace pas les aménagements décidés pour un élève.',
   ],
   'relire-seance': [
@@ -39,6 +40,9 @@ const RAPPELS = {
     'L’autorisation d’un aménagement relève du conseil de direction ; les parents en sont informés.',
   ],
 };
+
+/** Accessibilité des supports : critères du CPHV et fiches du CSPS, résumés (voir data/cua.js). */
+const MISE_EN_PAGE = 'Avant d’imprimer : consigne et exercice sur la même page, texte aligné à gauche, police simple, contraste net, seulement des images utiles.';
 
 export function constats(module, texte, champs = {}) {
   const t = String(texte || '');
@@ -69,5 +73,5 @@ export function constats(module, texte, champs = {}) {
     if (avant && avant !== apres) out.push('Les points indiqués sur la feuille ne sont pas ceux de votre évaluation : contrôlez le barème.');
   }
   if (/\$|\d\s*[×x*+:÷]\s*\d/.test(t)) out.push('La réponse contient des calculs : refaites-les avant de distribuer.');
-  return [...out, ...RAPPELS[module], 'Mentionnez l’IA utilisée et la nature de votre demande.'];
+  return [...out, ...RAPPELS[module], MISE_EN_PAGE, 'Mentionnez l’IA utilisée et la nature de votre demande.'];
 }

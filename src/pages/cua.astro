@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PRINCIPES, CHOISIR, SUPPORT, PIEGES, SOURCES } from '../data/cua.js';
+import { lien } from '../scripts/liens.js';
+const h2 = 'text-xl font-bold mt-9 mb-2';
+const ul = 'list-disc pl-5 space-y-1.5';
+const ordre = Object.keys(SOURCES);
+const numero = (cle) => ordre.indexOf(cle) + 1;
+const listes = [
+  { titre: 'Apprendre à choisir', items: CHOISIR },
+  { titre: 'Une feuille lisible par tous', items: SUPPORT },
+  { titre: 'Pièges à éviter', items: PIEGES },
+];
+---
+<BaseLayout title="La CUA en pratique" description="Conception universelle de l’apprentissage : idées concrètes pour les cycles 1 et 2 de l’école vaudoise, avec leurs sources.">
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 py-8">
+    <h1 class="text-3xl font-bold">La CUA en pratique</h1>
+    <p class="mt-3">La conception universelle de l’apprentissage consiste à prévoir la diversité des élèves avant la leçon, plutôt qu’à corriger après coup. L’objectif est le même pour tous ; les chemins sont ouverts à tous.</p>
+    <ol class="list-decimal pl-5 space-y-1.5 mt-3">
+      <li>Repérer l’obstacle dans la feuille, la consigne ou l’organisation.</li>
+      <li>Prévoir ce qui sert à toute la classe.</li>
+      <li>Ajouter une aide particulière seulement pour l’obstacle qui reste.</li>
+    </ol>
+    <p class="mt-3">Tous les modules suivent cet ordre. Pour l’appliquer à votre leçon : <a href={lien('modules/concevoir-seance/')}>concevoir une séance</a> ou <a href={lien('modules/relire-seance/')}>relire une séance</a>.</p>
+
+    {PRINCIPES.map((p) => (
+      <section>
+        <h2 class={h2}>{p.titre}</h2>
+        <div class="grid sm:grid-cols-2 gap-x-8 gap-y-4">
+          {[['Cycle 1 (1P à 4P)', p.c1], ['Cycle 2 (5P à 8P)', p.c2]].map(([nom, idees]) => (
+            <div>
+              <h3 class="font-bold mb-1">{nom}</h3>
+              <ul class={ul}>
+                {idees.map((i) => <li>{i.t}{(i.src || []).map((s) => <Fragment> <a href={`#source-${s}`} aria-label={`Source ${numero(s)}`}>[{numero(s)}]</a></Fragment>)}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    {listes.map((l) => (
+      <section>
+        <h2 class={h2}>{l.titre}</h2>
+        <ul class={ul}>
+          {l.items.map((i) => <li>{i.t}{(i.src || []).map((s) => <Fragment> <a href={`#source-${s}`} aria-label={`Source ${numero(s)}`}>[{numero(s)}]</a></Fragment>)}</li>)}
+        </ul>
+      </section>
+    ))}
+
+    <h2 class={h2}>Ce que dit la recherche</h2>
+    <p>Une partie des principes de la CUA est appuyée par des preuves, mais son effet global sur les apprentissages reste difficile à prouver <a href="#source-alvarez" aria-label={`Source ${numero('alvarez')}`}>[{numero('alvarez')}]</a>. Dans une revue de treize études, les effets vont de presque nuls à forts selon les classes et les moyens employés <a href="#source-ok" aria-label={`Source ${numero('ok')}`}>[{numero('ok')}]</a>. Essayez un changement à la fois et observez ce qu’il produit chez vos élèves.</p>
+
+    <h2 class={h2}>Sources</h2>
+    <p class="mb-2">Les idées sont résumées et adaptées aux cycles 1 et 2 par cette application ; les documents ne sont pas copiés ici. Celles qui ne portent pas de numéro sont des propositions de l’application.</p>
+    <ol class="list-decimal pl-5 space-y-1.5 text-sm">
+      {ordre.map((c) => <li id={`source-${c}`} class="scroll-mt-20">{SOURCES[c].ref} <a href={SOURCES[c].url} class="break-words">Ouvrir la source</a></li>)}
+    </ol>
+  </article>
+</BaseLayout>

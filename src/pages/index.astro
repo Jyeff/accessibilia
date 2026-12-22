@@ -16,7 +16,7 @@ import { lien } from '../scripts/liens.js';
     {GROUPES.map((g) => (
     <div class="mb-7">
     <h3 class="text-lg font-bold">{g.titre}</h3>
-    <p class="text-sm text-[var(--color-text-secondary)] mb-3">{g.aide}</p>
+    <p class="text-sm text-[var(--color-text-secondary)] mb-3">{g.aide}{g.id === 'cua' && <Fragment> <a href={lien('cua/')}>Voir des idées pour les cycles 1 et 2</a></Fragment>}</p>
     <ul role="list" class="grid grid-cols-1 md:grid-cols-3 gap-4">
       {MODULES.filter((m) => m.groupe === g.id).map((m) => (
         <li>

@@ -42,6 +42,16 @@ export const CHOIX = {
     'Des élèves terminent vite et peuvent aller plus loin',
     'Prendre la parole devant les autres est difficile',
   ],
+  universels: [
+    'Consigne dite, montrée et affichée en images',
+    'Notion montrée avec du matériel et un code couleur stable',
+    'Texte aussi lu à voix haute ou enregistré',
+    'Réponse dite, montrée, dessinée ou écrite',
+    'Travail seul ou à deux, au choix',
+    'Étapes et temps restant visibles',
+    'Coin calme et casques antibruit ouverts à tous',
+    'Boîte à outils en libre accès (lexique, exemple, matériel)',
+  ],
   problemes: [
     'Des élèves entrent difficilement dans la tâche',
     'Des élèves ne finissent pas dans le temps prévu',
@@ -49,6 +59,7 @@ export const CHOIX = {
     'L’attention baisse avant la fin',
     'Des élèves ont du mal à travailler seuls',
     'Le travail mesure surtout la lecture ou l’écriture',
+    'Des élèves n’arrivent pas à choisir, ou copient le choix des autres',
     'Des élèves s’ennuient ou terminent très vite',
   ],
   moyens: ['Pas de tablettes ni d’ordinateurs', 'Pas de projection', 'Peu de place pour bouger', 'Un seul adulte en classe'],
@@ -89,7 +100,7 @@ export const CHOIX = {
 /** Valeur de départ de chaque champ, par module : elle sert aussi à « Effacer ». */
 const COMMUN = { source: '', niveau: '', discipline: '', codes: [], attentes: '', contraintes: '' };
 export const CHAMPS = {
-  'concevoir-seance': { ...COMMUN, sujet: '', duree: '', demarche: '', besoins: [], besoinAutre: '' },
+  'concevoir-seance': { ...COMMUN, sujet: '', duree: '', demarche: '', besoins: [], besoinAutre: '', universels: [] },
   'relire-seance': { ...COMMUN, problemes: [], problemeAutre: '', moyens: [], moyenAutre: '' },
   allophone: { ...COMMUN, cadre: '', niveau_oral: '', niveau_ecrit: '', langue: '', langueAutre: '', supports: [] },
   differencier: { ...COMMUN, but: '', options: [] },
@@ -104,6 +115,7 @@ export const EXEMPLES = {
     attentes: "Nommer les trois états de l'eau et dire ce qui fait passer de l'un à l'autre.",
     duree: '2 périodes', demarche: 'Recherche : partir d’une question ou d’un problème',
     besoins: ['Lire demande beaucoup d’effort à certains élèves', 'L’attention est difficile à maintenir'],
+    universels: ['Réponse dite, montrée, dessinée ou écrite', 'Étapes et temps restant visibles'],
   },
   'relire-seance': {
     source: "Séance sur la digestion, 45 minutes. Les élèves lisent seuls un texte documentaire d'une page, puis répondent par écrit à dix questions. Le texte est distribué et projeté. Je corrige à la fin avec toute la classe. Objectif : expliquer le trajet des aliments dans le corps.",
