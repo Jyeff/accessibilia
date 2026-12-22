@@ -50,7 +50,7 @@ describe('fichier .md', () => {
 
   it('porte le module et la date en tête, le rappel de relecture à la fin', () => {
     assert.match(doc, /^\*Concevoir une séance · 8 novembre 2026\*\n/);
-    assert.match(doc, /À relire et à adapter avant de l'utiliser avec un élève\.\*\n$/);
+    assert.match(doc, /préparé avec Accessibilia et l'aide d'une IA\.\*\n$/);
   });
 
   it('ne garde aucun tiret long', () => {

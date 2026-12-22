@@ -12,7 +12,7 @@ import { CHOIX } from '../../data/formulaires.js';
   <Liste id="duree" label="Durée" items={CHOIX.durees} requis />
   <Liste id="demarche" label="Démarche (facultatif)" items={CHOIX.demarches} vide="Laisser l'IA proposer" />
 </div>
-<Cases legende="Besoins présents dans la classe" modele="besoins" items={CHOIX.besoins} aide="Facultatif. Des besoins, jamais un diagnostic ni un élève désigné. La séance y répondra pour toute la classe." />
+<Cases legende="Besoins présents dans la classe" modele="besoins" items={CHOIX.besoins} aide="Facultatif. La séance y répondra pour toute la classe, sans désigner personne." />
 <Texte id="besoinAutre" label="Autre besoin" facultatif />
-<Cases legende="Moyens à ouvrir à toute la classe" modele="universels" items={CHOIX.universels} aide="Facultatif. Deux ou trois suffisent pour commencer : un choix s'apprend, montrez-le et essayez-le avec la classe." />
+<Cases legende="Moyens à ouvrir à toute la classe" modele="universels" items={CHOIX.universels} aide="Facultatif. Deux ou trois suffisent souvent : trop de choix nouveaux à la fois désorientent les élèves." />
 <DropzoneTextarea id="source" label="Vos idées et documents de départ (facultatif)" rows={4} placeholder="Notes, matériel disponible, activité déjà prévue" />

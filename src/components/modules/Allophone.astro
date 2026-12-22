@@ -22,5 +22,5 @@ import { CHOIX } from '../../data/formulaires.js';
   <Liste id="langue" label="Langue pour traduire le lexique (facultatif)" items={CHOIX.langues} vide="Sans traduction" autre="Autre langue…" />
   <div x-show="langue === '__autre__'" x-cloak><Texte id="langueAutre" label="Précisez la langue" /></div>
 </div>
-<p class="text-xs text-[var(--color-text-secondary)] !mt-2">Choisissez une langue que l’élève sait lire. Si elle est rare dans votre école, ne l’indiquez pas avec d’autres détails : ensemble, ils pourraient désigner quelqu’un.</p>
+<p class="text-xs text-[var(--color-text-secondary)] !mt-2">Le lexique traduit sert surtout si l’élève sait lire cette langue. Une langue rare, ajoutée à d’autres détails, peut suffire à reconnaître quelqu’un.</p>
 <Cases legende="Aides souhaitées" modele="supports" items={CHOIX.supports} />

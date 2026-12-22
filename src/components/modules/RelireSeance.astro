@@ -7,7 +7,7 @@ import { CHOIX } from '../../data/formulaires.js';
 ---
 <DropzoneTextarea id="source" label="La séance à relire" required rows={6} placeholder="Objectif, déroulement, durée, matériel, façon de vérifier l'apprentissage" />
 <ChampsPer />
-<Cases legende="Ce que vous avez observé" modele="problemes" items={CHOIX.problemes} aide="Facultatif. Ce qui se passe en classe, sans désigner d'élève." />
+<Cases legende="Ce que vous avez observé" modele="problemes" items={CHOIX.problemes} aide="Facultatif. Ce qui se passe en classe aide l'IA à chercher l'obstacle dans la séance." />
 <Texte id="problemeAutre" label="Autre observation" facultatif />
 <Cases legende="Limites matérielles" modele="moyens" items={CHOIX.moyens} />
 <Texte id="moyenAutre" label="Autre limite" facultatif />

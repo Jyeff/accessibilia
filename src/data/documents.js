@@ -76,7 +76,7 @@ function balisesPour(module, niveau, discipline, codes) {
  */
 const PORTAIL = 'https://pedagogie.edu-vd.ch/';
 export const URL_PLANIFICATION = PORTAIL + 'moyens-enseignements/mathematiques-1-2';
-const COULEURS = 'L’IA peut mal lire les couleurs du tableau : précisez vous-même la période.';
+const COULEURS = 'L’IA peut mal lire les couleurs du tableau : indiquer la période en toutes lettres évite l’erreur.';
 export const PLANIFICATIONS = [
   { annees: '1P-2P', niveaux: ['1P', '2P'], cycle: 1, url: URL_PLANIFICATION, axes: { 1: [3, 3], 2: [4, 4], 3: [4, 4], 4: [5, 5], 5: [5, 5] } },
   { annees: '3P', niveaux: ['3P'], cycle: 1, url: PORTAIL + 'moyens-enseignements/mathematiques-3e', axes: { 1: [3, 3], 2: [4, 4], 3: [5, 5], 4: [6, 6], 5: [7, 7] } },
@@ -95,7 +95,7 @@ function planificationPour(module, niveau, discipline, codes) {
     return {
       titre: `Aide à la planification ${p.annees} (mathématiques, DGEO, année scolaire 2026-2027)`,
       pages: formatPages([[1, 2], ...axes]),
-      pourquoi: `Ce qui se travaille à chaque période de l’année, et les activités du moyen romand. Ce n’est pas un minimum attendu. ${COULEURS} Prenez l’édition de l’année en cours.`,
+      pourquoi: `Ce qui se travaille à chaque période de l’année, et les activités du moyen romand. Ce n’est pas un minimum attendu. ${COULEURS}`,
       priorite: module === 'concevoir-seance' || module === 'relire-seance',
       planification: true,
       url: p.url,

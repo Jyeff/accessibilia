@@ -33,10 +33,17 @@ for (const nom of readdirSync(sortie, { recursive: true })) {
   const chemin = join(sortie, nom);
   const texte = readFileSync(chemin, 'utf8');
   const racine = '../'.repeat(nom.split(sep).length - 1) || './';
-  const relatif = (nom.endsWith('.js') ? texte.replace(new RegExp('`' + base + '_astro/([^`]+)`', 'g'), 'new URL(`$1`,import.meta.url).href') : texte)
+  let relatif = (nom.endsWith('.js') ? texte.replace(new RegExp('`' + base + '_astro/([^`]+)`', 'g'), 'new URL(`$1`,import.meta.url).href') : texte)
     .replaceAll(`="${base}`, `="${racine}`).replaceAll(`url(${base}`, `url(${racine}`)
     // Chargement à la demande (Vite) : adresse calculée depuis le script lui-même.
     .replaceAll('return`' + base + '`+e', 'return new URL(`../`+e,import.meta.url).href');
+  // Espaces insécables avant « : ; ? ! » et dans les guillemets : le signe ne passe pas seul à la ligne.
+  // Seulement entre deux balises, hors scripts, styles et textes préformatés.
+  if (nom.endsWith('.html')) {
+    relatif = relatif.split(/(<(script|style|pre|textarea)\b[\s\S]*?<\/\2>)/).map((m, i) => (i % 3 === 0
+      ? m.replace(/>[^<>]+(?=<)/g, (t) => t.replace(/ (?=[:;?!»])/g, '\u00a0').replace(/« /g, '«\u00a0'))
+      : i % 3 === 1 ? m : '')).join('');
+  }
   if (relatif.replaceAll('https://jyeff.github.io' + base, '').replaceAll('https://github.com/Jyeff' + base, '').includes(base)) throw new Error('Lien absolu restant dans ' + nom);
   if (relatif !== texte) writeFileSync(chemin, relatif);
 }

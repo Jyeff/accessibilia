@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ANNEE_MOYENS } from '../data/moyens.js';
+import { URL_CGE, URL_360, URL_ALLOPHONES, URL_FLS, URL_CUA, URL_PER, URL_CAHIERS, PLANIFICATIONS, URL_TRANSITION } from '../data/documents.js';
+const h2 = 'titre-barre text-xl font-bold mt-8 mb-2';
+const ul = 'list-disc pl-5 space-y-1.5';
+---
+<BaseLayout title="Choisir son IA" description="Copilot, Euria ou un modèle local : ce qui les distingue, ce que vaut leur réponse et pourquoi les données d’élèves restent en dehors.">
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 py-8">
+    <h1 class="text-3xl font-bold">Choisir son IA</h1>
+    <p class="mt-3">Les instructions d’Accessibilia fonctionnent avec toute IA qui accepte un long message et des fichiers joints. Voici ce qui distingue les principales.</p>
+
+    <div class="grid sm:grid-cols-2 gap-4 mt-5">
+      <section class="card rounded-xl p-5">
+        <h2 class="text-lg font-bold">Copilot</h2>
+        <p class="mt-1.5">Accessible avec un compte edu-vd.ch, financé par la DGEO. Avec un compte professionnel ou scolaire, Microsoft s’engage à ne pas entraîner ses modèles avec les échanges <a href="https://learn.microsoft.com/copilot/microsoft-365/enterprise-data-protection">(conditions)</a>.</p>
+        <p class="mt-1.5">C’est l’IA en ligne que la DGEO recommande.</p>
+        <p class="mt-3"><a href="https://m365.cloud.microsoft/chat">Ouvrir Copilot</a></p>
+      </section>
+      <section class="card rounded-xl p-5">
+        <h2 class="text-lg font-bold">Euria</h2>
+        <p class="mt-1.5">L’IA d’Infomaniak, entreprise suisse. Les échanges sont traités en Suisse et ne servent pas à entraîner des modèles <a href="https://www.infomaniak.com/fr/support/faq/1369/decouvrir-euria-lassistant-ia-souverain-et-gratuit">(conditions)</a>. Une version gratuite existe.</p>
+        <p class="mt-1.5">Elle n’est pas dans la sélection de la DGEO. On s’y connecte avec une adresse privée, car l’adresse edu-vd.ch est réservée aux outils recommandés.</p>
+        <p class="mt-3"><a href="https://euria.infomaniak.com">Ouvrir Euria</a></p>
+      </section>
+      <section class="card rounded-xl p-5">
+        <h2 class="text-lg font-bold">Un modèle local</h2>
+        <p class="mt-1.5">Il est installé sur l’ordinateur, par exemple avec LM Studio, et rien ne sort de la machine : c’est la seule solution que la DGEO admet pour des données à protéger. C’est aussi la plus sobre. En contrepartie, il demande une installation, et un petit modèle suit moins bien de longues instructions.</p>
+      </section>
+      <section class="card rounded-xl p-5">
+        <h2 class="text-lg font-bold">Une autre IA</h2>
+        <p class="mt-1.5">Deux questions aident à en juger : les échanges servent-ils à entraîner le modèle, et où sont-ils conservés ? La réponse se trouve dans les conditions d’utilisation, et parfois dans un réglage à désactiver.</p>
+      </section>
+    </div>
+    <p class="mt-4 text-sm text-[var(--color-text-secondary)]">D’après le cadre d’usages des IA génératives de la DGEO (février 2026) et les pages d’Infomaniak et de Microsoft consultées en décembre 2026. Ces offres changent vite.</p>
+
+    <h2 id="reponse" class={h2 + ' scroll-mt-24'}>Ce que vaut une réponse d’IA</h2>
+    <p>L’IA ne connaît ni vos élèves ni votre classe, et il lui arrive de se tromper avec assurance. Sa réponse est une base de travail : elle ouvre des pistes et nourrit votre réflexion.</p>
+    <p class="mt-2">Ses erreurs ont une cause simple : elle compose un texte vraisemblable, pas un texte vérifié. Elle peut ainsi inventer une référence, se tromper dans un calcul ou proposer une activité séduisante qui passe à côté de l’objectif.</p>
+
+    <h2 id="donnees" class={h2 + ' scroll-mt-24'}>Pourquoi laisser les données d’élèves en dehors</h2>
+    <p>Un texte envoyé à une IA en ligne quitte votre ordinateur, et on ne peut plus vraiment le reprendre. Pour un élève, un diagnostic ou une difficulté scolaire peut avoir des conséquences longtemps après. Le secret de fonction couvre aussi ces informations.</p>
+    <p class="mt-2">Un nom retiré ne suffit pas toujours : une langue rare, une année et un village peuvent désigner un seul enfant. Et l’IA n’en a pas besoin. « La lecture d’une longue consigne fait obstacle » lui est plus utile qu’un portrait ou un diagnostic.</p>
+
+    <h2 id="textes" class={h2 + ' scroll-mt-24'}>Les textes protégés</h2>
+    <p>Un manuel, un album ou un article appartient à ses auteurs, et le déposer dans une IA revient à le transmettre à un tiers. Un titre, un numéro de page et une description dans vos mots suffisent souvent à obtenir une bonne proposition.</p>
+
+    <h2 class={h2}>Signaler l’usage de l’IA</h2>
+    <p>Dire à des collègues ou à des parents qu’un document a été préparé avec une IA leur permet de le lire en connaissance de cause. Les documents exportés depuis Accessibilia portent déjà cette mention, que vous pouvez modifier.</p>
+
+    <h2 id="documents" class={h2 + ' scroll-mt-24'}>Les documents de référence</h2>
+    <p class="mb-2">Joints à la demande, ils évitent que l’IA réponde de mémoire ou s’appuie sur un autre plan d’études. Chaque module indique lesquels sont utiles, avec les pages.</p>
+    <ul class={ul}>
+      <li><a href={URL_PER}>Plan d’études romand en ligne</a> et <a href={URL_CAHIERS}>cahiers PDF à télécharger</a> (© CIIP)</li>
+      <li><a href={URL_CGE}>Cadre général de l’évaluation</a>, 6e édition, 2022</li>
+      <li><a href={URL_360}>Concept 360°</a></li>
+      <li><a href={URL_CUA}>Directives de la conception universelle de l’apprentissage</a>, version 3.0, en français (© CAST, 2024)</li>
+      <li><a href={URL_ALLOPHONES}>Élèves allophones dans l’école vaudoise</a></li>
+      <li><a href={URL_FLS}>Référentiel français langue seconde</a>, cycles 1 à 3 (DGEO)</li>
+      <li>Balises du PER (DGEO, octobre 2020) : le minimum attendu, année par année, en français, mathématiques et sciences de la 3P à la 8P, et en allemand de la 5P à la 8P. Un plancher pour repérer qui a besoin de plus d’appui, jamais le but de l’enseignement. Elles étaient annoncées comme une version à l’essai en 2020-2021 : une plus récente existe peut-être. Nous n’avons pas trouvé de lien public.</li>
+      <li>Aides à la planification de mathématiques (DGEO, année scolaire 2026-2027), sur le portail pédagogique vaudois : {PLANIFICATIONS.map((p, i) => <>{i ? ', ' : ''}<a href={p.url}>{p.annees}</a></>)}. Elles répartissent les apprentissages et les activités du moyen romand sur l’année. Ce n’est pas l’équivalent des Balises, qui donnent un minimum attendu. Nous n’en avons pas de la 6P à la 8P. Une nouvelle édition paraît en principe chaque année scolaire.</li>
+      <li><a href={URL_TRANSITION}>Document de transition 2P-3P</a>, mathématiques (DGEO, juin 2026) : une page, pour la fin de la 2P et le début de la 3P.</li>
+      <li>Liste des moyens d’enseignement officiels de la DGEO, année scolaire {ANNEE_MOYENS} : l’application rappelle le titre du moyen selon l’année et la discipline. Elle ne contient aucun extrait de ces ouvrages.</li>
+    </ul>
+  </article>
+</BaseLayout>

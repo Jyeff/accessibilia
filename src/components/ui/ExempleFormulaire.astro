@@ -19,7 +19,7 @@ const lien = 'text-sm py-1 underline underline-offset-4 cursor-pointer';
         if (typeof this.fillExample !== 'function') return;
         this.sauvegarde = null;
         this.fillExample();
-        this.$dispatch('inclusia-feedback', 'Formulaire rempli avec un exemple : relisez-le ou modifiez-le avant de générer.');
+        this.$dispatch('inclusia-feedback', 'Formulaire rempli avec un exemple, que vous pouvez modifier.');
       },
       effacer() {
         if (typeof this.resetForm !== 'function') return;

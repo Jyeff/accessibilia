@@ -2,7 +2,7 @@
 export const DEMARCHE = ['Repérer l’obstacle', 'Prévoir pour toute la classe', 'Ajouter une aide particulière'];
 
 export const GROUPES = [
-  { id: 'cua', titre: 'Pour toute la classe', aide: 'Prévoir la diversité des élèves dès la préparation : c’est la conception universelle de l’apprentissage (CUA).' },
+  { id: 'cua', titre: 'Pour toute la classe', aide: 'Préparer ou revoir une leçon avec des chemins ouverts à tous.' },
   { id: 'besoin', titre: 'Pour un besoin précis', aide: 'Ces modules partent aussi de la CUA : d’abord ce qui sert à tous, puis l’aide particulière.' },
 ];
 
@@ -20,7 +20,7 @@ export const MODULES = [
       'Prévoir plusieurs façons d’entrer dans la tâche, de comprendre et de répondre, ouvertes à tous.',
       'Garder une aide particulière pour l’obstacle qui reste. L’objectif ne change pas.',
     ],
-    ia: "Elle conçoit la séance à partir des trois principes de la conception universelle : plusieurs façons de s'engager, de recevoir l'information et de répondre. Elle ne connaît pas votre classe : ajustez les durées et les choix.",
+    ia: "Elle conçoit la séance à partir des trois principes de la conception universelle : plusieurs façons de s'engager, de recevoir l'information et de répondre. Elle ne connaît pas votre classe : les durées et les choix sont des ordres de grandeur.",
   },
   {
     slug: 'relire-seance',
@@ -35,7 +35,7 @@ export const MODULES = [
       'Proposer quelques changements utiles à toute la classe, en gardant ce qui marche déjà.',
       'Ajouter une aide particulière seulement si ces changements ne suffisent pas.',
     ],
-    ia: "Elle relève ce qui fonctionne déjà, cherche les obstacles dans la séance et non chez les élèves, puis propose quelques changements. Ce sont des hypothèses : vous connaissez votre classe.",
+    ia: "Elle relève ce qui fonctionne déjà, cherche les obstacles dans la séance et non chez les élèves, puis propose quelques changements. Ce sont des hypothèses, à confronter à ce que vous avez vu en classe.",
   },
   {
     slug: 'allophone',
@@ -50,7 +50,7 @@ export const MODULES = [
       'Rendre l’activité plus claire pour toute la classe : images, gestes, mots expliqués.',
       'Ajouter l’aide de langue qui manque encore : lexique bilingue, phrases modèles.',
     ],
-    ia: "Elle adapte l'activité à votre cadre (classe ordinaire, CIF, groupe ou classe d'accueil) et règle la langue sur les niveaux du Référentiel français langue seconde de la DGEO. Elle peut se tromper dans les traductions : faites-les relire.",
+    ia: "Elle adapte l'activité à votre cadre (classe ordinaire, CIF, groupe ou classe d'accueil) et règle la langue sur les niveaux du Référentiel français langue seconde de la DGEO. Ses traductions sont utiles pour démarrer, mais moins sûres dans les langues peu répandues.",
   },
   {
     slug: 'differencier',
@@ -65,7 +65,7 @@ export const MODULES = [
       'Clarifier la consigne pour toute la classe, puis ouvrir trois parcours vers le même objectif.',
       'Renforcer les repères d’un parcours, sans désigner personne.',
     ],
-    ia: 'Elle propose trois parcours vers le même objectif : avec repères, direct, avec défi. Elle ne connaît pas votre classe : à vous de choisir ce qui convient.',
+    ia: 'Elle propose trois parcours vers le même objectif : avec repères, direct, avec défi. Les trois ne sont pas toujours nécessaires : un seul peut suffire.',
   },
   {
     slug: 'amenager-evaluation',

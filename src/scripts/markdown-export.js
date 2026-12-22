@@ -177,8 +177,7 @@ export function documentMarkdown(html, opts) {
   const titre = (opts && opts.titre ? String(opts.titre).trim() : '') || "Accessibilia";
   const corps = sansTiretLong(htmlVersMarkdown(html));
   return `*${titre} · ${dateEnClair(opts && opts.date)}*\n\n${corps}\n\n---\n\n`
-    + "*Document préparé avec Accessibilia, à partir d'instructions confiées à une IA. "
-    + "À relire et à adapter avant de l'utiliser avec un élève.*\n";
+    + "*Document préparé avec Accessibilia et l'aide d'une IA.*\n";
 }
 
 /**

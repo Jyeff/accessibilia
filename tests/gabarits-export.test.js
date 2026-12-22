@@ -69,10 +69,9 @@ describe('gabarits : habillage du document', () => {
     assert.match(html, /^<p class="doc-entete" [^>]*>Lire &amp; écrire · 5 novembre 2026<\/p>/);
   });
 
-  it("dit en fin de document d'où vient le texte, et qu'il est à relire", () => {
+  it("dit en fin de document d'où vient le texte, et qu'une IA y a servi", () => {
     // Un document imprimé circule sans l'écran qui l'accompagnait.
-    assert.match(html, /préparé avec Accessibilia, à partir d'instructions confiées à une IA/);
-    assert.match(html, /À relire et à adapter/);
+    assert.match(html, /préparé avec Accessibilia et l'aide d'une IA/);
   });
 
   it('écrit la date en français, avec « 1er »', () => {

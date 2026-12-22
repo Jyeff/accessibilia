@@ -1,5 +1,5 @@
 ---
-/** Étape 2 : règles d'usage, documents à joindre, instructions à copier, réponse à coller. */
+/** Étape 2 : documents à joindre, instructions à copier, réponse à coller. */
 import { lien } from '../../scripts/liens.js';
 const titre = 'text-base font-bold text-[var(--color-text-primary)]';
 const bloc = 'card rounded-lg p-4 space-y-3';
@@ -8,27 +8,17 @@ const bloc = 'card rounded-lg p-4 space-y-3';
   <h2 class="text-xl font-bold">Vos instructions sont prêtes</h2>
   <p>Elles demandent à l’IA de suivre la CUA dans l’ordre : repérer l’obstacle, prévoir pour toute la classe, puis seulement ajouter une aide particulière.</p>
 
-  <section class="rounded-lg border border-amber-300 bg-amber-50 p-4 space-y-2" aria-labelledby="regles-titre">
-    <h3 id="regles-titre" class="text-base font-bold text-amber-950">1. Vérifier ce qui va sortir de cette page</h3>
-    <ul class="list-disc pl-5 text-sm text-amber-950 space-y-1">
-      <li>Aucune donnée d’élève : ni nom, ni note, ni bilan, ni programme personnalisé, ni détail qui permettrait de reconnaître quelqu’un.</li>
-      <li>Aucun texte publié dont l’utilisation dans une IA n’est pas permise.</li>
-      <li>Dans le doute, abstenez-vous.</li>
-    </ul>
-    <p class="text-sm text-amber-950"><a href={lien('regles/')} class="underline">Règles de la DGEO sur l’IA</a></p>
-  </section>
-
   <section class={bloc} aria-labelledby="documents-titre">
-    <h3 id="documents-titre" class={titre}>2. Préparer les documents à joindre</h3>
+    <h3 id="documents-titre" class={titre}>1. Les documents à joindre</h3>
     <template x-if="documents.length">
       <div class="space-y-3">
-        <p class="text-sm text-[var(--color-text-secondary)]">Sans eux, l’IA répond de mémoire et risque de s’appuyer sur un autre plan d’études. Joignez-les à votre demande avec le bouton d’ajout de fichier de l’IA.</p>
+        <p class="text-sm text-[var(--color-text-secondary)]">Sans eux, l’IA répond de mémoire et risque de s’appuyer sur un autre plan d’études. Ils s’ajoutent avec le bouton de pièce jointe de l’IA.</p>
         <ul class="space-y-2">
           <template x-for="d in documents" :key="d.titre">
             <li class="rounded-lg border border-[var(--color-border)] p-3 text-sm">
               <p class="font-semibold text-[var(--color-text-primary)]" x-text="d.titre"></p>
               <p><span class="font-semibold" x-text="d.pages"></span><span x-show="d.balises || d.pages.startsWith('pages')"> du fichier PDF</span></p>
-              <p class="text-[var(--color-text-secondary)]"><span x-text="d.priorite ? 'À joindre.' : 'Facultatif.'"></span> <span x-text="d.pourquoi"></span></p>
+              <p class="text-[var(--color-text-secondary)]"><span x-text="d.priorite ? 'Le plus utile.' : 'En complément.'"></span> <span x-text="d.pourquoi"></span></p>
               <p>
                 <a x-show="d.url" x-bind:href="d.url || null" target="_blank" rel="noopener noreferrer" class="text-[var(--color-accent)] underline">Ouvrir : <span x-text="d.ou"></span><span class="sr-only"> (nouvel onglet)</span></a>
                 <span x-show="!d.url" class="text-[var(--color-text-secondary)]">Document <span x-text="d.ou"></span>.</span>
@@ -38,21 +28,21 @@ const bloc = 'card rounded-lg p-4 space-y-3';
         </ul>
         <details class="text-sm">
           <summary class="cursor-pointer text-[var(--color-accent)]">Le fichier est trop lourd ? N’en garder que ces pages</summary>
-          <p class="mt-1 text-[var(--color-text-secondary)]">Ouvrez le PDF, choisissez Imprimer, puis « Enregistrer en PDF », et indiquez les numéros de pages ci-dessus. Vous obtenez un petit fichier plus facile à lire pour l’IA.</p>
+          <p class="mt-1 text-[var(--color-text-secondary)]">Dans la fenêtre d’impression du PDF, « Enregistrer en PDF » avec les pages ci-dessus donne un petit fichier, plus facile à lire pour l’IA.</p>
         </details>
-        <p class="text-xs text-[var(--color-text-secondary)]">Le PER est protégé (© CIIP). Son site ne précise pas s’il peut être déposé dans une IA : en cas de doute, recopiez dans vos mots l’attente visée, dans le champ prévu à l’étape 1.</p>
+        <p class="text-xs text-[var(--color-text-secondary)]">Le PER est protégé (© CIIP). Son site ne précise pas s’il peut être déposé dans une IA. L’autre solution est d’écrire l’attente visée dans vos mots, à l’étape 1.</p>
       </div>
     </template>
     <div x-show="moyen" class="rounded-lg border border-[var(--color-border)] p-3 text-sm">
       <p class="font-semibold text-[var(--color-text-primary)]">Moyen d’enseignement officiel <span x-text="anneeMoyens"></span></p>
       <p x-text="moyen"></p>
-      <p class="text-[var(--color-text-secondary)]">Si vous partez d’une de ses activités, donnez à l’IA son titre et sa page, et décrivez-la dans vos mots à l’étape 1. L’IA ne connaît pas le contenu exact du moyen et risque de l’inventer. L’ouvrage est protégé : ne le déposez pas en entier.</p>
+      <p class="text-[var(--color-text-secondary)]">L’IA n’en connaît pas le contenu exact et risque de l’inventer. Pour partir d’une de ses activités, son titre, sa page et une description dans vos mots à l’étape 1 donnent un meilleur résultat. L’ouvrage lui-même est protégé.</p>
     </div>
-    <p x-show="!documents.length" class="text-sm text-[var(--color-text-secondary)]">Aucun cahier précis pour cette discipline. Choisissez une discipline du PER à l’étape 1 pour savoir lequel joindre.</p>
+    <p x-show="!documents.length" class="text-sm text-[var(--color-text-secondary)]">Aucun cahier précis pour cette discipline. Avec une discipline du PER à l’étape 1, l’application indique lequel est utile.</p>
   </section>
 
   <section class={bloc} aria-labelledby="copie-titre">
-    <h3 id="copie-titre" class={titre}>3. Copier les instructions dans l’IA</h3>
+    <h3 id="copie-titre" class={titre}>2. Les instructions à copier</h3>
     <div class="flex flex-wrap gap-2" x-data="{ copie: false }">
       <button type="button" @click="copie = await window.__copier(assembledPrompt); setTimeout(() => copie = false, 2500)" class="btn btn-primary">
         <span x-text="copie ? 'Instructions copiées' : 'Copier les instructions'">Copier les instructions</span>
@@ -61,9 +51,10 @@ const bloc = 'card rounded-lg p-4 space-y-3';
       <button type="button" @click="step = 1" class="btn btn-secondary">Modifier la demande</button>
     </div>
     <ul class="text-sm space-y-1.5">
-      <li><a href="https://m365.cloud.microsoft/chat" target="_blank" rel="noopener noreferrer" class="font-semibold text-[var(--color-accent)] underline">Ouvrir Copilot<span class="sr-only"> (nouvel onglet)</span></a> avec votre compte edu-vd.ch : l’outil à préférer.</li>
-      <li><a href="https://euria.infomaniak.com" target="_blank" rel="noopener noreferrer" class="font-semibold text-[var(--color-accent)] underline">Ouvrir Euria<span class="sr-only"> (nouvel onglet)</span></a>, l’IA suisse d’Infomaniak : sans votre adresse professionnelle.</li>
+      <li><a href="https://m365.cloud.microsoft/chat" target="_blank" rel="noopener noreferrer" class="font-semibold text-[var(--color-accent)] underline">Ouvrir Copilot<span class="sr-only"> (nouvel onglet)</span></a>, avec votre compte edu-vd.ch</li>
+      <li><a href="https://euria.infomaniak.com" target="_blank" rel="noopener noreferrer" class="font-semibold text-[var(--color-accent)] underline">Ouvrir Euria<span class="sr-only"> (nouvel onglet)</span></a>, l’IA suisse d’Infomaniak, avec une adresse privée</li>
     </ul>
+    <p class="text-sm text-[var(--color-text-secondary)]">Tout ce qui est copié ici part chez le fournisseur de l’IA, d’où l’intérêt d’y décrire des obstacles plutôt que des élèves. <a href={lien('choisir-ia/')} class="text-[var(--color-accent)] underline">Ce qui distingue ces IA</a></p>
     <p class="text-sm text-[var(--color-text-secondary)]">
       Longueur : <span x-text="assembledPrompt.length.toLocaleString('fr-CH')"></span> caractères.
       <span x-show="assembledPrompt.length > 7800">Si Copilot refuse un message aussi long, téléchargez le fichier .txt, joignez-le et écrivez : « Suis les instructions du fichier joint ».</span>
@@ -75,9 +66,9 @@ const bloc = 'card rounded-lg p-4 space-y-3';
   </section>
 
   <section class={bloc} x-data="{ colle: '' }" aria-labelledby="retour-titre">
-    <h3 id="retour-titre" class={titre}>4. Coller ici la réponse de l’IA</h3>
-    <label for="reponse-ia" class="block text-sm text-[var(--color-text-secondary)]">La page la met en forme, signale des points à contrôler et permet de la corriger, de l’imprimer ou de la télécharger. Rien n’est envoyé.</label>
-    <textarea id="reponse-ia" x-model="colle" rows="6" class="w-full rounded-lg border px-3 py-2 text-sm resize-y" placeholder="Réponse copiée depuis Copilot ou Euria"></textarea>
+    <h3 id="retour-titre" class={titre}>3. La réponse de l’IA</h3>
+    <label for="reponse-ia" class="block text-sm text-[var(--color-text-secondary)]">Collée ici, elle est mise en forme, avec les points qui méritent un second regard. Vous pouvez la modifier, l’imprimer ou la télécharger. Rien n’est envoyé.</label>
+    <textarea id="reponse-ia" x-model="colle" rows="6" class="w-full rounded-lg border px-3 py-2 text-sm resize-y" placeholder="Réponse copiée depuis l’IA"></textarea>
     <button type="button" x-bind:disabled="!colle.trim()" @click="applyResult(colle)" class="btn btn-primary disabled:opacity-50 disabled:cursor-not-allowed">Afficher la réponse</button>
   </section>
 </div>

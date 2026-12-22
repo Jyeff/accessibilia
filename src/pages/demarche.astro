@@ -14,11 +14,11 @@ const ordre = Object.keys(SOURCES);
 const numero = (cle) => ordre.indexOf(cle) + 1;
 
 const PAS = [
-  { qui: 'Vous', titre: 'Décrire la leçon', texte: 'L’année, la discipline, l’objectif du PER et ce qui peut bloquer. Jamais de nom ni de détail sur un élève.' },
-  { qui: 'Accessibilia', titre: 'Préparer les instructions', texte: 'Elles suivent la CUA. L’application indique aussi les documents à joindre, avec les pages.' },
-  { qui: 'Vous', titre: 'Copier et joindre', texte: 'Dans Euria, sans adresse <span class="whitespace-nowrap">edu-vd.ch</span>, ou dans Copilot, avec votre compte <span class="whitespace-nowrap">edu-vd.ch</span>. L’application n’envoie rien elle-même.' },
-  { qui: 'L’IA', titre: 'Proposer un brouillon', texte: 'Elle s’appuie sur vos réponses et sur les documents joints. Elle peut se tromper.' },
-  { qui: 'Vous', titre: 'Relire et adapter', texte: 'Vous vérifiez, vous corrigez et vous choisissez. La leçon reste la vôtre.' },
+  { qui: 'Vous', titre: 'Décrire la leçon', texte: 'L’année, la discipline, l’objectif du PER et ce qui peut faire obstacle. Plus c’est concret, plus la réponse sera utile.' },
+  { qui: 'Accessibilia', titre: 'Préparer les instructions', texte: 'Elles suivent la CUA. L’application indique aussi les documents utiles à joindre, avec les pages.' },
+  { qui: 'Vous', titre: 'Copier et joindre', texte: 'Vous collez les instructions dans l’IA de votre choix, avec les documents. L’application n’envoie rien elle-même.' },
+  { qui: 'L’IA', titre: 'Faire une proposition', texte: 'Elle s’appuie sur vos réponses et sur les documents joints, mais elle ne connaît pas votre classe.' },
+  { qui: 'Vous', titre: 'En faire votre leçon', texte: 'La proposition ouvre des pistes. Ce que vous savez de vos élèves en fait une leçon.' },
 ];
 const ORDRE_CUA = [
   'Il se trouve dans la feuille, la consigne ou l’organisation, pas dans l’élève.',
@@ -34,7 +34,7 @@ const SOMMAIRE = [
 const autres = [
   { id: 'choisir', titre: 'Apprendre à choisir', idee: 'Un choix nouveau à la fois, essayé d’abord avec toute la classe.', items: CHOISIR },
   { id: 'feuille', titre: 'Une feuille lisible par tous', idee: 'La police, la mise en page, les images et les consignes.', items: SUPPORT },
-  { id: 'pieges', titre: 'Pièges à éviter', idee: 'Ce qui part d’une bonne intention, mais éloigne de l’objectif.', items: PIEGES },
+  { id: 'pieges', titre: 'Ce qui éloigne de l’objectif', idee: 'Des pratiques courantes, souvent bien intentionnées, et ce que la recherche en dit.', items: PIEGES },
 ];
 ---
 <BaseLayout title="Découvrir la démarche" description="Comment Accessibilia prépare vos instructions pour l’IA, et comment la conception universelle de l’apprentissage rend une leçon accessible aux cycles 1 et 2.">
@@ -43,7 +43,7 @@ const autres = [
     <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-7 flex items-center justify-between gap-6">
       <div class="min-w-0 max-w-3xl">
         <h1 class="text-3xl font-bold">Découvrir la démarche</h1>
-        <p class="mt-2">Accessibilia vous aide à préparer des leçons accessibles à toute la classe. Elle s’appuie sur la conception universelle de l’apprentissage (CUA) et prépare les instructions à donner à une IA. Vous gardez toutes les décisions.</p>
+        <p class="mt-2">Accessibilia vous aide à préparer des leçons accessibles à toute la classe. Elle s’appuie sur la conception universelle de l’apprentissage (CUA) et prépare les instructions à donner à une IA.</p>
       </div>
       <RobotHaut taille="petit" />
     </div>
@@ -67,7 +67,7 @@ const autres = [
           </li>
         ))}
       </ol>
-      <p class="mt-4 max-w-4xl">Une question vague donne une réponse vague. Les modules posent les bonnes questions avant l’IA, puis vous donnent des repères pour relire sa réponse. Voyez aussi les <a href={lien('regles/')}>règles à respecter avec une IA</a>.</p>
+      <p class="mt-4 max-w-4xl">Une question vague donne une réponse vague : c’est pourquoi les modules partent de l’objectif et des obstacles. Pour aller plus loin : <a href={lien('choisir-ia/')}>quelle IA choisir</a> et <a href={lien('choisir-ia/') + '#reponse'}>ce que vaut sa réponse</a>.</p>
     </section>
 
     <section id="cua" class="scroll-mt-24" aria-labelledby="cua-titre">
@@ -88,7 +88,7 @@ const autres = [
 
     <section id="idees" class="scroll-mt-24" aria-labelledby="idees-titre">
       <h2 id="idees-titre" class={h2}>Des idées pour la classe</h2>
-      <p class="mb-4 max-w-4xl">Les trois premiers thèmes sont les trois principes de la CUA, avec des idées par cycle. Ouvrez ceux qui vous intéressent. Un numéro entre crochets mène à la source.</p>
+      <p class="mb-4 max-w-4xl">Les trois premiers thèmes sont les trois principes de la CUA, avec des idées par cycle. Un numéro entre crochets mène à la source.</p>
       <div class="space-y-3">
         {PRINCIPES.map((p) => (
           <details id={p.id} class={volet}>
@@ -111,7 +111,7 @@ const autres = [
 
     <section aria-labelledby="recherche-titre">
       <h2 id="recherche-titre" class={h2}>Ce que dit la recherche</h2>
-      <p class="max-w-4xl">Une partie des principes de la CUA est appuyée par des preuves, mais son effet global sur les apprentissages reste difficile à prouver <a href="#source-alvarez" aria-label={`Source ${numero('alvarez')}`}>[{numero('alvarez')}]</a>. Dans une revue de treize études, les effets vont de presque nuls à forts selon les classes et les moyens employés <a href="#source-ok" aria-label={`Source ${numero('ok')}`}>[{numero('ok')}]</a>. Essayez un changement à la fois et observez ce qu’il produit chez vos élèves.</p>
+      <p class="max-w-4xl">Une partie des principes de la CUA est appuyée par des preuves, mais son effet global sur les apprentissages reste difficile à prouver <a href="#source-alvarez" aria-label={`Source ${numero('alvarez')}`}>[{numero('alvarez')}]</a>. Dans une revue de treize études, les effets vont de presque nuls à forts selon les classes et les moyens employés <a href="#source-ok" aria-label={`Source ${numero('ok')}`}>[{numero('ok')}]</a>. Changer une chose à la fois permet de voir ce qui agit vraiment dans votre classe.</p>
     </section>
 
     <section aria-label="Sources">

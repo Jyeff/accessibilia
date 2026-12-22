@@ -122,8 +122,7 @@ export function habiller(contenuHtml, opts) {
   const enTete = '<p class="doc-entete" style="font-size:' + g.note + 'pt;color:' + COULEUR_NOTE + ';font-weight:bold">'
     + echapper(titre) + ' · ' + echapper(date) + '</p>';
   const fin = '<p class="doc-fin" style="font-size:' + g.note + 'pt;color:' + COULEUR_NOTE + '">'
-    + "Document préparé avec Accessibilia, à partir d'instructions confiées à une IA. "
-    + "À relire et à adapter avant de l'utiliser avec un élève.</p>";
+    + "Document préparé avec Accessibilia et l'aide d'une IA.</p>";
   return enTete + (contenuHtml || '') + fin;
 }
 

@@ -23,13 +23,13 @@ const BIRTH_PATTERN = /\bnée?\s+(?:le|en)\s+\d|\bdate de naissance\b/i;
 const NAME_PATTERN = /(?<=\S[ ,])\p{Lu}\p{Ll}+[ -]\p{Lu}\p{Ll}+/u;
 
 const MESSAGES = {
-  diagnosis: "Un terme médical apparaît. Remplacez-le par ce que l'on observe en classe : aucune donnée de santé ne doit être copiée dans une IA.",
-  avs: 'Un numéro AVS semble présent : retirez-le.',
-  phone: 'Un numéro de téléphone semble présent : retirez-le.',
-  email: 'Une adresse électronique est présente : retirez-la.',
-  address: 'Une adresse semble présente : retirez-la si elle concerne une personne réelle.',
-  birth: 'Une date de naissance semble présente : retirez-la.',
-  name: "Un prénom et un nom semblent présents. Si c'est une personne de l'école, retirez-les ; un personnage ou un auteur ne pose pas de problème.",
+  diagnosis: "Un terme médical apparaît. Ce que l'on observe en classe renseigne mieux l'IA, et évite de lui confier une donnée de santé.",
+  avs: 'Un numéro AVS semble présent. Il partirait avec vos instructions.',
+  phone: 'Un numéro de téléphone semble présent. Il partirait avec vos instructions.',
+  email: 'Une adresse électronique est présente. Elle partirait avec vos instructions.',
+  address: 'Une adresse semble présente. Si elle est réelle, elle partirait avec vos instructions.',
+  birth: 'Une date de naissance semble présente. Elle partirait avec vos instructions.',
+  name: "Un prénom et un nom semblent présents. Sans importance pour un personnage ou un auteur ; pour une personne de l'école, ils partiraient avec vos instructions.",
 };
 
 const sansAccents = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
