@@ -25,8 +25,8 @@ export const SOURCES = {
 export const ETAPES = [
   { t: 'Fixer le but, séparé du moyen. « Expliquer le trajet de l’eau » est un but ; « par écrit » est un moyen, sauf si écrire est visé.', src: ['bergeron'] },
   { t: 'Regarder la situation : ce que la classe sait déjà et ce qu’elle aime, vos méthodes, le matériel. Les obstacles apparaissent en croisant les deux.', src: ['bergeron'] },
-  { t: 'Améliorer la leçon : ce qui change dans le matériel, la façon d’enseigner et la disposition de la classe. En garder une trace écrite.', src: ['bergeron'] },
-  { t: 'Faire vivre la leçon, observer les progrès, puis ajuster.', src: ['bergeron'] },
+  { t: 'Améliorer la séance : ce qui change dans le matériel, la façon d’enseigner et la disposition de la classe. En garder une trace écrite.', src: ['bergeron'] },
+  { t: 'Faire vivre la séance, observer les progrès, puis ajuster.', src: ['bergeron'] },
 ];
 
 /** Trois principes du CAST, avec des idées par cycle. */
@@ -44,7 +44,7 @@ export const PRINCIPES = [
     c2: [
       { t: 'Donner le texte et sa version lue à voix haute quand la lecture n’est pas l’objectif.', src: ['cphv', 'cast'] },
       { t: 'Expliquer les mots de la discipline et garder les mêmes mots pour tous, plutôt que de les simplifier pour certains.', src: ['maulini'] },
-      { t: 'Varier les représentations sur un ensemble de leçons : il n’est pas nécessaire de tout proposer à chaque leçon.', src: ['ayer'] },
+      { t: 'Varier les représentations sur un ensemble de séances : il n’est pas nécessaire de tout proposer à chaque séance.', src: ['ayer'] },
     ],
   },
   {

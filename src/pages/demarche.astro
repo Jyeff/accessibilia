@@ -14,11 +14,11 @@ const ordre = Object.keys(SOURCES);
 const numero = (cle) => ordre.indexOf(cle) + 1;
 
 const PAS = [
-  { qui: 'Vous', titre: 'Décrire la leçon', texte: 'L’année, la discipline, l’objectif du PER et ce qui peut faire obstacle. Plus c’est concret, plus la réponse sera utile.' },
+  { qui: 'Vous', titre: 'Décrire l’activité', texte: 'L’année, la discipline, l’objectif du PER et ce qui peut faire obstacle. Plus c’est concret, plus la réponse sera utile.' },
   { qui: 'Accessibilia', titre: 'Préparer les instructions', texte: 'Elles suivent la CUA. L’application indique aussi les documents utiles à joindre, avec les pages.' },
   { qui: 'Vous', titre: 'Copier et joindre', texte: 'Vous collez les instructions dans l’IA de votre choix, avec les documents. L’application n’envoie rien elle-même.' },
   { qui: 'L’IA', titre: 'Faire une proposition', texte: 'Elle s’appuie sur vos réponses et sur les documents joints, mais elle ne connaît pas votre classe.' },
-  { qui: 'Vous', titre: 'En faire votre leçon', texte: 'La proposition ouvre des pistes. Ce que vous savez de vos élèves en fait une leçon.' },
+  { qui: 'Vous', titre: 'En faire votre activité', texte: 'La proposition ouvre des pistes. Ce que vous savez de vos élèves en fait une activité pour votre classe.' },
 ];
 const ORDRE_CUA = [
   'Il se trouve dans la feuille, la consigne ou l’organisation, pas dans l’élève.',
@@ -37,13 +37,13 @@ const autres = [
   { id: 'pieges', titre: 'Ce qui éloigne de l’objectif', idee: 'Des pratiques courantes, souvent bien intentionnées, et ce que la recherche en dit.', items: PIEGES },
 ];
 ---
-<BaseLayout title="Découvrir la démarche" description="Comment Accessibilia prépare vos instructions pour l’IA, et comment la conception universelle de l’apprentissage rend une leçon accessible aux cycles 1 et 2.">
+<BaseLayout title="Découvrir la démarche" description="Comment Accessibilia prépare vos instructions pour l’IA, et comment la conception universelle de l’apprentissage rend une activité accessible aux cycles 1 et 2.">
   <div class="relative overflow-hidden text-white surface-marque">
     <DecorHaut />
     <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-7 flex items-center justify-between gap-6">
       <div class="min-w-0 max-w-3xl">
         <h1 class="text-3xl font-bold">Découvrir la démarche</h1>
-        <p class="mt-2">Accessibilia vous aide à préparer des leçons accessibles à toute la classe. Elle s’appuie sur la conception universelle de l’apprentissage (CUA) et prépare les instructions à donner à une IA.</p>
+        <p class="mt-2">Accessibilia vous aide à préparer des activités accessibles à toute la classe. Elle s’appuie sur la conception universelle de l’apprentissage (CUA) et prépare les instructions à donner à une IA.</p>
       </div>
       <RobotHaut taille="petit" />
     </div>
@@ -57,7 +57,7 @@ const autres = [
     </nav>
 
     <section id="etapes" class="scroll-mt-24" aria-labelledby="etapes-titre">
-      <h2 id="etapes-titre" class={h2}>De votre leçon à la classe, en cinq étapes</h2>
+      <h2 id="etapes-titre" class={h2}>De votre activité à la classe, en cinq étapes</h2>
       <ol role="list" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
         {PAS.map((p, i) => (
           <li class={`card rounded-xl p-5${i === 4 ? ' sm:col-span-2 lg:col-span-1' : ''}`}>
@@ -72,7 +72,7 @@ const autres = [
 
     <section id="cua" class="scroll-mt-24" aria-labelledby="cua-titre">
       <h2 id="cua-titre" class={h2}>La CUA, au cœur de chaque étape</h2>
-      <p class="max-w-4xl">La conception universelle de l’apprentissage consiste à prévoir la diversité des élèves avant la leçon, plutôt qu’à corriger après coup. L’objectif est le même pour tous ; les chemins sont ouverts à tous. Les cinq modules, et toutes les instructions données à l’IA, suivent le même ordre :</p>
+      <p class="max-w-4xl">La conception universelle de l’apprentissage consiste à prévoir la diversité des élèves dès la préparation, plutôt qu’à corriger après coup. L’objectif est le même pour tous ; les chemins sont ouverts à tous. Les cinq modules, et toutes les instructions données à l’IA, suivent le même ordre :</p>
       <ol role="list" class="grid md:grid-cols-3 gap-4 mt-4">
         {DEMARCHE.map((nom, i) => (
           <li class="card rounded-xl p-5">
@@ -81,9 +81,9 @@ const autres = [
           </li>
         ))}
       </ol>
-      <h3 class="text-lg font-bold mt-7 mb-2">Préparer une leçon en quatre temps</h3>
+      <h3 class="text-lg font-bold mt-7 mb-2">Préparer une séance en quatre temps</h3>
       <div class="max-w-4xl"><Idees items={ETAPES} numero={numero} ordonnee /></div>
-      <p class="mt-4">Pour l’appliquer à votre leçon : <a href={lien('modules/concevoir-seance/')}>concevoir une séance</a> ou <a href={lien('modules/relire-seance/')}>relire une séance</a>.</p>
+      <p class="mt-4">Pour l’appliquer : <a href={lien('modules/concevoir-seance/')}>concevoir une séance</a> ou <a href={lien('modules/relire-seance/')}>relire une séance</a>.</p>
     </section>
 
     <section id="idees" class="scroll-mt-24" aria-labelledby="idees-titre">

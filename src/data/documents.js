@@ -58,7 +58,7 @@ function balisesPour(module, niveau, discipline, codes) {
     return [{
       titre: `Balises du PER, ${discipline.toLowerCase()} ${a}P-${b}P (DGEO, octobre 2020)`,
       pages: formatPages(pages),
-      pourquoi: 'Le minimum attendu cette année-là, pour repérer qui a besoin de plus d’appui. Un plancher, pas le but de la leçon.',
+      pourquoi: 'Le minimum attendu cette année-là, pour repérer qui a besoin de plus d’appui. Un plancher, pas le but de l’enseignement.',
       priorite: module === 'differencier' || module === 'amenager-evaluation',
       balises: true,
       url: '',
