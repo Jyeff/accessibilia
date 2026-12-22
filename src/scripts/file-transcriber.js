@@ -88,7 +88,7 @@ function loadMammoth() {
     mammothPromise = new Promise((resolve, reject) => {
       if (window.mammoth) return resolve(window.mammoth);
       const s = document.createElement('script');
-      s.src = (import.meta.env?.BASE_URL || '/').replace(/\/?$/, '/') + 'vendor/mammoth/mammoth.browser.min.js';
+      s.src = (document.documentElement.dataset.racine || '/') + 'vendor/mammoth/mammoth.browser.min.js';
       s.onload = () => window.mammoth ? resolve(window.mammoth) : reject(new Error('mammoth non initialisé'));
       s.onerror = () => reject(new Error('Chargement mammoth impossible'));
       document.head.appendChild(s);

@@ -1,1 +1,1 @@
-var e=`/inclusia-vaud/test/_astro/pdf.worker.TGcf_-kp.mjs`;export{e as default};
+var e=new URL(`pdf.worker.TGcf_-kp.mjs`,import.meta.url).href;export{e as default};

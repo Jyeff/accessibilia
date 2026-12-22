@@ -4,8 +4,8 @@
  *   node scripts/publier.mjs final  → docs/       (version finale, docs/test/ est gardé)
  */
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { cpSync, existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { join, sep } from 'node:path';
 
 const version = process.argv[2];
 if (!['test', 'final'].includes(version)) {
@@ -14,17 +14,32 @@ if (!['test', 'final'].includes(version)) {
 }
 const sortie = 'dist';
 const cible = version === 'test' ? 'docs/test' : 'docs';
+const base = version === 'test' ? '/inclusia-vaud/test/' : '/inclusia-vaud/';
 rmSync(sortie, { recursive: true, force: true });
 execFileSync(process.execPath, ['node_modules/astro/bin/astro.mjs', 'build'], {
   stdio: 'inherit',
   env: {
     ...process.env,
-    BASE_SITE: version === 'test' ? '/inclusia-vaud/test/' : '/inclusia-vaud/',
+    BASE_SITE: base,
     DOSSIER_SORTIE: './' + sortie,
     PUBLIC_VERSION_TEST: version === 'test' ? 'oui' : '',
     ASTRO_TELEMETRY_DISABLED: '1',
   },
 });
+// Liens internes rendus relatifs : le site marche ainsi à n'importe quelle adresse,
+// et changer le nom du dépôt ne le casse pas.
+for (const nom of readdirSync(sortie, { recursive: true })) {
+  if (!/\.(html|css|js)$/.test(nom) || nom.startsWith('vendor')) continue;
+  const chemin = join(sortie, nom);
+  const texte = readFileSync(chemin, 'utf8');
+  const racine = '../'.repeat(nom.split(sep).length - 1) || './';
+  const relatif = (nom.endsWith('.js') ? texte.replace(new RegExp('`' + base + '_astro/([^`]+)`', 'g'), 'new URL(`$1`,import.meta.url).href') : texte)
+    .replaceAll(`="${base}`, `="${racine}`).replaceAll(`url(${base}`, `url(${racine}`)
+    // Chargement à la demande (Vite) : adresse calculée depuis le script lui-même.
+    .replaceAll('return`' + base + '`+e', 'return new URL(`../`+e,import.meta.url).href');
+  if (relatif.replaceAll('https://jyeff.github.io' + base, '').includes(base)) throw new Error('Lien absolu restant dans ' + nom);
+  if (relatif !== texte) writeFileSync(chemin, relatif);
+}
 if (existsSync(cible)) {
   for (const nom of readdirSync(cible)) {
     if (version === 'final' && nom === 'test') continue;
