@@ -9,13 +9,24 @@
  * `{nom}` est remplacé par la valeur du formulaire (assembleur.js).
  */
 
+/**
+ * Socle de tous les modules : la conception universelle de l'apprentissage (CUA), placée avant
+ * toute autre règle par l'assembleur. Trois principes et neuf directives du CAST (version 3.0,
+ * 2024), résumés avec nos mots et leur numéro officiel. Tout nouveau module en hérite.
+ */
+export const SOCLE_CUA = [
+  "Applique d'abord la conception universelle de l'apprentissage (CUA, directives du CAST 3.0) : elle guide toute la réponse. Dans l'ordre : 1. repère ce qui, dans le support, la consigne, la réponse attendue ou l'organisation, peut faire obstacle ; 2. prévois ce qui sert à toute la classe, avec des choix ouverts à tous ; 3. n'ajoute une aide ou un aménagement particulier que pour l'obstacle qui reste.",
+  "Engagement : (7) intérêts et identités, choix, climat sûr ; (8) effort et persévérance, but qui a du sens, défi dosé, entraide, retour utile ; (9) capacité émotionnelle, attentes claires, faire le point.",
+  "Représentation : (1) perception, même information sous deux formes ; (2) langue et symboles expliqués, autres langues accueillies ; (3) connaissances reliées à ce qui est connu, idées essentielles visibles.",
+  "Action et expression : (4) interaction, plusieurs façons de répondre, outils accessibles ; (5) expression et communication, productions variées, soutien qui diminue ; (6) stratégie, étapes, organisation, suivi des progrès.",
+  "L'obstacle est dans la situation, pas dans l'élève : aucun diagnostic, rien qui désigne quelqu'un devant la classe. L'objectif d'apprentissage ne change jamais.",
+];
+
 export const REGLES_COMMUNES = [
-  "École obligatoire du canton de Vaud (Suisse romande), harmonisation HarmoS : cycle 1 = 1P à 4P (4 à 8 ans), cycle 2 = 5P à 8P (8 à 12 ans). La référence est le Plan d'études romand (PER). N'emploie ni les programmes, ni les niveaux de classe, ni les sigles, ni les dispositifs d'un autre pays. Vocabulaire et usages suisses romands : septante, huitante, nonante ; francs et centimes.",
-  "Un besoin naît de la rencontre entre un élève et une situation. Adapte la situation (support, consigne, format de réponse, organisation), jamais l'objectif d'apprentissage. Ne présente pas l'élève comme le problème, ne pose et n'évoque aucun diagnostic.",
-  "Distingue ce qui est visé (l'objectif), les savoir-faire de la discipline qui y mènent, et ce que la tâche exige en plus sans que ce soit visé : lire le support, écrire, copier, tracer. N'allège que ce troisième groupe. Lire est un moyen dans un problème de mathématiques, c'est l'objectif dans une activité de lecture.",
-  "La mémoire de travail est limitée : avant d'ajouter une aide, retire ce qui ne sert pas l'objectif, et ne demande jamais deux efforts en même temps (écouter et copier, déchiffrer et raisonner).",
-  "Propose peu d'aides, tenables chaque jour en classe. Dis à quel signe observable une aide provisoire peut être retirée. Un outil qui compense un obstacle durable ne se retire pas sans l'avis de l'équipe.",
-  "Prévois un vrai choix pour l'élève (ordre, support, forme de la réponse) et rien qui le désigne devant la classe.",
+  "École obligatoire du canton de Vaud (Suisse) : cycle 1 = 1P à 4P (4 à 8 ans), cycle 2 = 5P à 8P (8 à 12 ans). La référence est le Plan d'études romand (PER). N'emploie ni programme, ni niveau de classe, ni sigle, ni dispositif d'un autre pays. Usages suisses romands : septante, huitante, nonante ; francs et centimes.",
+  "Distingue ce qui est visé (l'objectif), les savoir-faire de la discipline qui y mènent, et ce que la tâche exige en plus sans que ce soit visé : lire le support, écrire, copier, tracer. N'allège que ce troisième groupe. Lire est un moyen en mathématiques, l'objectif en lecture.",
+  "Avant d'ajouter une aide, retire ce qui ne sert pas l'objectif. Ne demande jamais deux efforts en même temps (écouter et copier).",
+  "Propose peu d'aides, tenables chaque jour en classe. Un outil qui compense un obstacle durable ne se retire pas sans l'avis de l'équipe.",
 ];
 
 export const REGLES_REDACTION = [
@@ -25,11 +36,11 @@ export const REGLES_REDACTION = [
 ];
 
 export const REGLE_DOCUMENTS = {
-  avec: "L'enseignant peut joindre des documents officiels, listés ici : {documents}. S'ils sont joints, ils priment sur ce que tu sais : appuie-toi sur la progression des apprentissages et les attentes fondamentales de la bonne année, et indique le document et la page utilisés. S'ils ne sont pas joints ou pas lisibles, écris en tête des notes « Réponse établie sans les documents officiels » et n'en reconstitue pas le contenu.",
+  avec: "L'enseignant peut joindre des documents officiels, listés ici : {documents}. S'ils sont joints, ils priment : appuie-toi sur la progression des apprentissages et les attentes fondamentales de la bonne année, et cite le document et la page. Sinon, écris en tête des notes « Réponse établie sans les documents officiels » et n'en reconstitue pas le contenu.",
   sans: "Aucun document officiel n'est prévu pour cette demande : n'en cite aucun de mémoire.",
 };
 
-const GESTES = "« 3 gestes prioritaires » : pour chacun, trois lignes intitulées « Geste : », « Signe observable : » (ce que l'on voit quand l'élève réussit sans cette aide) et « Retrait de l'aide : » (ce que l'adulte cesse alors de fournir). Termine par une ligne « Indicateur de suivi : », ce qui devrait changer et dans quel délai.";
+const GESTES = "« 3 gestes prioritaires », trois lignes chacun : « Geste : », « Signe observable : » (l'élève réussit sans cette aide), « Retrait de l'aide : » (ce que l'adulte cesse alors de fournir). Puis « Indicateur de suivi : », ce qui devrait changer et quand.";
 
 /**
  * Où l'enseignant·e travaille avec les élèves allophones. Le rôle, le but, les conseils et le
@@ -72,16 +83,6 @@ export function regleEvaluation(niveau) {
   return "Dès la 5P, une épreuve sommative reçoit une note de 1 à 6 ; le seuil de suffisance est la note 4.";
 }
 
-/**
- * Conception universelle de l'apprentissage : les trois principes et les neuf directives du CAST
- * (version 3.0, 2024), résumés avec nos mots et leur numéro officiel.
- */
-const CUA = [
-  "Conception universelle de l'apprentissage (CUA, directives du CAST, version 3.0, 2024) : prévoir la diversité des élèves dès la préparation, avec des choix ouverts à tous, pour que chacun apprenne à conduire son propre apprentissage. Trois principes, neuf directives :",
-  "Engagement, le pourquoi. (7) Intérêts et identités : choix, lien avec le vécu, plaisir, climat sûr. (8) Effort et persévérance : but qui a du sens, défi dosé, entraide, retour qui dit quoi faire ensuite. (9) Capacité émotionnelle : attentes claires, repérer ce que l'on ressent, faire le point.",
-  "Représentation, le quoi. (1) Perception : même information sous deux formes au moins. (2) Langue et symboles : mots, symboles et notations expliqués, autres langues accueillies. (3) Connaissances : lien avec ce qui est connu, idées essentielles visibles, transfert.",
-  "Action et expression, le comment. (4) Interaction : plusieurs façons de répondre et de manipuler, outils d'aide accessibles. (5) Expression et communication : productions variées, soutien qui diminue. (6) Stratégie : but compris, étapes, organisation, suivi des progrès.",
-];
 const CUA_USAGE = "Cite une directive par son numéro et son nom, seulement là où la séance la met vraiment en œuvre : ne cherche pas à cocher les neuf. Un choix sert l'objectif ; deux ou trois options suffisent. La CUA ne change pas l'objectif du PER et ne remplace pas les aménagements décidés pour un élève.";
 const EVALUER = "distingue ce qui est évalué de ce que la tâche exige en plus (lire, écrire, tracer) et n'ouvre des choix que sur ce second point";
 
@@ -98,7 +99,6 @@ export const INSTRUCTIONS = {
     ],
     tache: "Conçois une séance accessible à toute la classe dès le départ, selon la CUA.",
     contraintes: [
-      ...CUA,
       CUA_USAGE,
       "Pars de l'objectif, cherche ce qui pourrait empêcher des élèves de l'atteindre dans une séance habituelle, puis conçois la séance pour lever ces obstacles pour tous.",
       "Au début, les élèves savent ce qu'ils vont apprendre et pourquoi. À la fin, chacun dit, montre ou écrit ce qu'il a appris. Si aucune démarche n'est précisée, choisis-en une et justifie-la en une phrase.",
@@ -128,7 +128,6 @@ export const INSTRUCTIONS = {
     ],
     tache: "Relis cette séance à la lumière de la CUA et propose quelques améliorations réalistes.",
     contraintes: [
-      ...CUA,
       CUA_USAGE,
       "Commence par ce qui fonctionne déjà. Appuie chaque remarque sur un élément précis de la séance. Si la description n'en dit rien, écris « non précisé » : ne conclus pas à un manque.",
       "Cherche l'obstacle dans la séance, pas chez les élèves. Présente les causes comme des hypothèses à vérifier.",
@@ -160,11 +159,11 @@ export const INSTRUCTIONS = {
     tache: '{but}',
     contraintes: [
       "{conseil}",
-      "Les attentes précisées par l'enseignant priment. Certains élèves ont un programme personnalisé avec d'autres objectifs : rappelle dans les notes de vérifier que l'activité y correspond, sans en supposer le contenu.",
+      "Les attentes précisées par l'enseignant priment. Rappelle dans les notes de vérifier l'activité si un élève suit un programme personnalisé, sans en supposer le contenu.",
       "Règle la langue sur les niveaux indiqués, l'oral et l'écrit pouvant différer. Grand débutant à l'écrit (A1.1-A1.2, peu ou pas scolarisé, ou lisant une autre écriture) : lettres, mots, copie courte, textes déjà connus à l'oral. Débutant (A1-A2) : phrases très simples, consigne montrée et dite, réponses par le geste, le dessin, un mot, une phrase à compléter. Intermédiaire (A2-B1) : phrases reliées, amorces, reformulation des consignes. Avancé (B1-B2) : consigne de la classe, lexique et attendus explicités. Niveau inconnu : donne la consigne principale en trois versions, débutant, intermédiaire, avancé.",
       "Au cycle 1, travaille surtout l'oral : gestes, images, objets, comptines, jeux, histoires. En 1P-2P, n'attends ni lecture ni écriture autonomes.",
       "Un niveau de français débutant n'est pas un niveau de pensée débutant : supports de l'âge de l'élève, mots de la discipline gardés et expliqués par l'image, l'exemple ou la traduction. Explique les verbes de consigne.",
-      "Un élève allophone peut être né en Suisse ou arrivé récemment. Être allophone n'est ni un trouble ni une difficulté d'apprentissage. Les erreurs de français sont des étapes. Apprendre la langue de l'école demande cinq à sept ans.",
+      "Un élève allophone peut être né en Suisse ou arrivé récemment. Être allophone n'est pas un trouble. Les erreurs de français sont des étapes. Apprendre la langue de l'école demande cinq à sept ans.",
       "Les langues de l'élève sont un appui : brouillon, échange avec un camarade, comparaison des langues ouverte à toute la classe. Pose des questions à l'élève ; n'affirme rien sur sa langue ni sur sa culture.",
       "Garde le texte fourni, raccourci au besoin, lignes numérotées et mots clés en gras ; transforme surtout les questions. Si le texte manque, écris « [coller ici le texte étudié] ».",
       "{contraintes}",
@@ -173,7 +172,7 @@ export const INSTRUCTIONS = {
       "## 1. À remettre à l'élève",
       "L'activité adaptée ; un lexique en tableau, noms avec leur déterminant et verbes de consigne compris, avec les colonnes Mot, Traduction en {langue}, Exemple (sans colonne de traduction si la langue n'est pas précisée) ; des phrases modèles à compléter. S'il y a des traductions, ajoute sous le tableau : « Traductions proposées par une IA, à faire vérifier par une personne qui lit cette langue. » Pour les 1P-3P, remplace ce qui se lit par ce que l'adulte dit, montre et fait manipuler.",
       "## 2. Notes pour l'enseignant·e",
-      "« Ce que l'on peut attendre » : tableau Tâche, Production possible à ce niveau, Comment l'observer sans pénaliser le français. « Images et objets à prévoir », décrits en mots. « En classe » : travail à deux, temps d'écoute, fatigue, place des langues, et les aides à offrir d'emblée à tous (conception universelle). « Lien avec les collègues » : {lien}. " + GESTES,
+      "« Pour toute la classe » : deux ou trois aides à offrir d'emblée à tous. « Ce que l'on peut attendre » : tableau Tâche, Production possible à ce niveau, Comment l'observer sans pénaliser le français. « Images et objets à prévoir », décrits en mots. « En classe » : travail à deux, temps d'écoute, fatigue, place des langues. « Lien avec les collègues » : {lien}. " + GESTES,
     ],
     source: 'Activité de départ',
   },
@@ -189,7 +188,7 @@ export const INSTRUCTIONS = {
     ],
     tache: "Écris trois versions de cette consigne qui visent exactement le même objectif, avec un étayage différent.",
     contraintes: [
-      "Applique la conception universelle de l'apprentissage (CUA) aux trois versions : la même information sous deux formes au moins (écrite, dite, montrée), deux façons de répondre au choix, un but qui a du sens pour les élèves. Les aides restent à la disposition de tous.",
+      "Les trois versions partagent une base commune, conçue pour tous : même information sous deux formes au moins (écrite, dite, montrée), deux façons de répondre au choix. Les aides restent à la disposition de chacun.",
       "La différenciation porte sur le chemin, pas sur la destination : supports, étapes et aides, forme de la production, durée, matériel, travail seul ou à plusieurs.",
       "Parcours avec repères : étapes numérotées, exemple ou amorce, données inutiles retirées, une seule action par consigne. Il allège la lecture, la copie ou le tracé quand ils ne sont pas visés, jamais ce qui l'est.",
       "Parcours direct : consigne claire et complète, sans aide ajoutée.",
@@ -203,7 +202,7 @@ export const INSTRUCTIONS = {
       "## 1. À remettre aux élèves",
       "Trois sous-titres : « Parcours avec repères », « Parcours direct », « Parcours avec défi ». Pour chacun, la consigne, puis deux ou trois critères de réussite en « je ». Aucun mot qui désigne un niveau d'élève (soutien, faible, avancé, difficulté).",
       "## 2. Notes pour l'enseignant·e",
-      "Ce que chaque parcours change et pourquoi ; relances possibles ; comment laisser choisir et changer de parcours ; ce qu'il faut observer pour l'objectif. " + GESTES,
+      "« Pour toute la classe » : les obstacles repérés dans la consigne de départ et ce que la base commune prévoit pour les lever. Puis : ce que chaque parcours change et pourquoi ; relances possibles ; comment laisser choisir et changer de parcours ; ce qu'il faut observer pour l'objectif. " + GESTES,
     ],
     source: 'Consigne de départ',
   },
@@ -221,11 +220,12 @@ export const INSTRUCTIONS = {
     ],
     tache: "Classe ce que chaque exercice exige, puis propose la même évaluation avec des aménagements qui portent seulement sur ce qui n'est pas évalué.",
     contraintes: [
-      "Un aménagement change les modalités. Il ne change ni la quantité de matière à apprendre, ni les objectifs, ni le barème. Toute modification qui ne remplit pas ces trois conditions est une adaptation, qui relève d'un programme personnalisé : signale-la dans les notes, ne l'écris pas dans l'évaluation.",
-      "Seule réserve : le nombre d'exercices ou de questions peut diminuer si chaque élément évalué reste vérifié et si le barème est revu dans la même proportion : le seuil de suffisance reste au même pourcentage des points. Indique alors le calcul.",
+      "Ici, la CUA porte sur la clarté et l'accès à l'épreuve, jamais sur les objectifs, les questions ou le barème. Un choix de réponse n'est ouvert que s'il laisse vérifier la même chose.",
+      "Un aménagement change les modalités. Il ne change ni la quantité de matière à apprendre, ni les objectifs, ni le barème. Sinon c'est une adaptation, qui relève d'un programme personnalisé : signale-la dans les notes, ne l'écris pas dans l'évaluation.",
+      "Seule réserve : réduire le nombre de questions, si chaque élément évalué reste vérifié et si le barème est revu en proportion, avec le seuil de suffisance au même pourcentage des points. Indique le calcul.",
       "{regle_annee}",
-      "Aménagements à préférer : lire ou reformuler les consignes ; davantage de temps ; outils de référence ; technologie d'aide (correcteur orthographique, synthèse vocale, prédicteur de mots, dictée vocale, zoom) ; présentation plus claire ; consignes découpées ; réponse orale ou dictée quand écrire n'est pas évalué ; support déjà tracé quand tracer n'est pas évalué. Pour toute autre idée, écris « à valider avec l'établissement ».",
-      "Un outil qui donne la réponse à ce qui est évalué est exclu : pas de texte lu dans une évaluation de lecture, pas de correcteur dans une évaluation d'orthographe, pas de calculatrice dans une évaluation de calcul.",
+      "Aménagements à préférer : consignes lues, reformulées ou découpées ; davantage de temps ; outils de référence ; technologie d'aide (correcteur, synthèse ou dictée vocale, prédicteur de mots, zoom) ; présentation plus claire ; réponse orale ou dictée quand écrire n'est pas évalué ; support déjà tracé quand tracer n'est pas évalué. Pour toute autre idée, écris « à valider avec l'établissement ».",
+      "Exclus tout outil qui donne la réponse à ce qui est évalué : texte lu en lecture, correcteur en orthographe, calculatrice en calcul.",
       "Garde chaque question, sa difficulté, ses points et ses documents. Ne donne ni indice ni réponse. Si un document manque, garde le renvoi et signale-le.",
       "Les aménagements déjà décidés priment : reprends-les tous. S'ils touchent à ce qui est évalué, pose la question dans les notes.",
       "N'attribue aucune note, aucun point obtenu ni appréciation : l'évaluation des élèves revient à l'enseignant.",
@@ -239,7 +239,7 @@ export const INSTRUCTIONS = {
       "## 3. Fiche d'annonce",
       "Seulement si elle est demandée, sinon écris « Non demandée. » : date « à compléter », type d'évaluation, objectifs, critères, façon de se préparer, matériel et aides permises, sans dévoiler les questions.",
       "## 4. Notes pour l'enseignant·e",
-      "« Aménagements retenus », trois à six : l'aide, l'exigence allégée, aide provisoire ou compensation. « Contrôle du barème ». « À ne pas aménager », et pourquoi. « Pour tous, la prochaine fois » : une ou deux améliorations de l'épreuve utiles à toute la classe (conception universelle). " + GESTES + " Dernière ligne, mot pour mot : « Aménagements à faire autoriser par le conseil de direction, parents informés ; cette proposition ne remplace ni sa décision ni un programme personnalisé. »",
+      "« Pour toute la classe » : ce qui peut rendre l'épreuve plus accessible à tous dès maintenant (consignes, mise en page, clarté des critères). « Aménagements retenus », pour l'obstacle qui reste, trois à six : l'aide, l'exigence allégée, aide provisoire (dis à quel signe la retirer) ou compensation. « Contrôle du barème ». « À ne pas aménager », et pourquoi. Dernière ligne, mot pour mot : « Aménagements à faire autoriser par le conseil de direction, parents informés ; cette proposition ne remplace ni sa décision ni un programme personnalisé. »",
     ],
     source: "Évaluation de la classe",
   },

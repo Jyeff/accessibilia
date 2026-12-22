@@ -73,7 +73,7 @@ describe('instructions', () => {
       assert.ok(t.includes(EXEMPLES[m].codes[0]));
       assert.match(t, /pages \d+ à \d+/);
       assert.doesNotMatch(t, /[^.]\.\.(\s|$)/);
-      assert.ok(t.length < 9000, `${t.length} caractères`);
+      assert.ok(t.length < 8000, `${t.length} caractères`);
     });
     it(`${m} : l’exemple n’emploie que des choix du formulaire`, () => {
       const e = EXEMPLES[m];
@@ -101,7 +101,13 @@ describe('instructions', () => {
     assert.match(t('Cours intensif de français (CIF)'), /tu aides .*CIF[\s\S]*objectif langagier/);
   });
   it('CUA : les neuf directives, et des modules qui la citent tous', () => {
-    for (const m of ['concevoir-seance', 'relire-seance']) for (let n = 1; n <= 9; n++) assert.ok(exemple(m).includes(`(${n}) `), `${m} ${n}`);
+    // Tout module, présent ou futur : le socle CUA suit le rôle et précède toute autre règle.
+    for (const m of slugs) {
+      const titres = [...exemple(m).matchAll(/^# (.+)$/gm)].map((x) => x[1]);
+      assert.match(titres[1], /conception universelle/, m);
+      assert.match(exemple(m), /toute la classe/);
+    }
+    for (const m of slugs) for (let n = 1; n <= 9; n++) assert.ok(exemple(m).includes(`(${n}) `), `${m} ${n}`);
     for (const m of slugs) assert.match(exemple(m), /conception universelle/i, m);
   });
   it('sans document de départ, n’ajoute pas de partie vide', () => {

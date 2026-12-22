@@ -2,7 +2,7 @@
  * Assemble les instructions à copier dans une IA. Fonctions pures : la page les affiche,
  * les tests les relisent.
  */
-import { INSTRUCTIONS, CADRES, regleEvaluation, REGLES_COMMUNES, REGLES_REDACTION, REGLE_DOCUMENTS } from '../data/instructions.js';
+import { INSTRUCTIONS, SOCLE_CUA, CADRES, regleEvaluation, REGLES_COMMUNES, REGLES_REDACTION, REGLE_DOCUMENTS } from '../data/instructions.js';
 import { objectifsPour } from '../data/per.js';
 import { documentsAJoindre } from '../data/documents.js';
 
@@ -50,6 +50,9 @@ export function assembler(module, saisie) {
   return [
     '# Rôle',
     'Tu es ' + remplir(m.role, valeurs) + '.',
+    '',
+    '# Point de départ : conception universelle (CUA)',
+    puces(SOCLE_CUA),
     '',
     '# Règles valables pour toute la réponse',
     puces([...REGLES_COMMUNES, ...REGLES_REDACTION]),

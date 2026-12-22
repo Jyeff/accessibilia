@@ -1,6 +1,6 @@
 export const GROUPES = [
   { id: 'cua', titre: 'Pour toute la classe', aide: 'Prévoir la diversité des élèves dès la préparation : c’est la conception universelle de l’apprentissage (CUA).' },
-  { id: 'besoin', titre: 'Pour un besoin précis', aide: 'Quand la préparation pour tous ne suffit pas.' },
+  { id: 'besoin', titre: 'Pour un besoin précis', aide: 'Ces modules partent aussi de la CUA : d’abord ce qui sert à tous, puis l’aide particulière.' },
 ];
 
 export const MODULES = [
