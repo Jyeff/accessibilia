@@ -1,5 +1,6 @@
 ---
 import Affichage from './Affichage.astro';
+import Logo from './Logo.astro';
 import Nom from './Nom.astro';
 import { lien } from '../../scripts/liens.js';
 const pages = [
@@ -13,11 +14,7 @@ const ici = Astro.url.pathname;
 <header class="no-print sm:sticky top-0 z-50 surface-marque text-white">
   <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-x-4 min-h-16 py-1" aria-label="Navigation principale">
     <a href={lien()} class="flex items-center gap-2.5 no-underline text-white">
-      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" fill="currentColor">
-        <circle cx="12" cy="8" r="4"/>
-        <path d="M4 28c0-5.523 3.582-10 8-10s8 4.477 8 10"/>
-        <path class="logo-etincelle" fill="#FBBF24" d="M25 3 L26.4 7.6 L31 9 L26.4 10.4 L25 15 L23.6 10.4 L19 9 L23.6 7.6 Z"/>
-      </svg>
+      <Logo />
       <span class="text-lg font-bold tracking-tight"><Nom /></span>
     </a>
     <div class="flex flex-wrap items-center gap-x-1">
