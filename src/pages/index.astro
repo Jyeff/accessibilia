@@ -27,11 +27,18 @@ const rond = 'w-11 h-11 rounded-full bg-[var(--color-module-active)] text-[var(-
   <section class="relative overflow-hidden text-white surface-marque" aria-labelledby="accueil-titre">
     <DecorHaut />
     <div class={`relative ${cadre} pt-7 pb-10 flex items-center justify-between gap-6`}>
-      <div class="relative min-w-0 max-w-[47rem]">
+      <div class="relative min-w-0 max-w-[50rem]">
         <h1 id="accueil-titre" class="text-4xl sm:text-5xl font-bold leading-tight mb-1"><Nom /></h1>
         <p class="text-xl sm:text-2xl font-bold text-blue-100 mb-4">Rendre les apprentissages accessibles avec l’IA</p>
-        <p class="text-pretty text-sm text-white/90 mb-2.5">Un texte trop dense ou une consigne à plusieurs étapes peuvent bloquer certains de vos élèves.<br />La conception universelle de l’apprentissage (CUA) aide à anticiper ces obstacles, pour toute la classe.</p>
-        <p class="text-pretty text-sm text-white/90 mb-5">Décrivez l’activité : Accessibilia rédige une demande précise, fondée sur la CUA et le Plan d’études romand. Copiez-la dans une IA pour obtenir une proposition d’activité accessible.</p>
+        <!-- Une ligne par phrase dès que l'écran est assez large ; texte de l'enseignant, à garder tel quel. -->
+        <p class="phrases text-pretty text-sm text-white/90 mb-3">
+          <span>Un texte trop dense ou une consigne à plusieurs étapes peuvent bloquer certains de vos élèves.</span>
+          <span>La conception universelle de l’apprentissage (CUA) aide à anticiper ces obstacles, pour toute la classe.</span>
+        </p>
+        <p class="phrases text-pretty text-sm text-white/90 mb-5">
+          <span>Décrivez l’activité : Accessibilia rédige une demande précise, fondée sur la CUA et le Plan d’études romand.</span>
+          <span>Copiez-la dans une IA pour obtenir une proposition d’activité accessible.</span>
+        </p>
         <div class="flex flex-wrap gap-2.5">
           <a href={lien('demarche/')} class="btn btn-on-dark">Découvrir la démarche</a>
           <a href="#modules-titre" class="btn btn-ghost-light">Voir les modules</a>

@@ -265,6 +265,10 @@ html[data-contraste="renforce"] {
 }
 html[data-contraste="renforce"] :is(input, textarea, select):not(:focus) { border-color: #000; border-width: 2px; }
 
+/* Texte d’accueil : une phrase par ligne. */
+.phrases > span { display: block; }
+.phrases > span + span { margin-top: 0.25rem; }
+
 /* « ia » du nom, dans l'ambre de l'étoile du logo : 6:1 au moins sur le bandeau bleu nuit. */
 .nom-ia { color: #FBBF24; }
 
