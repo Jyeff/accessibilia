@@ -13,11 +13,13 @@ const { module } = Astro.props;
   <VigilanceAlert />
   <form x-ref="form" x-show="step === 1" @submit.prevent="generatePrompt()" class="step-panel space-y-4">
     <!-- Les lecteurs d'écran ne lisent pas l'astérisque : ils annoncent « obligatoire » sur le champ (RGAA 11.10). -->
-    <p class="text-xs text-[var(--color-text-secondary)]">Les champs marqués d’un astérisque <span class="text-[var(--color-danger)]" aria-hidden="true">*</span> sont obligatoires.</p>
+    <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
+      <p class="text-xs text-[var(--color-text-secondary)]">Les champs marqués d’un astérisque <span class="text-[var(--color-danger)]" aria-hidden="true">*</span> sont obligatoires.</p>
+      <ExempleFormulaire />
+    </div>
     <slot />
     <Texte id="contraintes" label="Autre consigne pour l'IA" facultatif exemple="Par exemple : tenir sur une page, matériel disponible" />
     <button type="submit" class="btn btn-primary btn-lg btn-block">Préparer le prompt</button>
-    <div class="flex justify-center"><ExempleFormulaire /></div>
   </form>
   <EtapeInstructions />
   <ResultPanel />
