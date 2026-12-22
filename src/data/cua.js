@@ -12,12 +12,21 @@ export const SOURCES = {
   grille: { ref: `Rusconi, L. et Gäng-Pacifico, D. Universal Design for Learning Observation, Measurement Tool. ${REVUE}, p. 17-25.`, url: DOI + '03' },
   bacquele: { ref: `Bacquelé, V. L’insertion des aides numériques dans des démarches d’aménagements pédagogiques. ${REVUE}, p. 26-31.`, url: DOI + '04' },
   ayer: { ref: `Ayer, G. et Morand, R. La conception universelle de l’apprentissage dans le contexte suisse. ${REVUE}, p. 32-43.`, url: DOI + '05' },
+  bergeron: { ref: 'Bergeron, L., Rousseau, N. et Leclerc, M. La pédagogie universelle : au cœur de la planification de l’inclusion scolaire. Éducation et francophonie, 39(2), 2011, p. 87-104.', url: 'https://doi.org/10.7202/1007729ar' },
   cast: { ref: 'CAST. Universal Design for Learning Guidelines, version 3.0, 2024.', url: 'https://udlguidelines.cast.org/' },
   csps: { ref: 'Ayer, G. et Salamin, M. Informations sur les fiches du CSPS et de la CIIP à l’attention du corps enseignant. Centre suisse de pédagogie spécialisée, 2021.', url: 'https://edudoc.ch/record/132786' },
   maulini: { ref: 'Maulini, O. La pédagogie différenciée et ses pièges : comment les déjouer ? Université de Genève, 2015.', url: 'https://www.unige.ch/fapse/SSE/teachers/maulini/publ-1502.pdf' },
   forget: { ref: 'Forget, A. et Lehraus, K. La différenciation en classe : qu’en est-il des pratiques réelles des enseignants ? Formation et profession, 23(3), 2015. Enquête dans un établissement vaudois.', url: 'https://formation-profession.org/files/numeros/12/v23_n03_287.pdf' },
   ok: { ref: 'Ok, M. W., Rao, K., Bryant, B. R. et McDougall, D. Universal Design for Learning in Pre-K to Grade 12 Classrooms: A Systematic Review of Research. Exceptionality, 25(2), 2017.', url: 'https://doi.org/10.1080/09362835.2016.1196450' },
 };
+
+/** Démarche de planification du CAST, d'après Bergeron et al., p. 97-99. */
+export const ETAPES = [
+  { t: 'Fixer le but, séparé du moyen. « Expliquer le trajet de l’eau » est un but ; « par écrit » est un moyen, sauf si écrire est visé.', src: ['bergeron'] },
+  { t: 'Regarder la situation : ce que la classe sait déjà et ce qu’elle aime, vos méthodes, le matériel. Les obstacles apparaissent en croisant les deux.', src: ['bergeron'] },
+  { t: 'Améliorer la leçon : ce qui change dans le matériel, la façon d’enseigner et la disposition de la classe. En garder une trace écrite.', src: ['bergeron'] },
+  { t: 'Faire vivre la leçon, observer les progrès, puis ajuster.', src: ['bergeron'] },
+];
 
 /** Trois principes du CAST, avec des idées par cycle. */
 export const PRINCIPES = [
@@ -52,12 +61,14 @@ export const PRINCIPES = [
     titre: 'Donner envie d’entrer dans la tâche et d’y rester',
     c1: [
       { t: 'Proposer deux ateliers qui visent le même objectif, avec un objet ou une image pour choisir.' },
+      { t: 'Laisser essayer et se tromper sans conséquence : matériel qu’on défait et recommence, ardoise qu’on efface.', src: ['bergeron'] },
       { t: 'Afficher l’horaire en images, garder les mêmes rituels et montrer le temps qui passe.', src: ['csps'] },
       { t: 'Faire une place au jeu et à la joie d’apprendre.', src: ['cast'] },
     ],
     c2: [
       { t: 'Ouvrir le coin calme et les casques antibruit à tous, sans demander de raison.', src: ['alvarez'] },
       { t: 'Laisser choisir de travailler seul, à deux ou en petit groupe.', src: ['ayer', 'grille'] },
+      { t: 'Demander aux élèves ce qui les gêne dans une tâche, et chercher la solution avec eux.', src: ['bergeron'] },
       { t: 'Finir par un bilan : ce qui était visé, ce que j’ai appris, l’outil qui m’a servi.', src: ['grille'] },
     ],
   },
@@ -67,6 +78,7 @@ export const CHOISIR = [
   { t: 'Un choix nouveau à la fois. Un environnement trop riche dès le premier jour devient illisible pour les élèves.', src: ['alvarez'] },
   { t: 'Le montrer et l’essayer avec toute la classe avant de laisser choisir.' },
   { t: 'Parler avec les élèves de leur choix. Certains n’y arrivent pas et copient leur voisin : cela s’apprend.', src: ['alvarez'] },
+  { t: 'Inviter l’élève à dire pourquoi il a choisi : il apprend à se connaître et à défendre son choix.', src: ['bergeron'] },
   { t: 'Dire « outil » plutôt qu’« outil d’aide » : ce mot peut suffire à en détourner les élèves.', src: ['alvarez'] },
 ];
 

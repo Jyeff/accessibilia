@@ -9,7 +9,7 @@ import { assembler } from '../src/scripts/assembleur.js';
 import { saisieFinale, relireSaisie } from '../src/scripts/module-vaud.js';
 import { constats, partie } from '../src/scripts/constats.js';
 import { CHAMPS, EXEMPLES, CHOIX } from '../src/data/formulaires.js';
-import { PRINCIPES, CHOISIR, SUPPORT, PIEGES, SOURCES } from '../src/data/cua.js';
+import { ETAPES, PRINCIPES, CHOISIR, SUPPORT, PIEGES, SOURCES } from '../src/data/cua.js';
 import { MODULES } from '../src/data/modules.js';
 
 const slugs = MODULES.map((m) => m.slug);
@@ -119,7 +119,7 @@ describe('instructions', () => {
     }
   });
   it('CUA : la page ne cite que des sources connues, et les cite toutes', () => {
-    const idees = [...PRINCIPES.flatMap((p) => [...p.c1, ...p.c2]), ...CHOISIR, ...SUPPORT, ...PIEGES];
+    const idees = [...ETAPES, ...PRINCIPES.flatMap((p) => [...p.c1, ...p.c2]), ...CHOISIR, ...SUPPORT, ...PIEGES];
     const cites = new Set(idees.flatMap((i) => i.src || []));
     for (const s of cites) assert.ok(SOURCES[s], s);
     for (const s of Object.keys(SOURCES)) assert.ok(cites.has(s) || s === 'ok', s);

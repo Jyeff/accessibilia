@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { PRINCIPES, CHOISIR, SUPPORT, PIEGES, SOURCES } from '../data/cua.js';
+import { ETAPES, PRINCIPES, CHOISIR, SUPPORT, PIEGES, SOURCES } from '../data/cua.js';
 import { lien } from '../scripts/liens.js';
 const h2 = 'text-xl font-bold mt-9 mb-2';
 const ul = 'list-disc pl-5 space-y-1.5';
@@ -22,6 +22,11 @@ const listes = [
       <li>Ajouter une aide particulière seulement pour l’obstacle qui reste.</li>
     </ol>
     <p class="mt-3">Tous les modules suivent cet ordre. Pour l’appliquer à votre leçon : <a href={lien('modules/concevoir-seance/')}>concevoir une séance</a> ou <a href={lien('modules/relire-seance/')}>relire une séance</a>.</p>
+
+    <h2 class={h2}>Préparer une leçon en quatre temps</h2>
+    <ol class="list-decimal pl-5 space-y-1.5">
+      {ETAPES.map((i) => <li>{i.t}{i.src.map((s) => <Fragment> <a href={`#source-${s}`} aria-label={`Source ${numero(s)}`}>[{numero(s)}]</a></Fragment>)}</li>)}
+    </ol>
 
     {PRINCIPES.map((p) => (
       <section>
