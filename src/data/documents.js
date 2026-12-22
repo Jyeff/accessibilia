@@ -68,26 +68,51 @@ function balisesPour(module, niveau, discipline, codes) {
 }
 
 /**
- * Aide à la planification du moyen romand de mathématiques 1-2P (DGEO, juin 2026) : répartition
- * sur l'année et activités du moyen. À ne pas confondre avec les Balises : ce n'est pas un
- * minimum attendu. Valable une année scolaire : à remplacer quand la DGEO publie la suivante.
- * Pages 1 et 2 : légende et vue de l'année ; puis la page de l'axe.
+ * Aides à la planification du moyen romand de mathématiques (DGEO, juin 2026) : répartition sur
+ * l'année et activités du moyen. À ne pas confondre avec les Balises : ce n'est pas un minimum
+ * attendu. Valables une année scolaire : à remplacer quand la DGEO publie les suivantes.
+ * Pages 1 et 2 : légende et vue de l'année ; puis les pages de l'axe, par numéro d'objectif MSN
+ * (1 à 5 : MSN 11 à 15 ou MSN 21 à 25). Le 5 renvoie à l'axe consacré à la résolution de problèmes.
  */
-export const URL_PLANIFICATION = 'https://pedagogie.edu-vd.ch/moyens-enseignements/mathematiques-1-2';
-const PLANIFICATION = { 'MSN 11': 3, 'MSN 12': 4, 'MSN 13': 4, 'MSN 14': 5 };
+const PORTAIL = 'https://pedagogie.edu-vd.ch/';
+export const URL_PLANIFICATION = PORTAIL + 'moyens-enseignements/mathematiques-1-2';
+const COULEURS = 'L’IA peut mal lire les couleurs du tableau : précisez vous-même la période.';
+export const PLANIFICATIONS = [
+  { annees: '1P-2P', niveaux: ['1P', '2P'], cycle: 1, url: URL_PLANIFICATION, axes: { 1: [3, 3], 2: [4, 4], 3: [4, 4], 4: [5, 5], 5: [5, 5] } },
+  { annees: '3P', niveaux: ['3P'], cycle: 1, url: PORTAIL + 'moyens-enseignements/mathematiques-3e', axes: { 1: [3, 3], 2: [4, 4], 3: [5, 5], 4: [6, 6], 5: [7, 7] } },
+  { annees: '4P', niveaux: ['4P'], cycle: 1, url: PORTAIL + 'moyens-enseignements/mathematiques-4e', axes: { 1: [3, 3], 2: [4, 4], 3: [5, 5], 4: [6, 6], 5: [6, 6] } },
+  // L'édition 5P ne donne pas l'adresse de sa page : on renvoie à l'accueil du portail.
+  { annees: '5P', niveaux: ['5P'], cycle: 2, url: PORTAIL, axes: { 1: [3, 4], 2: [5, 6], 3: [7, 8], 4: [9, 9], 5: [10, 11] } },
+];
+/** Document d'une page, mathématiques : activités de fin de 2P et de début de 3P. */
+export const URL_TRANSITION = PORTAIL + 'node/5217';
 
 function planificationPour(module, niveau, discipline, codes) {
-  if (module === 'amenager-evaluation' || discipline !== 'Mathématiques' || !['1P', '2P', 'Classe multi-âges du cycle 1'].includes(niveau)) return [];
-  const axes = Object.entries(PLANIFICATION).filter(([c]) => !codes.length || codes.includes(c)).map(([, p]) => [p, p]);
-  return [{
-    titre: 'Aide à la planification, mathématiques 1P-2P (DGEO, année scolaire 2026-2027)',
-    pages: formatPages([[1, 2], ...axes]),
-    pourquoi: 'Ce qui se travaille à chaque période de l’année, et les activités du moyen romand. Ce n’est pas un minimum attendu. L’IA peut mal lire les couleurs du tableau : précisez vous-même la période. Prenez l’édition de l’année en cours.',
-    priorite: module === 'concevoir-seance' || module === 'relire-seance',
-    planification: true,
-    url: URL_PLANIFICATION,
-    ou: 'portail pédagogique vaudois',
-  }];
+  if (module === 'amenager-evaluation' || discipline !== 'Mathématiques') return [];
+  const multi = /^Classe multi/.test(niveau) ? cycleDuNiveau(niveau) : 0;
+  const out = PLANIFICATIONS.filter((p) => p.niveaux.includes(niveau) || p.cycle === multi).map((p) => {
+    const axes = Object.entries(p.axes).filter(([n]) => !codes.length || codes.includes(`MSN ${p.cycle}${n}`)).map(([, x]) => x);
+    return {
+      titre: `Aide à la planification ${p.annees} (mathématiques, DGEO, année scolaire 2026-2027)`,
+      pages: formatPages([[1, 2], ...axes]),
+      pourquoi: `Ce qui se travaille à chaque période de l’année, et les activités du moyen romand. Ce n’est pas un minimum attendu. ${COULEURS} Prenez l’édition de l’année en cours.`,
+      priorite: module === 'concevoir-seance' || module === 'relire-seance',
+      planification: true,
+      url: p.url,
+      ou: 'portail pédagogique vaudois',
+    };
+  });
+  if (niveau === '2P' || niveau === '3P') {
+    out.push({
+      titre: 'Transition 2P-3P, mathématiques (DGEO, juin 2026)',
+      pages: 'une page',
+      pourquoi: 'Utile de mai à juin en 2P et d’août à septembre en 3P : les mêmes apprentissages, vus des deux côtés, avec une ou deux activités pour chacun.',
+      priorite: false,
+      url: URL_TRANSITION,
+      ou: 'portail pédagogique vaudois',
+    });
+  }
+  return out;
 }
 
 /** « pages 24 à 33 » : pages voisines réunies, dans l'ordre. */

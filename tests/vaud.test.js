@@ -68,14 +68,20 @@ describe('documents à joindre', () => {
       for (const c of Object.keys(codes)) assert.ok(connus.includes(c), `${d} ${a} ${c}`);
     }
   });
-  it('ajoute l’aide à la planification en mathématiques 1P-2P, sans la confondre avec les Balises', () => {
+  it('ajoute l’aide à la planification en mathématiques de la 1P à la 5P, sans la confondre avec les Balises', () => {
     const p = (niveau, discipline, codes = []) => documentsAJoindre({ module: 'concevoir-seance', niveau, discipline, codes }).filter((x) => x.planification).map((x) => x.pages);
     assert.deepEqual(p('1P', 'Mathématiques', ['MSN 12']), ['pages 1 à 2, 4']);
-    assert.deepEqual(p('2P', 'Mathématiques', ['MSN 15']), ['pages 1 à 2']);
-    assert.deepEqual(p('Classe multi-âges du cycle 1', 'Mathématiques'), ['pages 1 à 5']);
-    assert.deepEqual([p('3P', 'Mathématiques'), p('1P', 'Français')], [[], []]);
-    for (const m of slugs) for (const cadre of m === 'allophone' ? CHOIX.cadres : ['']) for (const niveau of ['1P', 'Classe multi-âges du cycle 1']) {
-      const t = assembler(m, saisieFinale(m, { ...CHAMPS[m], ...EXEMPLES[m], cadre, niveau, discipline: 'Mathématiques', codes: ['MSN 12'] }));
+    assert.deepEqual(p('2P', 'Mathématiques', ['MSN 15']), ['pages 1 à 2, 5']);
+    assert.deepEqual(p('3P', 'Mathématiques', ['MSN 13']), ['pages 1 à 2, 5']);
+    assert.deepEqual(p('4P', 'Mathématiques', ['MSN 14', 'MSN 15']), ['pages 1 à 2, 6']);
+    assert.deepEqual(p('5P', 'Mathématiques', ['MSN 23']), ['pages 1 à 2, 7 à 8']);
+    assert.deepEqual(p('Classe multi-âges du cycle 1', 'Mathématiques'), ['pages 1 à 5', 'pages 1 à 7', 'pages 1 à 6']);
+    assert.deepEqual(p('Classe multi-âges du cycle 2', 'Mathématiques'), ['pages 1 à 11']);
+    assert.deepEqual([p('6P', 'Mathématiques'), p('1P', 'Français'), p('5P', 'Sciences de la nature')], [[], [], []]);
+    const transition = (niveau) => documentsAJoindre({ module: 'concevoir-seance', niveau, discipline: 'Mathématiques' }).some((x) => /^Transition/.test(x.titre));
+    assert.deepEqual(['1P', '2P', '3P', '4P'].map(transition), [false, true, true, false]);
+    for (const m of slugs) for (const cadre of m === 'allophone' ? CHOIX.cadres : ['']) for (const niveau of ['1P', '3P', '5P', 'Classe multi-âges du cycle 1']) {
+      const t = assembler(m, saisieFinale(m, { ...CHAMPS[m], ...EXEMPLES[m], cadre, niveau, discipline: 'Mathématiques', codes: [niveau === '5P' ? 'MSN 22' : 'MSN 12'] }));
       assert.equal(/pas le minimum attendu/.test(t), m !== 'amenager-evaluation', m);
       assert.equal(/Balises :/.test(t), niveau !== '1P', m);
       assert.ok(t.length < 8000, `${m} ${cadre} ${niveau} : ${t.length}`);

@@ -58,8 +58,8 @@ export const REGLE_BALISES = "Balises : minimum attendu dans la colonne de l'ann
 /** Moyen officiel de l'année (moyens.js) : l'IA connaît parfois son titre, jamais son contenu exact. */
 export const REGLE_MOYEN = "Moyen officiel : {moyen}. N'en cite rien de mémoire (activité, page) : seulement ce qui est fourni.";
 
-/** Ajoutée en mathématiques 1P-2P, où l'aide à la planification existe et les Balises non. */
-export const REGLE_PLANIFICATION = "L'aide à la planification 1P-2P répartit l'année ; ce n'est pas le minimum attendu. Une activité qui y figure peut être citée, sans inventer son déroulement.";
+/** Ajoutée en mathématiques, pour les années où une aide à la planification existe (1P à 5P). */
+export const REGLE_PLANIFICATION = "L'aide à la planification répartit l'année ; ce n'est pas le minimum attendu. Une activité qui y figure peut être citée, sans inventer son déroulement.";
 
 export const SUITE_BALISES = {
   'concevoir-seance': "dis laquelle observer",
