@@ -293,14 +293,14 @@ html[data-contraste="renforce"] :is(input, textarea, select):not(:focus) { borde
    même quand l'en-tête collant glisse au-dessus de la page. Un dégradé vertical
    faisait paraître le bandeau d'un autre bleu ; un dégradé horizontal, essayé
    ensuite, a été écarté à la demande de l'utilisateur (2026-11-04) : la couleur
-   vive vient des étoiles et du liseré, pas du fond. Texte blanc : 10,4:1. */
+   vive vient du robot et du liseré, pas du fond. Texte blanc : 10,4:1. */
 .surface-marque { background-color: var(--color-bandeau); }
 /* Ombre seulement quand la page a défilé : au repos, elle traçait une ligne sombre
    entre l'en-tête et le bandeau. `data-defile` est posé par BaseLayout. */
 header.surface-marque { transition: box-shadow 0.2s; }
 header.surface-marque[data-defile] { box-shadow: var(--shadow-md); }
 
-/* Décor du bandeau (DecorHaut.astro, EtoilesHaut.astro). Tout est aria-hidden et
+/* Décor du bandeau (DecorHaut.astro, RobotHaut.astro). Tout est aria-hidden et
    ne porte aucune information. Le pointillé naît en fondu vers le bas : présent
    dès le bord supérieur, il dessinait une frontière avec l'en-tête, qui n'en a pas. */
 .decor-pointille {
@@ -320,8 +320,8 @@ header.surface-marque[data-defile] { box-shadow: var(--shadow-md); }
     #A855F7 0 66.66%, #EC4899 0 83.33%, #F59E0B 0);
 }
 @media (forced-colors: active) {
-  /* Le liseré disparaît de lui-même ; les étoiles, dessinées en SVG, resteraient
-     en couleur de texte au milieu du bandeau. On les retire, et un filet rend à
+  /* Le liseré disparaît de lui-même ; le robot, dessiné en SVG, resterait
+     en couleur de texte au milieu du bandeau. On le retire, et un filet rend à
      l'en-tête la séparation que portait la couleur. */
   .decor-haut { display: none; }
   header.surface-marque { border-bottom: 1px solid CanvasText; }

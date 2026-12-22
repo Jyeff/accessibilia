@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DecorHaut from '../components/ui/DecorHaut.astro';
 import Nom from '../components/ui/Nom.astro';
-import EtoilesHaut from '../components/ui/EtoilesHaut.astro';
+import RobotHaut from '../components/ui/RobotHaut.astro';
 import { MODULES, GROUPES, DEMARCHE } from '../data/modules.js';
 import { PRINCIPES } from '../data/cua.js';
 import { lien } from '../scripts/liens.js';
@@ -23,12 +23,11 @@ const cadre = 'max-w-6xl mx-auto px-4 sm:px-6 lg:px-8';
 const rond = 'w-11 h-11 rounded-full bg-[var(--color-module-active)] text-[var(--color-accent)] flex items-center justify-center mb-3';
 ---
 <BaseLayout>
-  <!-- Haut de page repris d'Inclus'IA (Emmanuel Gaunard) : fond uni, pointillé, étoiles et liseré. -->
+  <!-- Haut de page repris d'Inclus'IA (Emmanuel Gaunard) : fond uni, pointillé et liseré ; le robot est propre à Accessibilia. -->
   <section class="relative overflow-hidden text-white surface-marque" aria-labelledby="accueil-titre">
     <DecorHaut />
-    <div class={`relative ${cadre} pt-7 pb-10`}>
-      <EtoilesHaut taille="grand" />
-      <div class="relative lg:max-w-[46rem]">
+    <div class={`relative ${cadre} pt-7 pb-10 flex items-center justify-between gap-6`}>
+      <div class="relative min-w-0 max-w-[42rem]">
         <h1 id="accueil-titre" class="text-4xl sm:text-5xl font-bold leading-tight mb-1"><Nom /></h1>
         <p class="text-xl sm:text-2xl font-bold text-blue-100 mb-4">Rendre les apprentissages accessibles avec l’IA</p>
         <p class="text-base font-medium mb-3">Anticiper les obstacles, préparer des supports, les vérifier avant la classe</p>
@@ -38,6 +37,7 @@ const rond = 'w-11 h-11 rounded-full bg-[var(--color-module-active)] text-[var(-
           <a href="#modules-titre" class="btn btn-ghost-light">Voir les modules</a>
         </div>
       </div>
+      <RobotHaut taille="grand" />
     </div>
   </section>
 
