@@ -11,7 +11,8 @@ import { CHOIX } from '../../data/formulaires.js';
 <ChampsPer />
 <Texte id="cible" label="Ce que l'évaluation vérifie, en une phrase" requis aide="C'est ce qui ne sera pas aménagé." exemple="Par exemple : résoudre un problème à deux étapes" />
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-  <Liste id="type" label="Type d'évaluation" items={CHOIX.types} requis />
+  <div x-show="!sansEpreuve"><Liste id="type" label="Type d'évaluation" items={CHOIX.types} requis /></div>
+  <p x-show="sansEpreuve" x-cloak class="text-xs text-[var(--color-text-secondary)] self-center">En 1P et 2P, l’évaluation est formative : observation et productions de l’élève, sans épreuve ni note.</p>
   <Liste id="temps" label="Temps disponible" items={CHOIX.temps} vide="Non précisé" />
 </div>
 <fieldset class="space-y-3">
@@ -21,7 +22,7 @@ import { CHOIX } from '../../data/formulaires.js';
 </fieldset>
 <Texte id="obstacleAutre" label="Autre obstacle" facultatif />
 <Texte id="decides" label="Aménagements déjà décidés" facultatif aide="En termes généraux : ne recopiez aucun document de suivi d'un élève." exemple="Par exemple : consignes lues, davantage de temps" />
-<label class="flex items-start gap-2 p-2.5 rounded-lg border border-gray-200 cursor-pointer hover:bg-[var(--color-module-active)] text-sm">
+<label x-show="!sansEpreuve" class="flex items-start gap-2 p-2.5 rounded-lg border border-gray-200 cursor-pointer hover:bg-[var(--color-module-active)] text-sm">
   <input type="checkbox" x-model="annonce" class="w-5 h-5 mt-0.5 rounded text-[var(--color-accent)]" />
   <span class="leading-snug">Préparer aussi la fiche d’annonce : objectifs, critères, façon de se préparer</span>
 </label>

@@ -62,6 +62,16 @@ export const CADRES = {
   },
 };
 
+/** Ce que le Cadre général de l'évaluation prévoit selon l'année (points 2.3, 2.4 et 2.6.2). */
+export function regleEvaluation(niveau) {
+  const petits = "En 1P-2P, l'évaluation est seulement formative : observation et productions de l'élève, sans épreuve, points, barème ni note. Remplace alors la feuille par ce que l'adulte propose, montre et observe, et n'invente aucun point.";
+  const moyens = "En 3P-4P, une épreuve reçoit une appréciation, jamais une note. Sa passation peut être répartie sur plusieurs moments.";
+  if (/^[12]P$/.test(niveau)) return petits;
+  if (/^[34]P$/.test(niveau)) return moyens;
+  if (/cycle 1/.test(niveau)) return petits + ' ' + moyens;
+  return "Dès la 5P, une épreuve sommative reçoit une note de 1 à 6 ; le seuil de suffisance est la note 4.";
+}
+
 export const INSTRUCTIONS = {
   allophone: {
     role: "enseignant·e de français langue seconde et de soutien langagier dans l'école vaudoise, et tu aides {collegue}. Tu t'appuies sur le Référentiel français langue seconde de la DGEO et sur le PER",
@@ -125,7 +135,7 @@ export const INSTRUCTIONS = {
   },
 
   'amenager-evaluation': {
-    role: "enseignant·e spécialisé·e dans l'école vaudoise, et tu aides une ou un collègue à aménager une évaluation. Tu t'appuies sur le Cadre général de l'évaluation (DGEO, 2022, point 2.5.1) et sur le Concept 360° (DGEO, 2019)",
+    role: "enseignant·e spécialisé·e dans l'école vaudoise, et tu aides une ou un collègue à aménager une évaluation. Tu t'appuies sur le Cadre général de l'évaluation (CGE, DGEO, 2022, point 2.5.1) et sur le Concept 360° (DGEO, 2019)",
     contexte: [
       "Année : {niveau}. Discipline : {discipline}. Type : {type}.",
       "Objectif du PER : {objectifs}.",
@@ -138,7 +148,8 @@ export const INSTRUCTIONS = {
     tache: "Classe ce que chaque exercice exige, puis propose la même évaluation avec des aménagements qui portent seulement sur ce qui n'est pas évalué.",
     contraintes: [
       "Un aménagement change les modalités. Il ne change ni la quantité de matière à apprendre, ni les objectifs, ni le barème. Toute modification qui ne remplit pas ces trois conditions est une adaptation, qui relève d'un programme personnalisé : signale-la dans les notes, ne l'écris pas dans l'évaluation.",
-      "Seule réserve : le nombre d'exercices ou de questions peut diminuer si chaque élément évalué reste vérifié et si le barème est revu dans la même proportion. Indique alors le calcul.",
+      "Seule réserve : le nombre d'exercices ou de questions peut diminuer si chaque élément évalué reste vérifié et si le barème est revu dans la même proportion : le seuil de suffisance reste au même pourcentage des points. Indique alors le calcul.",
+      "{regle_annee}",
       "Aménagements à préférer : lire ou reformuler les consignes ; davantage de temps ; outils de référence ; technologie d'aide (correcteur orthographique, synthèse vocale, prédicteur de mots, dictée vocale, zoom) ; présentation plus claire ; consignes découpées ; réponse orale ou dictée quand écrire n'est pas évalué ; support déjà tracé quand tracer n'est pas évalué. Pour toute autre idée, écris « à valider avec l'établissement ».",
       "Un outil qui donne la réponse à ce qui est évalué est exclu : pas de texte lu dans une évaluation de lecture, pas de correcteur dans une évaluation d'orthographe, pas de calculatrice dans une évaluation de calcul.",
       "Garde chaque question, sa difficulté, ses points et ses documents. Ne donne ni indice ni réponse. Si un document manque, garde le renvoi et signale-le.",

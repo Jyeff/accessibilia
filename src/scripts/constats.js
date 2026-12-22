@@ -19,7 +19,8 @@ export function partie(texte, n) {
 const RAPPELS = {
   allophone: [
     'Faites vérifier les traductions par une personne qui lit la langue avant de remettre le lexique.',
-    'Vérifiez que l’objectif de la discipline est resté le même que pour la classe.',
+    'Vérifiez que l’objectif de la discipline est celui que vous visez.',
+    'Pour évaluer un élève arrivé en cours de scolarité et qui apprend le français, des dispositions particulières s’appliquent (RLEO, art. 94) : la promotion est examinée cas par cas par le conseil de direction.',
   ],
   differencier: [
     'Vérifiez que les trois parcours visent bien le même objectif.',

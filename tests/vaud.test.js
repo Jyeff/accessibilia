@@ -98,6 +98,13 @@ describe('instructions', () => {
     }
     assert.match(t('Cours intensif de français (CIF)'), /tu aides .*CIF[\s\S]*objectif langagier/);
   });
+  it('évaluation : suit le Cadre général selon l’année', () => {
+    const t = (niveau) => assembler('amenager-evaluation', saisieFinale('amenager-evaluation', { ...CHAMPS['amenager-evaluation'], niveau, annonce: true }));
+    assert.match(t('1P'), /Type : Évaluation formative[\s\S]*Fiche d'annonce demandée : non[\s\S]*sans épreuve, points/);
+    assert.match(t('4P'), /Travail significatif[\s\S]*appréciation, jamais une note/);
+    assert.match(t('7P'), /note de 1 à 6/);
+    assert.match(t('Classe multi-âges du cycle 1'), /1P-2P[\s\S]*3P-4P/);
+  });
   it('garde le texte de l’enseignant tel quel, accolades comprises', () => {
     const source = 'Complète {niveau} et $&. Est-ce que 3 < 5 ?';
     assert.ok(assembler('differencier', { ...CHAMPS.differencier, source }).includes(source));

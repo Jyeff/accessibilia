@@ -80,8 +80,8 @@ export function documentsAJoindre({ module, niveau, discipline, codes = [] }) {
   if (module === 'amenager-evaluation') {
     out.push({
       titre: "Cadre général de l'évaluation (DGEO, 6e édition, 2022)",
-      pages: 'chapitre 2.5.1, « Aménagements »',
-      pourquoi: 'Les conditions qui séparent un aménagement d’une adaptation.',
+      pages: 'page 23 (points 2.5.1 et 2.6.1)',
+      pourquoi: 'Les conditions qui séparent un aménagement d’une adaptation, et l’annonce d’une épreuve.',
       priorite: true,
       url: URL_CGE,
       ou: 'vd.ch',

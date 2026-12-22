@@ -34,7 +34,7 @@ export const CHOIX = {
     'Travail à deux',
     'Prolongement ouvert pour aller plus loin',
   ],
-  types: ['Travail significatif (TS)', 'Travail assimilé (TA)', 'Évaluation formative'],
+  types: ['Travail significatif (TS)', 'Élément de travail assimilé (ETA)', 'Évaluation formative'],
   temps: ['20 minutes', '30 minutes', '45 minutes', '1 période et demie', '2 périodes'],
   obstacles: [
     { label: 'Lire et comprendre la consigne', items: [

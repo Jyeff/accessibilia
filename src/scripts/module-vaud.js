@@ -19,7 +19,10 @@ export function saisieFinale(module, f) {
     if (cycleDuNiveau(f.niveau) === 1) s.niveau_ecrit = "entrée dans l'écrit, selon l'année";
   }
   if (module === 'amenager-evaluation') {
-    s.annonce = f.annonce ? 'oui' : 'non';
+    // En 1P-2P, le CGE (point 2.3) ne prévoit que l'évaluation formative : ni épreuve, ni annonce.
+    const sansEpreuve = /^[12]P$/.test(f.niveau);
+    if (sansEpreuve) s.type = 'Évaluation formative';
+    s.annonce = f.annonce && !sansEpreuve ? 'oui' : 'non';
     s.obstacles = [...f.obstacles, f.obstacleAutre.trim()].filter(Boolean);
     s.decides = f.decides.trim() || 'aucun';
   }
@@ -52,6 +55,7 @@ export function creerModule(module, outils) {
     vigilancePoints: [],
     rgpdAlerts: [],
 
+    get sansEpreuve() { return /^[12]P$/.test(this.niveau); },
     get cycle() { return cycleDuNiveau(this.niveau); },
     get disciplines() { return disciplinesDuNiveau(this.niveau); },
     get objectifs() { return objectifsPour(this.niveau, this.discipline); },
