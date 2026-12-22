@@ -81,7 +81,7 @@ export const PLANIFICATIONS = [
   { annees: '1P-2P', niveaux: ['1P', '2P'], cycle: 1, url: URL_PLANIFICATION, axes: { 1: [3, 3], 2: [4, 4], 3: [4, 4], 4: [5, 5], 5: [5, 5] } },
   { annees: '3P', niveaux: ['3P'], cycle: 1, url: PORTAIL + 'moyens-enseignements/mathematiques-3e', axes: { 1: [3, 3], 2: [4, 4], 3: [5, 5], 4: [6, 6], 5: [7, 7] } },
   { annees: '4P', niveaux: ['4P'], cycle: 1, url: PORTAIL + 'moyens-enseignements/mathematiques-4e', axes: { 1: [3, 3], 2: [4, 4], 3: [5, 5], 4: [6, 6], 5: [6, 6] } },
-  // Adresse de la page 5P donnée par JFrancois : l'édition elle-même ne l'indique pas.
+  // Adresse de la page 5P relevée sur le portail : l'édition elle-même ne l'indique pas.
   { annees: '5P', niveaux: ['5P'], cycle: 2, url: PORTAIL + 'node/6042', axes: { 1: [3, 4], 2: [5, 6], 3: [7, 8], 4: [9, 9], 5: [10, 11] } },
 ];
 /** Document d'une page, mathématiques : activités de fin de 2P et de début de 3P. */
