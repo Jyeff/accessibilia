@@ -6,15 +6,14 @@ export const GROUPES = [
   { id: 'besoin', titre: 'Pour un besoin précis' },
 ];
 
-/** `carte` : texte court de l'accueil ; `description` : haut de la page du module. */
+/** `description` : une phrase, sur l'accueil et en haut de la page du module. */
 export const MODULES = [
   {
     slug: 'concevoir-seance',
     groupe: 'cua',
     titre: 'Concevoir une séance',
     sousTitre: 'Conception universelle de l’apprentissage (CUA)',
-    carte: 'Anticiper les obstacles dès la préparation.',
-    description: 'Préparer une séance accessible à tous dès le départ, avec des choix qui mènent au même objectif du PER.',
+    description: 'Anticiper les obstacles dès la préparation.',
     couleur: { fond: '#F0FDFA', trait: '#0F766E' },
     icone: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5h16M4 5v14h16V5M4 10h16M10 10v9"/>',
     cua: [
@@ -29,8 +28,7 @@ export const MODULES = [
     groupe: 'cua',
     titre: 'Relire une séance',
     sousTitre: 'Avec le regard de la CUA',
-    carte: 'Revoir une séance à partir de ce que vous observez en classe.',
-    description: 'Faire relire une séance existante, à partir de ce que vous avez observé, et choisir quoi changer en premier.',
+    description: 'Revoir une séance à partir de ce que vous observez en classe.',
     couleur: { fond: '#EEF2FF', trait: '#4338CA' },
     icone: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-5-5m2-6a8 8 0 11-16 0 8 8 0 0116 0z"/>',
     cua: [
@@ -45,8 +43,7 @@ export const MODULES = [
     groupe: 'besoin',
     titre: 'Accompagner un élève allophone',
     sousTitre: 'CUA et français langue seconde',
-    carte: 'Adapter une activité au niveau de français de l’élève.',
-    description: 'Rendre une activité de la classe accessible selon le niveau de français, avec lexique bilingue et phrases modèles.',
+    description: 'Adapter une activité au niveau de français de l’élève.',
     couleur: { fond: '#ECFDF5', trait: '#047857' },
     icone: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.05 9.5A18 18 0 016.4 9m6.1 9h7M11 21l5-10 5 10M12.75 5C11.8 10.8 8.1 15.6 3 18.1"/>',
     cua: [
@@ -61,8 +58,7 @@ export const MODULES = [
     groupe: 'cua',
     titre: 'Différencier une consigne',
     sousTitre: 'CUA : varier les aides, pas l’objectif',
-    carte: 'Trois versions d’une consigne, un même objectif.',
-    description: 'Obtenir trois versions d’une même consigne, avec des aides différentes et le même objectif du PER.',
+    description: 'Trois versions d’une consigne, un même objectif.',
     couleur: { fond: '#F5F3FF', trait: '#6D28D9' },
     icone: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 21v-7m0 0C12 9 5 10 5 4m7 10c0-5 7-4 7-10M12 14V4M3 6l2-2 2 2m3 0l2-2 2 2m3 0l2-2 2 2"/>',
     cua: [
@@ -77,8 +73,7 @@ export const MODULES = [
     groupe: 'besoin',
     titre: 'Aménager une évaluation',
     sousTitre: 'CUA et Cadre général de l’évaluation',
-    carte: 'Lever les obstacles sans changer ce qui est évalué.',
-    description: 'Alléger ce qui n’est pas évalué, sans changer les objectifs ni le barème, selon le Cadre général de l’évaluation.',
+    description: 'Lever les obstacles sans changer ce qui est évalué.',
     couleur: { fond: '#FFFBEB', trait: '#B45309' },
     icone: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>',
     cua: [
