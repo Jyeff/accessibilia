@@ -3,7 +3,6 @@
 import Stepper from '../ui/Stepper.astro';
 import VigilanceAlert from '../ui/VigilanceAlert.astro';
 import ExempleFormulaire from '../ui/ExempleFormulaire.astro';
-import AiRole from '../ui/AiRole.astro';
 import EtapeInstructions from '../ui/EtapeInstructions.astro';
 import ResultPanel from '../ui/ResultPanel.astro';
 import Texte from '../ui/Texte.astro';
@@ -13,15 +12,12 @@ const { module } = Astro.props;
   <Stepper />
   <VigilanceAlert />
   <form x-ref="form" x-show="step === 1" @submit.prevent="generatePrompt()" class="step-panel space-y-4">
-    <AiRole texte={module.ia} />
-    <div class="flex flex-wrap items-center justify-between gap-x-4">
-      <!-- Les lecteurs d'écran ne lisent pas l'astérisque : ils annoncent « obligatoire » sur le champ (RGAA 11.10). -->
-      <p class="text-xs text-[var(--color-text-secondary)]">Les champs marqués d’un astérisque <span class="text-[var(--color-danger)]" aria-hidden="true">*</span> sont obligatoires.</p>
-      <ExempleFormulaire />
-    </div>
+    <!-- Les lecteurs d'écran ne lisent pas l'astérisque : ils annoncent « obligatoire » sur le champ (RGAA 11.10). -->
+    <p class="text-xs text-[var(--color-text-secondary)]">Les champs marqués d’un astérisque <span class="text-[var(--color-danger)]" aria-hidden="true">*</span> sont obligatoires.</p>
     <slot />
     <Texte id="contraintes" label="Autre consigne pour l'IA" facultatif exemple="Par exemple : tenir sur une page, matériel disponible" />
     <button type="submit" class="btn btn-primary btn-lg btn-block">Préparer le prompt</button>
+    <div class="flex justify-center"><ExempleFormulaire /></div>
   </form>
   <EtapeInstructions />
   <ResultPanel />

@@ -18,7 +18,6 @@ export const MODULES = [
     intro: 'Concevoir une séance qui anticipe dès le départ les obstacles des élèves, selon la conception universelle de l’apprentissage.',
     couleur: { fond: '#CFFAFE', trait: '#0E7490', titre: '#67E8F9' },
     icone: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5h16M4 5v14h16V5M4 10h16M10 10v9"/>',
-    ia: "Elle conçoit la séance à partir des trois principes de la conception universelle : plusieurs façons de s'engager, de recevoir l'information et de répondre. Elle ne connaît pas votre classe : les durées et les choix sont des ordres de grandeur.",
   },
   {
     slug: 'relire-seance',
@@ -29,7 +28,6 @@ export const MODULES = [
     intro: 'Relire une séance existante selon la conception universelle de l’apprentissage, à partir de ce que vous observez en classe.',
     couleur: { fond: '#EDE9FE', trait: '#6D28D9', titre: '#C4B5FD' },
     icone: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-5-5m2-6a8 8 0 11-16 0 8 8 0 0116 0z"/>',
-    ia: "Elle relève ce qui fonctionne déjà, cherche les obstacles dans la séance et non chez les élèves, puis propose quelques changements. Ce sont des hypothèses, à confronter à ce que vous avez vu en classe.",
   },
   {
     slug: 'allophone',
@@ -40,7 +38,6 @@ export const MODULES = [
     intro: 'Adapter une activité au niveau de français de l’élève, en gardant l’objectif de la discipline.',
     couleur: { fond: '#DCFCE7', trait: '#166534', titre: '#86EFAC' },
     icone: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.05 9.5A18 18 0 016.4 9m6.1 9h7M11 21l5-10 5 10M12.75 5C11.8 10.8 8.1 15.6 3 18.1"/>',
-    ia: "Elle adapte l'activité à votre cadre (classe ordinaire, CIF, groupe ou classe d'accueil) et règle la langue sur les niveaux du Référentiel français langue seconde de la DGEO. Ses traductions sont utiles pour démarrer, mais moins sûres dans les langues peu répandues.",
   },
   {
     slug: 'differencier',
@@ -51,7 +48,6 @@ export const MODULES = [
     intro: 'Obtenir trois versions d’une même consigne, avec des aides différentes et le même objectif.',
     couleur: { fond: '#FFE4E6', trait: '#BE123C', titre: '#FDA4AF' },
     icone: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 21v-7m0 0C12 9 5 10 5 4m7 10c0-5 7-4 7-10M12 14V4M3 6l2-2 2 2m3 0l2-2 2 2m3 0l2-2 2 2"/>',
-    ia: 'Elle propose trois parcours vers le même objectif : avec repères, direct, avec défi. Les trois ne sont pas toujours nécessaires : un seul peut suffire.',
   },
   {
     slug: 'amenager-evaluation',
@@ -62,6 +58,5 @@ export const MODULES = [
     intro: 'Repérer ce que l’évaluation exige en plus de ce qu’elle vérifie, et n’aménager que cela.',
     couleur: { fond: '#FEF3C7', trait: '#B45309', titre: '#FCD34D' },
     icone: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>',
-    ia: "Elle classe ce que chaque exercice exige et n'aménage que ce qui n'est pas évalué. Elle ne corrige et ne note aucun travail d'élève.",
   },
 ];
