@@ -1,5 +1,5 @@
 /**
- * Comportement commun des trois modules (composant Alpine) : formulaire, instructions, réponse
+ * Comportement commun des modules (composant Alpine) : formulaire, instructions, réponse
  * collée. Rien n'est envoyé : tout reste dans le navigateur jusqu'à ce que l'enseignant·e copie.
  */
 import { CHAMPS, EXEMPLES } from '../data/formulaires.js';
@@ -18,12 +18,18 @@ export function saisieFinale(module, f) {
     s.langue = (f.langue === '__autre__' ? f.langueAutre.trim() : f.langue).toLowerCase();
     if (cycleDuNiveau(f.niveau) === 1) s.niveau_ecrit = "entrée dans l'écrit, selon l'année";
   }
+  const avec = (liste, autre) => [...liste, autre.trim()].filter(Boolean);
+  if (module === 'concevoir-seance') s.besoins = avec(f.besoins, f.besoinAutre);
+  if (module === 'relire-seance') {
+    s.problemes = avec(f.problemes, f.problemeAutre);
+    s.moyens = avec(f.moyens, f.moyenAutre);
+  }
   if (module === 'amenager-evaluation') {
     // En 1P-2P, le CGE (point 2.3) ne prévoit que l'évaluation formative : ni épreuve, ni annonce.
     const sansEpreuve = /^[12]P$/.test(f.niveau);
     if (sansEpreuve) s.type = 'Évaluation formative';
     s.annonce = f.annonce && !sansEpreuve ? 'oui' : 'non';
-    s.obstacles = [...f.obstacles, f.obstacleAutre.trim()].filter(Boolean);
+    s.obstacles = avec(f.obstacles, f.obstacleAutre);
     s.decides = f.decides.trim() || 'aucun';
   }
   return s;
@@ -100,7 +106,7 @@ export function creerModule(module, outils) {
     applyResult(texte) {
       this.aiResult = texte.trim();
       this.renderedResult = outils.markdown(this.aiResult);
-      this.vigilancePoints = constats(module, this.aiResult, this.champs());
+      this.vigilancePoints = constats(module, this.aiResult, saisieFinale(module, this.champs()));
       this.step = 3;
     },
     downloadAsDoc() { outils.telechargerDoc(this.renderedResult, cle + '.doc'); },

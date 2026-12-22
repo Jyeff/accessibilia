@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { MODULES } from '../data/modules.js';
+import { MODULES, GROUPES } from '../data/modules.js';
 import { lien } from '../scripts/liens.js';
 ---
 <BaseLayout>
@@ -13,8 +13,12 @@ import { lien } from '../scripts/liens.js';
 
   <section class="max-w-5xl mx-auto px-4 sm:px-6 py-8" aria-labelledby="modules-titre">
     <h2 id="modules-titre" class="text-xl font-bold mb-4">Que voulez-vous faire ?</h2>
+    {GROUPES.map((g) => (
+    <div class="mb-7">
+    <h3 class="text-lg font-bold">{g.titre}</h3>
+    <p class="text-sm text-[var(--color-text-secondary)] mb-3">{g.aide}</p>
     <ul role="list" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      {MODULES.map((m) => (
+      {MODULES.filter((m) => m.groupe === g.id).map((m) => (
         <li>
           <a href={lien(`modules/${m.slug}/`)} class="carte-module h-full flex flex-row md:flex-col gap-4 bg-white rounded-xl border border-[var(--color-border-strong)] p-5 no-underline transition-colors hover:border-[var(--color-accent)]">
             <span class="w-11 h-11 rounded-lg flex items-center justify-center shrink-0" style={`background:${m.couleur.fond};color:${m.couleur.trait}`}>
@@ -28,6 +32,8 @@ import { lien } from '../scripts/liens.js';
         </li>
       ))}
     </ul>
+    </div>
+    ))}
   </section>
 
   <section class="max-w-5xl mx-auto px-4 sm:px-6 pb-8" aria-labelledby="etapes-titre">

@@ -1,0 +1,10 @@
+---
+import ModuleLayout from '../../layouts/ModuleLayout.astro';
+import Module from '../../components/modules/Module.astro';
+import Champs from '../../components/modules/ConcevoirSeance.astro';
+import { MODULES } from '../../data/modules.js';
+const module = MODULES.find((m) => m.slug === 'concevoir-seance');
+---
+<ModuleLayout module={module}>
+  <Module module={module}><Champs /></Module>
+</ModuleLayout>

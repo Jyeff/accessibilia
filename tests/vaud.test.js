@@ -84,6 +84,8 @@ describe('instructions', () => {
       assert.ok((e.supports || []).every((x) => CHOIX.supports.includes(x)));
       assert.ok((e.options || []).every((x) => CHOIX.options.includes(x)));
       assert.ok((e.obstacles || []).every((x) => obst.includes(x)));
+      for (const k of ['besoins', 'problemes', 'moyens']) assert.ok((e[k] || []).every((x) => CHOIX[k].includes(x)), k);
+      if (e.duree) assert.ok(CHOIX.durees.includes(e.duree) && CHOIX.demarches.includes(e.demarche));
       if (e.temps) assert.ok(CHOIX.temps.includes(e.temps));
     });
   }
@@ -97,6 +99,19 @@ describe('instructions', () => {
       assert.equal(/tu aides une ou un collègue de classe ordinaire/.test(t(cadre)), cadre === 'Classe ordinaire', cadre);
     }
     assert.match(t('Cours intensif de français (CIF)'), /tu aides .*CIF[\s\S]*objectif langagier/);
+  });
+  it('CUA : les neuf directives, et des modules qui la citent tous', () => {
+    for (const m of ['concevoir-seance', 'relire-seance']) for (let n = 1; n <= 9; n++) assert.ok(exemple(m).includes(`(${n}) `), `${m} ${n}`);
+    for (const m of slugs) assert.match(exemple(m), /conception universelle/i, m);
+  });
+  it('sans document de départ, n’ajoute pas de partie vide', () => {
+    const t = assembler('concevoir-seance', { ...CHAMPS['concevoir-seance'], sujet: 'Les plantes' });
+    assert.doesNotMatch(t, /documents de départ|-----/);
+  });
+  it('signale un besoin oublié par l’IA, pas un besoin repris', () => {
+    const c = { besoins: ['L’attention est difficile à maintenir'] };
+    assert.match(constats('concevoir-seance', '## 1. S\n## 2. F\nx', c).join(), /n’est pas repris/);
+    assert.doesNotMatch(constats('concevoir-seance', "## 1. S\nL'attention est difficile à maintenir\n## 2. F\nx", c).join(), /n’est pas repris/);
   });
   it('évaluation : suit le Cadre général selon l’année', () => {
     const t = (niveau) => assembler('amenager-evaluation', saisieFinale('amenager-evaluation', { ...CHAMPS['amenager-evaluation'], niveau, annonce: true }));

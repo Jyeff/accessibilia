@@ -26,6 +26,32 @@ export const CHOIX = {
     'Dari', 'Espagnol', 'Italien', 'Kurde', 'Pachto', 'Persan (Iran)', 'Polonais', 'Portugais',
     'Roumain', 'Russe', 'Serbe', 'Somali', 'Tamoul', 'Thaï', 'Tigrigna', 'Turc', 'Ukrainien', 'Vietnamien',
   ],
+  durees: ['20 à 30 minutes', '1 période (45 minutes)', '2 périodes', 'Plusieurs moments dans la semaine'],
+  demarches: [
+    'Enseignement explicite : montrer, s’exercer ensemble, puis seul',
+    'Recherche : partir d’une question ou d’un problème',
+    'Jeu, exploration et manipulation',
+    'Travail coopératif',
+  ],
+  besoins: [
+    'Lire demande beaucoup d’effort à certains élèves',
+    'Écrire à la main demande beaucoup d’effort',
+    'L’attention est difficile à maintenir',
+    'Des élèves découvrent le français',
+    'Des repères stables sont nécessaires (étapes, temps)',
+    'Des élèves terminent vite et peuvent aller plus loin',
+    'Prendre la parole devant les autres est difficile',
+  ],
+  problemes: [
+    'Des élèves entrent difficilement dans la tâche',
+    'Des élèves ne finissent pas dans le temps prévu',
+    'La consigne est mal comprise',
+    'L’attention baisse avant la fin',
+    'Des élèves ont du mal à travailler seuls',
+    'Le travail mesure surtout la lecture ou l’écriture',
+    'Des élèves s’ennuient ou terminent très vite',
+  ],
+  moyens: ['Pas de tablettes ni d’ordinateurs', 'Pas de projection', 'Peu de place pour bouger', 'Un seul adulte en classe'],
   options: [
     'Étapes numérotées',
     'Exemple résolu en amorce',
@@ -63,12 +89,29 @@ export const CHOIX = {
 /** Valeur de départ de chaque champ, par module : elle sert aussi à « Effacer ». */
 const COMMUN = { source: '', niveau: '', discipline: '', codes: [], attentes: '', contraintes: '' };
 export const CHAMPS = {
+  'concevoir-seance': { ...COMMUN, sujet: '', duree: '', demarche: '', besoins: [], besoinAutre: '' },
+  'relire-seance': { ...COMMUN, problemes: [], problemeAutre: '', moyens: [], moyenAutre: '' },
   allophone: { ...COMMUN, cadre: '', niveau_oral: '', niveau_ecrit: '', langue: '', langueAutre: '', supports: [] },
   differencier: { ...COMMUN, but: '', options: [] },
   'amenager-evaluation': { ...COMMUN, type: 'Travail significatif (TS)', cible: '', obstacles: [], obstacleAutre: '', decides: '', temps: '', annonce: true },
 };
 
 export const EXEMPLES = {
+  'concevoir-seance': {
+    sujet: "Les états de l'eau : glace, eau liquide, vapeur",
+    source: "Idée de départ : la buée sur la vitre le matin. J'ai des glaçons, un bocal en verre, une bouilloire que je suis seul·e à manipuler, et un schéma muet à légender.",
+    niveau: '5P', discipline: 'Sciences de la nature', codes: ['MSN 26'],
+    attentes: "Nommer les trois états de l'eau et dire ce qui fait passer de l'un à l'autre.",
+    duree: '2 périodes', demarche: 'Recherche : partir d’une question ou d’un problème',
+    besoins: ['Lire demande beaucoup d’effort à certains élèves', 'L’attention est difficile à maintenir'],
+  },
+  'relire-seance': {
+    source: "Séance sur la digestion, 45 minutes. Les élèves lisent seuls un texte documentaire d'une page, puis répondent par écrit à dix questions. Le texte est distribué et projeté. Je corrige à la fin avec toute la classe. Objectif : expliquer le trajet des aliments dans le corps.",
+    niveau: '7P', discipline: 'Sciences de la nature', codes: ['MSN 27'],
+    attentes: "Expliquer le trajet des aliments et le rôle des principaux organes.",
+    problemes: ['L’attention baisse avant la fin', 'Le travail mesure surtout la lecture ou l’écriture'],
+    moyens: ['Pas de tablettes ni d’ordinateurs'],
+  },
   allophone: {
     cadre: 'Classe ordinaire',
     source: "Séance de sciences sur le cycle de l'eau. Les élèves observent un schéma (mer, nuages, montagne, rivière), lisent un texte de dix lignes, légendent le schéma avec les mots évaporation, condensation, précipitations et ruissellement, puis expliquent en trois phrases le trajet d'une goutte d'eau.",

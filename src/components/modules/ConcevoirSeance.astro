@@ -1,0 +1,17 @@
+---
+import DropzoneTextarea from '../ui/DropzoneTextarea.astro';
+import ChampsPer from '../ui/ChampsPer.astro';
+import Cases from '../ui/Cases.astro';
+import Liste from '../ui/Liste.astro';
+import Texte from '../ui/Texte.astro';
+import { CHOIX } from '../../data/formulaires.js';
+---
+<Texte id="sujet" label="Sujet de la séance" requis exemple="Par exemple : les états de l'eau" />
+<ChampsPer />
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+  <Liste id="duree" label="Durée" items={CHOIX.durees} requis />
+  <Liste id="demarche" label="Démarche (facultatif)" items={CHOIX.demarches} vide="Laisser l'IA proposer" />
+</div>
+<Cases legende="Besoins présents dans la classe" modele="besoins" items={CHOIX.besoins} aide="Facultatif. Des besoins, jamais un diagnostic ni un élève désigné. La séance y répondra pour toute la classe." />
+<Texte id="besoinAutre" label="Autre besoin" facultatif />
+<DropzoneTextarea id="source" label="Vos idées et documents de départ (facultatif)" rows={4} placeholder="Notes, matériel disponible, activité déjà prévue" />

@@ -1,6 +1,32 @@
+export const GROUPES = [
+  { id: 'cua', titre: 'Pour toute la classe', aide: 'Prévoir la diversité des élèves dès la préparation : c’est la conception universelle de l’apprentissage (CUA).' },
+  { id: 'besoin', titre: 'Pour un besoin précis', aide: 'Quand la préparation pour tous ne suffit pas.' },
+];
+
 export const MODULES = [
   {
+    slug: 'concevoir-seance',
+    groupe: 'cua',
+    titre: 'Concevoir une séance',
+    sousTitre: 'Conception universelle (CUA)',
+    description: 'Préparer une séance accessible à tous dès le départ, avec des choix qui mènent au même objectif du PER.',
+    couleur: { fond: '#F0FDFA', trait: '#0F766E' },
+    icone: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5h16M4 5v14h16V5M4 10h16M10 10v9"/>',
+    ia: "Elle conçoit la séance à partir des trois principes de la conception universelle : plusieurs façons de s'engager, de recevoir l'information et de répondre. Elle ne connaît pas votre classe : ajustez les durées et les choix.",
+  },
+  {
+    slug: 'relire-seance',
+    groupe: 'cua',
+    titre: 'Relire une séance',
+    sousTitre: 'Conception universelle (CUA)',
+    description: 'Faire relire une séance existante, à partir de ce que vous avez observé, et choisir quoi changer en premier.',
+    couleur: { fond: '#EEF2FF', trait: '#4338CA' },
+    icone: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-5-5m2-6a8 8 0 11-16 0 8 8 0 0116 0z"/>',
+    ia: "Elle relève ce qui fonctionne déjà, cherche les obstacles dans la séance et non chez les élèves, puis propose quelques changements. Ce sont des hypothèses : vous connaissez votre classe.",
+  },
+  {
     slug: 'allophone',
+    groupe: 'besoin',
     titre: 'Accompagner un élève allophone',
     sousTitre: 'Français langue seconde',
     description: 'Rendre une activité de la classe accessible selon le niveau de français, avec lexique bilingue et phrases modèles.',
@@ -10,6 +36,7 @@ export const MODULES = [
   },
   {
     slug: 'differencier',
+    groupe: 'cua',
     titre: 'Différencier une consigne',
     sousTitre: 'Pour toute la classe',
     description: 'Obtenir trois versions d’une même consigne, avec des aides différentes et le même objectif du PER.',
@@ -19,6 +46,7 @@ export const MODULES = [
   },
   {
     slug: 'amenager-evaluation',
+    groupe: 'besoin',
     titre: 'Aménager une évaluation',
     sousTitre: 'TS, ETA ou évaluation formative',
     description: 'Alléger ce qui n’est pas évalué, sans changer les objectifs ni le barème, selon le Cadre général de l’évaluation.',

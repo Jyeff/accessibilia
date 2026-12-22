@@ -10,6 +10,7 @@ import { trouverDiscipline, cycleDuNiveau, FLS } from './per.js';
 export const URL_PER = 'https://portail.ciip.ch/per/domains';
 export const URL_CAHIERS = 'https://portail.ciip.ch/per/pages/zone-telechargement-per';
 export const URL_CGE = 'https://www.vd.ch/fileadmin/user_upload/organisation/dfj/dgeo/fichiers_pdf/CGE/CGE.pdf';
+export const URL_CUA = 'https://udlguidelines.cast.org/static/udlg3-graphicorganizer_french.pdf';
 export const URL_360 = 'https://www.vd.ch/formation/enseignement-obligatoire-et-pedagogie-specialisee/concept-360';
 // Édition 2024 : même texte et mêmes pages que l'édition 2025, vérifié le 22.12.2026.
 export const URL_FLS = 'https://uma.edu-vd.ch/wp-content/uploads/2024/10/DGEO_Brochure_A4_Ref_Fr_langue_seconde_2024_WEB.pdf';
@@ -87,11 +88,28 @@ export function documentsAJoindre({ module, niveau, discipline, codes = [] }) {
       ou: 'vd.ch',
     }, {
       titre: 'Concept 360° (DGEO, décembre 2019)',
-      pages: 'chapitre III, points 1.1 et 1.2 (pages 32 et 33)',
-      pourquoi: 'Qui a droit à un aménagement, qui décide, quels outils.',
+      pages: 'pages 40 à 41',
+      pourquoi: 'Chapitre III, points 1.1 et 1.2 : qui a droit à un aménagement, qui décide, quels outils.',
       priorite: false,
       url: URL_360,
       ou: 'vd.ch',
+    });
+  }
+  if (module === 'concevoir-seance' || module === 'relire-seance') {
+    out.push({
+      titre: 'Concept 360° (DGEO, décembre 2019)',
+      pages: 'pages 15 à 17',
+      pourquoi: 'Socle universel : différenciation pour tous et gestion de classe.',
+      priorite: false,
+      url: URL_360,
+      ou: 'vd.ch',
+    }, {
+      titre: 'Directives de la conception universelle, version 3.0 (CAST, 2024)',
+      pages: 'une page',
+      pourquoi: 'Les neuf directives en français, avec leurs points de contrôle. L’essentiel est déjà dans les instructions.',
+      priorite: false,
+      url: URL_CUA,
+      ou: 'site du CAST',
     });
   }
   return out;

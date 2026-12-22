@@ -1,0 +1,10 @@
+---
+import ModuleLayout from '../../layouts/ModuleLayout.astro';
+import Module from '../../components/modules/Module.astro';
+import Champs from '../../components/modules/RelireSeance.astro';
+import { MODULES } from '../../data/modules.js';
+const module = MODULES.find((m) => m.slug === 'relire-seance');
+---
+<ModuleLayout module={module}>
+  <Module module={module}><Champs /></Module>
+</ModuleLayout>

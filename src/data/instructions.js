@@ -1,5 +1,5 @@
 /**
- * Instructions remises à l'IA par les trois modules, et règles communes.
+ * Instructions remises à l'IA par les modules, et règles communes.
  *
  * Réécrites pour l'école vaudoise à partir des gabarits d'Inclus'IA (Emmanuel Gaunard,
  * AGPL-3.0). Elles restent courtes : une IA grand public peut refuser un message trop long
@@ -72,7 +72,80 @@ export function regleEvaluation(niveau) {
   return "Dès la 5P, une épreuve sommative reçoit une note de 1 à 6 ; le seuil de suffisance est la note 4.";
 }
 
+/**
+ * Conception universelle de l'apprentissage : les trois principes et les neuf directives du CAST
+ * (version 3.0, 2024), résumés avec nos mots et leur numéro officiel.
+ */
+const CUA = [
+  "Conception universelle de l'apprentissage (CUA, directives du CAST, version 3.0, 2024) : prévoir la diversité des élèves dès la préparation, avec des choix ouverts à tous, pour que chacun apprenne à conduire son propre apprentissage. Trois principes, neuf directives :",
+  "Engagement, le pourquoi. (7) Intérêts et identités : choix, lien avec le vécu, plaisir, climat sûr. (8) Effort et persévérance : but qui a du sens, défi dosé, entraide, retour qui dit quoi faire ensuite. (9) Capacité émotionnelle : attentes claires, repérer ce que l'on ressent, faire le point.",
+  "Représentation, le quoi. (1) Perception : même information sous deux formes au moins. (2) Langue et symboles : mots, symboles et notations expliqués, autres langues accueillies. (3) Connaissances : lien avec ce qui est connu, idées essentielles visibles, transfert.",
+  "Action et expression, le comment. (4) Interaction : plusieurs façons de répondre et de manipuler, outils d'aide accessibles. (5) Expression et communication : productions variées, soutien qui diminue. (6) Stratégie : but compris, étapes, organisation, suivi des progrès.",
+];
+const CUA_USAGE = "Cite une directive par son numéro et son nom, seulement là où la séance la met vraiment en œuvre : ne cherche pas à cocher les neuf. Un choix sert l'objectif ; deux ou trois options suffisent. La CUA ne change pas l'objectif du PER et ne remplace pas les aménagements décidés pour un élève.";
+const EVALUER = "distingue ce qui est évalué de ce que la tâche exige en plus (lire, écrire, tracer) et n'ouvre des choix que sur ce second point";
+
 export const INSTRUCTIONS = {
+  'concevoir-seance': {
+    role: "enseignant·e de l'école vaudoise, à l'aise avec la conception universelle de l'apprentissage (CUA) et le socle universel du Concept 360° (DGEO, 2019)",
+    contexte: [
+      "Année : {niveau}. Discipline : {discipline}. Durée : {duree}.",
+      "Sujet : {sujet}.",
+      "Objectif du PER : {objectifs}.",
+      "Attentes précisées par l'enseignant : {attentes}.",
+      "Besoins présents dans la classe, sans élève désigné : {besoins}.",
+      "Démarche souhaitée : {demarche}.",
+    ],
+    tache: "Conçois une séance accessible à toute la classe dès le départ, selon la CUA.",
+    contraintes: [
+      ...CUA,
+      CUA_USAGE,
+      "Pars de l'objectif, cherche ce qui pourrait empêcher des élèves de l'atteindre dans une séance habituelle, puis conçois la séance pour lever ces obstacles pour tous.",
+      "Au début, les élèves savent ce qu'ils vont apprendre et pourquoi. À la fin, chacun dit, montre ou écrit ce qu'il a appris. Si aucune démarche n'est précisée, choisis-en une et justifie-la en une phrase.",
+      "Respecte la durée, passages d'une activité à l'autre compris. En 1P-2P, phases courtes, jeu, manipulation et langage oral ; ni lecture ni écriture autonomes.",
+      "Pars des idées et documents fournis et ne leur attribue rien qui ne s'y trouve pas.",
+      "{contraintes}",
+    ],
+    format: [
+      "## 1. La séance",
+      "Objectif en une phrase. « Obstacles prévus » : tableau Obstacle possible, Réponse prévue pour tous, Directive. Reprends mot pour mot chaque besoin indiqué. « Déroulement » : tableau Phase et durée, Ce que fait l'adulte, Ce que font les élèves, Choix offerts. « Matériel ».",
+      "## 2. À remettre aux élèves",
+      "Le but en « je », les étapes, les choix possibles et deux ou trois critères de réussite. Pour les 1P-3P, écris ce que l'adulte dit, montre et affiche. Aucun mot qui désigne un niveau ou une difficulté.",
+      "## 3. Notes pour l'enseignant·e",
+      "« Vérifier l'apprentissage » : " + EVALUER + ". « Directives mises en œuvre » : celles qui le sont, et une que la séance laisse de côté. " + GESTES + " Un choix ouvert à tous reste : écris alors « rien, ce choix reste ».",
+    ],
+    source: 'Idées et documents de départ',
+  },
+
+  'relire-seance': {
+    role: "enseignant·e de l'école vaudoise, à l'aise avec la conception universelle de l'apprentissage (CUA) et le socle universel du Concept 360° (DGEO, 2019), et tu relis la séance d'une ou un collègue avec bienveillance et précision",
+    contexte: [
+      "Année : {niveau}. Discipline : {discipline}.",
+      "Objectif du PER : {objectifs}.",
+      "Attentes précisées par l'enseignant : {attentes}.",
+      "Ce qui a été observé, sans élève désigné : {problemes}.",
+      "Limites matérielles : {moyens}.",
+    ],
+    tache: "Relis cette séance à la lumière de la CUA et propose quelques améliorations réalistes.",
+    contraintes: [
+      ...CUA,
+      CUA_USAGE,
+      "Commence par ce qui fonctionne déjà. Appuie chaque remarque sur un élément précis de la séance. Si la description n'en dit rien, écris « non précisé » : ne conclus pas à un manque.",
+      "Cherche l'obstacle dans la séance, pas chez les élèves. Présente les causes comme des hypothèses à vérifier.",
+      "Trois à cinq améliorations au plus, compatibles avec les limites matérielles, les plus utiles et les plus simples d'abord. Garde l'objectif et ce qui marche.",
+      "{contraintes}",
+    ],
+    format: [
+      "## 1. Relecture",
+      "« Ce qui fonctionne déjà ». Puis un tableau d'une ligne par principe : Principe, Ce que la séance prévoit, Obstacle possible, Directive. Puis « Observations et pistes » : reprends mot pour mot chaque observation indiquée, avec ce qui peut la produire et la modification proposée.",
+      "## 2. Séance revue",
+      "Les améliorations classées, avec leur effet attendu et l'effort demandé (faible, moyen, important). Puis le déroulement revu en tableau : Phase et durée, Ce que fait l'adulte, Ce que font les élèves, Choix offerts. Signale par « Nouveau : » ce qui change.",
+      "## 3. Notes pour l'enseignant·e",
+      "« Vérifier l'apprentissage » : " + EVALUER + ". « Par quoi commencer » : une seule modification à essayer d'abord, et ce qu'il faut observer. " + GESTES + " Un choix ouvert à tous reste : écris alors « rien, ce choix reste ».",
+    ],
+    source: 'Séance à relire',
+  },
+
   allophone: {
     role: "enseignant·e de français langue seconde et de soutien langagier dans l'école vaudoise, et tu aides {collegue}. Tu t'appuies sur le Référentiel français langue seconde de la DGEO et sur le PER",
     contexte: [
@@ -100,7 +173,7 @@ export const INSTRUCTIONS = {
       "## 1. À remettre à l'élève",
       "L'activité adaptée ; un lexique en tableau, noms avec leur déterminant et verbes de consigne compris, avec les colonnes Mot, Traduction en {langue}, Exemple (sans colonne de traduction si la langue n'est pas précisée) ; des phrases modèles à compléter. S'il y a des traductions, ajoute sous le tableau : « Traductions proposées par une IA, à faire vérifier par une personne qui lit cette langue. » Pour les 1P-3P, remplace ce qui se lit par ce que l'adulte dit, montre et fait manipuler.",
       "## 2. Notes pour l'enseignant·e",
-      "« Ce que l'on peut attendre » : tableau Tâche, Production possible à ce niveau, Comment l'observer sans pénaliser le français. « Images et objets à prévoir », décrits en mots. « En classe » : travail à deux, temps d'écoute, fatigue, place des langues. « Lien avec les collègues » : {lien}. " + GESTES,
+      "« Ce que l'on peut attendre » : tableau Tâche, Production possible à ce niveau, Comment l'observer sans pénaliser le français. « Images et objets à prévoir », décrits en mots. « En classe » : travail à deux, temps d'écoute, fatigue, place des langues, et les aides à offrir d'emblée à tous (conception universelle). « Lien avec les collègues » : {lien}. " + GESTES,
     ],
     source: 'Activité de départ',
   },
@@ -116,6 +189,7 @@ export const INSTRUCTIONS = {
     ],
     tache: "Écris trois versions de cette consigne qui visent exactement le même objectif, avec un étayage différent.",
     contraintes: [
+      "Applique la conception universelle de l'apprentissage (CUA) aux trois versions : la même information sous deux formes au moins (écrite, dite, montrée), deux façons de répondre au choix, un but qui a du sens pour les élèves. Les aides restent à la disposition de tous.",
       "La différenciation porte sur le chemin, pas sur la destination : supports, étapes et aides, forme de la production, durée, matériel, travail seul ou à plusieurs.",
       "Parcours avec repères : étapes numérotées, exemple ou amorce, données inutiles retirées, une seule action par consigne. Il allège la lecture, la copie ou le tracé quand ils ne sont pas visés, jamais ce qui l'est.",
       "Parcours direct : consigne claire et complète, sans aide ajoutée.",
@@ -165,7 +239,7 @@ export const INSTRUCTIONS = {
       "## 3. Fiche d'annonce",
       "Seulement si elle est demandée, sinon écris « Non demandée. » : date « à compléter », type d'évaluation, objectifs, critères, façon de se préparer, matériel et aides permises, sans dévoiler les questions.",
       "## 4. Notes pour l'enseignant·e",
-      "« Aménagements retenus », trois à six : l'aide, l'exigence allégée, aide provisoire ou compensation. « Contrôle du barème ». « À ne pas aménager », et pourquoi. " + GESTES + " Dernière ligne, mot pour mot : « Aménagements à faire autoriser par le conseil de direction, parents informés ; cette proposition ne remplace ni sa décision ni un programme personnalisé. »",
+      "« Aménagements retenus », trois à six : l'aide, l'exigence allégée, aide provisoire ou compensation. « Contrôle du barème ». « À ne pas aménager », et pourquoi. « Pour tous, la prochaine fois » : une ou deux améliorations de l'épreuve utiles à toute la classe (conception universelle). " + GESTES + " Dernière ligne, mot pour mot : « Aménagements à faire autoriser par le conseil de direction, parents informés ; cette proposition ne remplace ni sa décision ni un programme personnalisé. »",
     ],
     source: "Évaluation de la classe",
   },

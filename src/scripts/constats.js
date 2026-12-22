@@ -17,6 +17,14 @@ export function partie(texte, n) {
 }
 
 const RAPPELS = {
+  'concevoir-seance': [
+    'Vérifiez que chaque choix proposé mène bien au même objectif, et que la durée est tenable.',
+    'Une séance conçue pour tous ne remplace pas les aménagements décidés pour un élève.',
+  ],
+  'relire-seance': [
+    'L’IA ne connaît que votre description : ses explications sont des hypothèses.',
+    'Essayez une seule modification à la fois et observez ce qu’elle change.',
+  ],
   allophone: [
     'Faites vérifier les traductions par une personne qui lit la langue avant de remettre le lexique.',
     'Vérifiez que l’objectif de la discipline est celui que vous visez.',
@@ -39,10 +47,17 @@ export function constats(module, texte, champs = {}) {
   if (hors.length) out.push(`La réponse emploie des termes d’un autre système scolaire ou d’un autre usage (${hors.join(', ')}) : à corriger.`);
   if (/établie sans les documents officiels/i.test(t)) out.push('L’IA indique qu’elle n’a pas lu les documents officiels : ses références au PER sont à vérifier.');
 
-  const feuille = partie(t, module === 'amenager-evaluation' ? 2 : 1);
+  // Chaque besoin ou observation coché doit être repris : sinon, on dit lequel manque.
+  const simple = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  for (const b of [...(champs.besoins || []), ...(champs.problemes || [])]) {
+    if (!simple(t).includes(simple(b))) out.push(`« ${b} » n’est pas repris tel quel : vérifiez que la séance y répond.`);
+  }
+
+  // Partie que les élèves reçoivent ; pour une relecture, la séance revue.
+  const feuille = partie(t, ['amenager-evaluation', 'concevoir-seance', 'relire-seance'].includes(module) ? 2 : 1);
   if (!feuille) {
-    out.push('Le plan demandé n’est pas respecté : la partie destinée aux élèves n’a pas été retrouvée. Relisez tout avant d’imprimer.');
-  } else if (module === 'differencier' && /\b(soutien|fragiles?|faibles?|avancés?)\b|en difficult/i.test(feuille)) {
+    out.push('Le plan demandé n’est pas respecté : ' + (module === 'relire-seance' ? 'la séance revue' : 'la partie destinée aux élèves') + ' n’a pas été retrouvée. Relisez tout avant d’imprimer.');
+  } else if (['differencier', 'concevoir-seance'].includes(module) && /\b(soutien|fragiles?|faibles?|avancés?)\b|en difficult/i.test(feuille)) {
     out.push('La partie destinée aux élèves contient un mot qui désigne un niveau : remplacez-le avant d’imprimer.');
   } else if (module === 'amenager-evaluation' && /aménag|adapté|allégé/i.test(feuille)) {
     out.push('La feuille de l’élève mentionne un aménagement : retirez cette mention avant d’imprimer.');
