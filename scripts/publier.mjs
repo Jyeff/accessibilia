@@ -37,7 +37,7 @@ for (const nom of readdirSync(sortie, { recursive: true })) {
     .replaceAll(`="${base}`, `="${racine}`).replaceAll(`url(${base}`, `url(${racine}`)
     // Chargement à la demande (Vite) : adresse calculée depuis le script lui-même.
     .replaceAll('return`' + base + '`+e', 'return new URL(`../`+e,import.meta.url).href');
-  if (relatif.replaceAll('https://jyeff.github.io' + base, '').includes(base)) throw new Error('Lien absolu restant dans ' + nom);
+  if (relatif.replaceAll('https://jyeff.github.io' + base, '').replaceAll('https://github.com/Jyeff' + base, '').includes(base)) throw new Error('Lien absolu restant dans ' + nom);
   if (relatif !== texte) writeFileSync(chemin, relatif);
 }
 if (existsSync(cible)) {
