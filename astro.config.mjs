@@ -6,7 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   output: 'static',
   site: 'https://jyeff.github.io',
-  base: process.env.BASE_SITE || '/inclusia-vaud/test/',
+  base: process.env.BASE_SITE || '/accessibl-ia/test/',
   outDir: process.env.DOSSIER_SORTIE || './dist',
   compressHTML: true,
   vite: { plugins: [tailwindcss()] },

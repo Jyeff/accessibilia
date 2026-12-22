@@ -14,7 +14,7 @@ if (!['test', 'final'].includes(version)) {
 }
 const sortie = 'dist';
 const cible = version === 'test' ? 'docs/test' : 'docs';
-const base = version === 'test' ? '/inclusia-vaud/test/' : '/inclusia-vaud/';
+const base = version === 'test' ? '/accessibl-ia/test/' : '/accessibl-ia/';
 rmSync(sortie, { recursive: true, force: true });
 execFileSync(process.execPath, ['node_modules/astro/bin/astro.mjs', 'build'], {
   stdio: 'inherit',
