@@ -31,8 +31,8 @@ const rond = 'w-11 h-11 rounded-full bg-[var(--color-module-active)] text-[var(-
       <div class="relative lg:max-w-[46rem]">
         <h1 id="accueil-titre" class="text-4xl sm:text-5xl font-bold leading-tight mb-1"><Nom /></h1>
         <p class="text-xl sm:text-2xl font-bold text-blue-100 mb-4">Rendre les apprentissages accessibles avec l’IA</p>
-        <p class="text-base font-medium mb-3">Avec la conception universelle de l’apprentissage (CUA) : prévoir la diversité des élèves dès le départ, en gardant le même objectif du PER.</p>
-        <p class="text-sm text-white/90 mb-5">De la 1P à la 8P. Les modules rédigent pour vous des instructions précises. Vous les donnez à Copilot ou à Euria.</p>
+        <p class="text-base font-medium mb-3">Anticiper les obstacles, préparer des supports, les vérifier avant la classe</p>
+        <p class="text-sm text-white/90 mb-5">Des modules guidés rédigent pour vous des instructions précises, appuyées sur le Plan d’études romand, de la 1P à la 8P. Vous les copiez ensuite dans l’IA de votre choix, par exemple Copilot ou Euria.</p>
         <div class="flex flex-wrap gap-2.5">
           <a href={lien('cua/')} class="btn btn-on-dark">Découvrir la CUA en pratique</a>
           <a href="#modules-titre" class="btn btn-ghost-light">Voir les modules</a>
@@ -43,7 +43,7 @@ const rond = 'w-11 h-11 rounded-full bg-[var(--color-module-active)] text-[var(-
 
   <section class={`${cadre} pt-8 pb-2`} aria-labelledby="demarche-titre">
     <h2 id="demarche-titre" class="titre-barre text-xl font-bold">La CUA, dans tous les modules</h2>
-    <p class="mt-1 mb-4 text-sm text-[var(--color-text-secondary)]">L’IA doit toujours suivre cet ordre. Exemple avec une consigne de cinq lignes :</p>
+    <p class="mt-1 mb-4 max-w-4xl text-sm text-[var(--color-text-secondary)]">La conception universelle de l’apprentissage (CUA) prévoit la diversité des élèves dès le départ, en gardant le même objectif pour tous. L’IA doit toujours suivre cet ordre. Exemple avec une consigne de cinq lignes :</p>
     <ol role="list" class="grid md:grid-cols-3 gap-4">
       {DEMARCHE.map((nom, i) => (
         <li class="card rounded-xl p-5">
