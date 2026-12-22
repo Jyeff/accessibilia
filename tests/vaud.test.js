@@ -239,6 +239,7 @@ describe('saisie gardée dans le navigateur', () => {
       const s = relireSaisie(m, JSON.stringify({ ...CHAMPS[m], ...EXEMPLES[m][n] }));
       assert.equal(exempleReconnu(m, s), n);
       assert.equal(exempleReconnu(m, { ...s, source: s.source + ' Autre.' }), '');
+      assert.equal(exempleReconnu(m, { ...s, contraintes: 'Une page.' }), '');
     }
     assert.equal(exempleReconnu('allophone', CHAMPS.allophone), '');
   });

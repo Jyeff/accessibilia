@@ -36,8 +36,8 @@ const label = 'text-sm font-medium text-[var(--color-text-primary)]';
   <p class="text-xs text-[var(--color-text-secondary)] mb-2">Jusqu’à trois. L’application en déduit le cahier et les pages à joindre. <a href={URL_PER} target="_blank" rel="noopener noreferrer" class="text-[var(--color-accent)]">Consulter le PER en ligne<span class="sr-only"> (nouvel onglet)</span></a></p>
   <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5">
     <template x-for="o in objectifs" :key="o.code">
-      <label class="flex items-start gap-2 p-2 rounded border border-gray-200 cursor-pointer hover:bg-[var(--color-module-active)] text-sm" x-bind:class="objectifBloque(o.code) ? 'opacity-60' : ''">
-        <input type="checkbox" x-bind:value="o.code" x-model="codes" x-bind:disabled="objectifBloque(o.code)" class="w-5 h-5 mt-0.5 rounded text-[var(--color-accent)]" />
+      <label class="flex items-start gap-2 p-2 rounded border border-gray-200 cursor-pointer hover:bg-[var(--color-module-active)] text-sm" x-bind:class="!exemple && objectifBloque(o.code) ? 'opacity-60' : ''">
+        <input type="checkbox" x-bind:value="o.code" x-model="codes" x-bind:disabled="!!exemple || objectifBloque(o.code)" class="w-5 h-5 mt-0.5 rounded text-[var(--color-accent)]" />
         <span class="leading-snug"><strong x-text="o.code"></strong> <span x-text="o.titre"></span></span>
       </label>
     </template>
@@ -46,5 +46,5 @@ const label = 'text-sm font-medium text-[var(--color-text-primary)]';
 
 {attentes && <div class="flex flex-col gap-1.5">
   <label for="attentes" class={label}>Ce que les élèves devraient savoir faire <span class="font-normal text-[var(--color-text-secondary)]">(facultatif)</span></label>
-  <textarea id="attentes" x-model="attentes" rows="2" class="w-full rounded-lg border px-3 py-2 text-sm resize-y" placeholder="Par exemple : nommer les trois états de l'eau et expliquer ce qui les fait changer"></textarea>
+  <textarea id="attentes" x-model="attentes" x-bind:readonly="!!exemple" rows="2" class="w-full rounded-lg border px-3 py-2 text-sm resize-y" placeholder="Par exemple : nommer les trois états de l'eau et expliquer ce qui les fait changer"></textarea>
 </div>}

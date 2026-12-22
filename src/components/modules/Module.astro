@@ -11,7 +11,7 @@ const { module } = Astro.props;
 <div x-data={`moduleVaud('${module.slug}')`} x-cloak @input.debounce.500ms="checkRGPD()">
   <Stepper />
   <VigilanceAlert />
-  <form x-ref="form" x-show="step === 1" @submit.prevent="generatePrompt()" class="step-panel space-y-4">
+  <form x-ref="form" x-show="step === 1" @submit.prevent="generatePrompt()" x-bind:class="exemple && 'exemple-charge'" class="step-panel space-y-4">
     <!-- Les lecteurs d'écran ne lisent pas l'astérisque : ils annoncent « obligatoire » sur le champ (RGAA 11.10). -->
     <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
       <p class="text-xs text-[var(--color-text-secondary)]">Les champs marqués d’un astérisque <span class="text-[var(--color-danger)]" aria-hidden="true">*</span> sont obligatoires.</p>

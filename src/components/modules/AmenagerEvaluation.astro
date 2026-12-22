@@ -23,6 +23,6 @@ import { CHOIX } from '../../data/formulaires.js';
 <Texte id="obstacleAutre" label="Autre obstacle" facultatif />
 <Texte id="decides" label="Aménagements déjà décidés" facultatif aide="En termes généraux, pour que la proposition en tienne compte." exemple="Par exemple : consignes lues, davantage de temps" />
 <label x-show="!sansEpreuve" class="flex items-start gap-2 p-2.5 rounded-lg border border-gray-200 cursor-pointer hover:bg-[var(--color-module-active)] text-sm">
-  <input type="checkbox" x-model="annonce" class="w-5 h-5 mt-0.5 rounded text-[var(--color-accent)]" />
+  <input type="checkbox" x-model="annonce" x-bind:disabled="!!exemple" class="w-5 h-5 mt-0.5 rounded text-[var(--color-accent)]" />
   <span class="leading-snug">Préparer aussi la fiche d’annonce : objectifs, critères, façon de se préparer</span>
 </label>

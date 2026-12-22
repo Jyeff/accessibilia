@@ -54,11 +54,12 @@ export function relireSaisie(module, texte) {
 
 /**
  * Niveau de l'exemple reconnu dans une saisie, ou ''. Sert après un rechargement de la page :
- * dès que le texte a été modifié, la saisie appartient à l'enseignant·e et rien n'est bloqué.
+ * une saisie qui diffère d'un seul champ appartient à l'enseignant·e, et rien n'est bloqué.
  */
 export function exempleReconnu(module, saisie) {
+  const memes = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   return Object.entries(EXEMPLES[module])
-    .find(([, e]) => ['niveau', 'discipline', 'source'].every((k) => e[k] === saisie[k]))?.[0] || '';
+    .find(([, e]) => Object.entries({ ...CHAMPS[module], ...e }).every(([k, v]) => memes(v, saisie[k])))?.[0] || '';
 }
 
 export function creerModule(module, outils) {
@@ -75,8 +76,9 @@ export function creerModule(module, outils) {
     renderedResult: '',
     vigilancePoints: [],
     rgpdAlerts: [],
-    // Niveau de l'exemple chargé : ses menus déroulants sont bloqués, car changer l'année ne
-    // chargerait pas un autre exemple.
+    // Niveau de l'exemple chargé : tout le formulaire est grisé, car un exemple se regarde et
+    // changer l'année n'en chargerait pas un autre. Les textes sont en lecture seule plutôt que
+    // désactivés, pour rester lisibles au clavier et défiler.
     exemple: '',
 
     anneeMoyens: ANNEE_MOYENS,
