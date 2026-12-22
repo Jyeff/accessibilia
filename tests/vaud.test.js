@@ -1,5 +1,3 @@
-import { MODULES, DEMARCHE } from '../src/data/modules.js';
-import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -12,7 +10,7 @@ import { constats, partie } from '../src/scripts/constats.js';
 import { CHAMPS, EXEMPLES, CHOIX } from '../src/data/formulaires.js';
 import { ETAPES, PRINCIPES, CHOISIR, SUPPORT, PIEGES, SOURCES } from '../src/data/cua.js';
 import { MOYENS, moyenOfficiel } from '../src/data/moyens.js';
-import { MODULES } from '../src/data/modules.js';
+import { MODULES, DEMARCHE } from '../src/data/modules.js';
 
 const slugs = MODULES.map((m) => m.slug);
 const HORS_VAUD = /\b(PAP|PPS|AESH|CASNAV|UPE2A|EANA|MDPH|LPI|CE1|CE2|CM1|CM2)\b|Éduscol|Canopé|Cnesco|Éducation nationale|baccalauréat|brevet|soixante-dix|quatre-vingt/;
