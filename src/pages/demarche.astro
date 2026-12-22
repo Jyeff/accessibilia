@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DecorHaut from '../components/ui/DecorHaut.astro';
+import RobotHaut from '../components/ui/RobotHaut.astro';
+import Idees from '../components/ui/Idees.astro';
+import { DEMARCHE } from '../data/modules.js';
+import { ETAPES, PRINCIPES, CHOISIR, SUPPORT, PIEGES, SOURCES } from '../data/cua.js';
+import { lien } from '../scripts/liens.js';
+
+const h2 = 'titre-barre text-xl font-bold mb-3';
+const volet = 'volet card rounded-xl scroll-mt-24';
+const resume = 'px-5 py-4 cursor-pointer rounded-xl';
+const ordre = Object.keys(SOURCES);
+const numero = (cle) => ordre.indexOf(cle) + 1;
+
+const PAS = [
+  { qui: 'Vous', titre: 'Décrire la leçon', texte: 'L’année, la discipline, l’objectif du PER et ce qui peut bloquer. Jamais de nom ni de détail sur un élève.' },
+  { qui: 'Accessibilia', titre: 'Préparer les instructions', texte: 'Elles suivent la CUA. L’application indique aussi les documents à joindre, avec les pages.' },
+  { qui: 'Vous', titre: 'Copier et joindre', texte: 'Dans Euria, sans adresse <span class="whitespace-nowrap">edu-vd.ch</span>, ou dans Copilot, avec votre compte <span class="whitespace-nowrap">edu-vd.ch</span>. L’application n’envoie rien elle-même.' },
+  { qui: 'L’IA', titre: 'Proposer un brouillon', texte: 'Elle s’appuie sur vos réponses et sur les documents joints. Elle peut se tromper.' },
+  { qui: 'Vous', titre: 'Relire et adapter', texte: 'Vous vérifiez, vous corrigez et vous choisissez. La leçon reste la vôtre.' },
+];
+const ORDRE_CUA = [
+  'Il se trouve dans la feuille, la consigne ou l’organisation, pas dans l’élève.',
+  'Ce qui aide quelques élèves est proposé à tous, dès le départ.',
+  'Seulement pour l’obstacle qui reste, sans changer l’objectif.',
+];
+const SOMMAIRE = [
+  ['etapes', 'Les cinq étapes'],
+  ['cua', 'La CUA'],
+  ['idees', 'Des idées pour la classe'],
+  ['sources', 'Les sources'],
+];
+const autres = [
+  { id: 'choisir', titre: 'Apprendre à choisir', idee: 'Un choix nouveau à la fois, essayé d’abord avec toute la classe.', items: CHOISIR },
+  { id: 'feuille', titre: 'Une feuille lisible par tous', idee: 'La police, la mise en page, les images et les consignes.', items: SUPPORT },
+  { id: 'pieges', titre: 'Pièges à éviter', idee: 'Ce qui part d’une bonne intention, mais éloigne de l’objectif.', items: PIEGES },
+];
+---
+<BaseLayout title="Découvrir la démarche" description="Comment Accessibilia prépare vos instructions pour l’IA, et comment la conception universelle de l’apprentissage rend une leçon accessible aux cycles 1 et 2.">
+  <div class="relative overflow-hidden text-white surface-marque">
+    <DecorHaut />
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-7 flex items-center justify-between gap-6">
+      <div class="min-w-0 max-w-3xl">
+        <h1 class="text-3xl font-bold">Découvrir la démarche</h1>
+        <p class="mt-2">Accessibilia vous aide à préparer des leçons accessibles à toute la classe. Elle s’appuie sur la conception universelle de l’apprentissage (CUA) et prépare les instructions à donner à une IA. Vous gardez toutes les décisions.</p>
+      </div>
+      <RobotHaut taille="petit" />
+    </div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-10">
+    <nav aria-label="Sur cette page" class="no-print">
+      <ul role="list" class="flex flex-wrap gap-x-5 gap-y-1">
+        {SOMMAIRE.map(([id, nom]) => <li><a href={`#${id}`} class="inline-block py-2 font-medium text-[var(--color-accent)]">{nom}</a></li>)}
+      </ul>
+    </nav>
+
+    <section id="etapes" class="scroll-mt-24" aria-labelledby="etapes-titre">
+      <h2 id="etapes-titre" class={h2}>De votre leçon à la classe, en cinq étapes</h2>
+      <ol role="list" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        {PAS.map((p, i) => (
+          <li class={`card rounded-xl p-5${i === 4 ? ' sm:col-span-2 lg:col-span-1' : ''}`}>
+            <p class="text-sm font-bold text-[var(--color-accent)]">{p.qui}</p>
+            <h3 class="font-bold mt-1">{i + 1}. {p.titre}</h3>
+            <p class="text-sm mt-1.5 text-[var(--color-text-secondary)]" set:html={p.texte} />
+          </li>
+        ))}
+      </ol>
+      <p class="mt-4 max-w-4xl">Une question vague donne une réponse vague. Les modules posent les bonnes questions avant l’IA, puis vous donnent des repères pour relire sa réponse. Voyez aussi les <a href={lien('regles/')}>règles à respecter avec une IA</a>.</p>
+    </section>
+
+    <section id="cua" class="scroll-mt-24" aria-labelledby="cua-titre">
+      <h2 id="cua-titre" class={h2}>La CUA, au cœur de chaque étape</h2>
+      <p class="max-w-4xl">La conception universelle de l’apprentissage consiste à prévoir la diversité des élèves avant la leçon, plutôt qu’à corriger après coup. L’objectif est le même pour tous ; les chemins sont ouverts à tous. Les cinq modules, et toutes les instructions données à l’IA, suivent le même ordre :</p>
+      <ol role="list" class="grid md:grid-cols-3 gap-4 mt-4">
+        {DEMARCHE.map((nom, i) => (
+          <li class="card rounded-xl p-5">
+            <h3 class="font-bold">{i + 1}. {nom}</h3>
+            <p class="text-sm mt-1.5 text-[var(--color-text-secondary)]">{ORDRE_CUA[i]}</p>
+          </li>
+        ))}
+      </ol>
+      <h3 class="text-lg font-bold mt-7 mb-2">Préparer une leçon en quatre temps</h3>
+      <div class="max-w-4xl"><Idees items={ETAPES} numero={numero} ordonnee /></div>
+      <p class="mt-4">Pour l’appliquer à votre leçon : <a href={lien('modules/concevoir-seance/')}>concevoir une séance</a> ou <a href={lien('modules/relire-seance/')}>relire une séance</a>.</p>
+    </section>
+
+    <section id="idees" class="scroll-mt-24" aria-labelledby="idees-titre">
+      <h2 id="idees-titre" class={h2}>Des idées pour la classe</h2>
+      <p class="mb-4 max-w-4xl">Les trois premiers thèmes sont les trois principes de la CUA, avec des idées par cycle. Ouvrez ceux qui vous intéressent. Un numéro entre crochets mène à la source.</p>
+      <div class="space-y-3">
+        {PRINCIPES.map((p) => (
+          <details id={p.id} class={volet}>
+            <summary class={resume}><h3 class="inline font-bold">{p.titre}</h3><span class="block text-sm mt-1 text-[var(--color-text-secondary)]">{p.idee}</span></summary>
+            <div class="grid sm:grid-cols-2 gap-x-8 gap-y-4 px-5 pb-5">
+              {[['Cycle 1 (1P à 4P)', p.c1], ['Cycle 2 (5P à 8P)', p.c2]].map(([nom, items]) => (
+                <div><h4 class="font-bold mb-1">{nom}</h4><Idees items={items} numero={numero} /></div>
+              ))}
+            </div>
+          </details>
+        ))}
+        {autres.map((l) => (
+          <details id={l.id} class={volet}>
+            <summary class={resume}><h3 class="inline font-bold">{l.titre}</h3><span class="block text-sm mt-1 text-[var(--color-text-secondary)]">{l.idee}</span></summary>
+            <div class="px-5 pb-5 max-w-4xl"><Idees items={l.items} numero={numero} /></div>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="recherche-titre">
+      <h2 id="recherche-titre" class={h2}>Ce que dit la recherche</h2>
+      <p class="max-w-4xl">Une partie des principes de la CUA est appuyée par des preuves, mais son effet global sur les apprentissages reste difficile à prouver <a href="#source-alvarez" aria-label={`Source ${numero('alvarez')}`}>[{numero('alvarez')}]</a>. Dans une revue de treize études, les effets vont de presque nuls à forts selon les classes et les moyens employés <a href="#source-ok" aria-label={`Source ${numero('ok')}`}>[{numero('ok')}]</a>. Essayez un changement à la fois et observez ce qu’il produit chez vos élèves.</p>
+    </section>
+
+    <section aria-label="Sources">
+      <details id="sources" class={volet}>
+        <summary class={resume}><h2 class="inline text-lg font-bold">Les sources</h2><span class="block text-sm mt-1 text-[var(--color-text-secondary)]">{ordre.length} articles, fiches et directives, avec leurs liens.</span></summary>
+        <div class="px-5 pb-5 max-w-4xl">
+          <p class="mb-2">Les idées sont résumées et adaptées aux cycles 1 et 2 par cette application ; les documents ne sont pas copiés ici. Celles qui ne portent pas de numéro sont des propositions de l’application.</p>
+          <ol class="list-decimal pl-5 space-y-1.5 text-sm">
+            {ordre.map((c) => <li id={`source-${c}`} class="scroll-mt-24">{SOURCES[c].ref} <a href={SOURCES[c].url} class="break-words">Ouvrir la source</a></li>)}
+          </ol>
+        </div>
+      </details>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  // Un lien vers un volet fermé, ou vers une source qu'il contient, l'ouvre avant d'y aller.
+  const ouvrir = () => {
+    const cible = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const volet = cible?.closest('details');
+    if (!cible || !volet) return;
+    volet.open = true;
+    cible.scrollIntoView();
+  };
+  addEventListener('hashchange', ouvrir);
+  // Recliquer sur le même lien ne change pas l'adresse : on rouvre quand même.
+  document.addEventListener('click', (e) => {
+    const a = e.target instanceof Element && e.target.closest('a[href^="#"]');
+    if (a && a.getAttribute('href') === location.hash) ouvrir();
+  });
+  // À l'impression, tout est déplié.
+  addEventListener('beforeprint', () => document.querySelectorAll('details.volet').forEach((d) => { d.setAttribute('open', ''); }));
+  ouvrir();
+</script>

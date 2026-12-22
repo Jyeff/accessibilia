@@ -2,7 +2,7 @@
 
 Prépare des instructions à copier dans une IA (Copilot, Euria) pour adapter une activité à l'école vaudoise, de la 1P à la 8P, avec le Plan d'études romand (PER). L'application indique aussi quels documents officiels joindre, et à quelles pages. Elle n'envoie rien et ne contient pas d'IA.
 
-Tous les modules partent de la conception universelle de l'apprentissage (CUA) ; la page « La CUA en pratique » (`src/data/cua.js`) donne des idées par cycle et cite ses sources.
+Tous les modules partent de la conception universelle de l'apprentissage (CUA) ; la page « Découvrir la démarche » (`src/data/cua.js`) explique les étapes, donne des idées par cycle et cite ses sources.
 
 Cinq modules : concevoir une séance et relire une séance (conception universelle de l'apprentissage), différencier une consigne, accompagner un élève allophone, aménager une évaluation.
 

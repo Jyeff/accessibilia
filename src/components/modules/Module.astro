@@ -16,7 +16,7 @@ const { module } = Astro.props;
   <section x-show="step === 1" class="no-print mb-6 rounded-xl border border-[var(--color-border)] bg-gradient-to-br from-[var(--color-module-active)] to-white p-5 shadow-sm" aria-labelledby="cua-module">
     <div class="flex flex-wrap items-baseline justify-between gap-x-4 mb-3">
       <h2 id="cua-module" class="text-base font-bold">La CUA dans ce module</h2>
-      <p class="text-sm"><a href={lien('cua/')} class="text-[var(--color-accent)]">Voir des idées concrètes</a></p>
+      <p class="text-sm"><a href={lien('demarche/') + '#idees'} class="text-[var(--color-accent)]">Voir des idées concrètes</a></p>
     </div>
     <ol role="list" class="grid md:grid-cols-3 gap-x-8 gap-y-3">
       {DEMARCHE.map((nom, i) => (

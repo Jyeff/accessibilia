@@ -33,7 +33,7 @@ const rond = 'w-11 h-11 rounded-full bg-[var(--color-module-active)] text-[var(-
         <p class="text-base font-medium mb-3">Anticiper les obstacles, préparer des supports, les vérifier avant la classe</p>
         <p class="text-sm text-white/90 mb-5">Des modules guidés rédigent pour vous des instructions précises, appuyées sur le Plan d’études romand, de la 1P à la 8P. Vous pouvez ensuite les copier vers l’IA souveraine Euria.</p>
         <div class="flex flex-wrap gap-2.5">
-          <a href={lien('cua/')} class="btn btn-on-dark">Découvrir la CUA en pratique</a>
+          <a href={lien('demarche/')} class="btn btn-on-dark">Découvrir la démarche</a>
           <a href="#modules-titre" class="btn btn-ghost-light">Voir les modules</a>
         </div>
       </div>
@@ -90,7 +90,7 @@ const rond = 'w-11 h-11 rounded-full bg-[var(--color-module-active)] text-[var(-
           <span class={rond}><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><Fragment set:html={ICONES[p.id]} /></svg></span>
           <h3 class="text-base font-bold">{p.court}</h3>
           <p class="text-sm text-[var(--color-text-secondary)] mt-1 mb-3">{p.idee}</p>
-          <p class="mt-auto text-sm"><a href={lien('cua/') + '#' + p.id} class="text-[var(--color-accent)]">Idées pour la classe<span class="sr-only"> : {p.court}</span></a></p>
+          <p class="mt-auto text-sm"><a href={lien('demarche/') + '#' + p.id} class="text-[var(--color-accent)]">Idées pour la classe<span class="sr-only"> : {p.court}</span></a></p>
         </li>
       ))}
     </ul>

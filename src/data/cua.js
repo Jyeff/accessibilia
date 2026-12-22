@@ -1,5 +1,5 @@
 /**
- * Page « La CUA en pratique » : idées pour les cycles 1 et 2, résumées avec nos mots.
+ * Page « Découvrir la démarche » : idées pour les cycles 1 et 2, résumées avec nos mots.
  * `src` renvoie à SOURCES. Une idée sans `src` est proposée par l'application.
  * Aucun article n'est copié ici : on cite, et on donne le lien.
  */
