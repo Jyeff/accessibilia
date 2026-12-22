@@ -620,19 +620,19 @@ export function titreDocument(bodyHtml) {
   var m = String(bodyHtml || '').match(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>/i);
   var t = m ? m[1].replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"').replace(/&#0?39;|&#x27;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim() : '';
-  return t || "Document InclusIA Vaud";
+  return t || "Document Accessibl-IA";
 }
 
 export function buildOdtMetaXml(bodyHtml, titreDeRepli, proprietes) {
   var titre = titreDocument(bodyHtml);
   // Sans titre dans le contenu, le nom du module (passé par le gabarit) vaut mieux que
   // le titre générique.
-  if (titre === "Document InclusIA Vaud" && titreDeRepli) titre = titreDeRepli;
+  if (titre === "Document Accessibl-IA" && titreDeRepli) titre = titreDeRepli;
   return '<?xml version="1.0" encoding="UTF-8"?>'
     + '<office:document-meta xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" '
     + 'xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:meta="urn:oasis:names:tc:opendocument:xmlns:meta:1.0" office:version="1.2">'
     + '<office:meta><dc:title>' + xmlEsc(titre) + '</dc:title><dc:language>fr-FR</dc:language>'
-    + "<meta:generator>InclusIA Vaud</meta:generator>"
+    + "<meta:generator>Accessibl-IA</meta:generator>"
     + (proprietes || []).map(function (p) {
       return '<meta:user-defined meta:name="' + xmlEsc(p.nom) + '">' + xmlEsc(p.valeur) + '</meta:user-defined>';
     }).join('')
@@ -644,7 +644,7 @@ export function buildOdtMetaXml(bodyHtml, titreDeRepli, proprietes) {
  * saisie du formulaire et la réponse de l'IA, en propriétés personnalisées de meta.xml, que
  * LibreOffice et le Nuage conservent quand ils réenregistrent le fichier. L'empreinte du contenu
  * dit ensuite si le document a été modifié ailleurs depuis : la reprise rouvrirait alors la
- * version d'InclusIA Vaud, et l'enseignant doit le savoir avant. Lecture : nuage-document.js.
+ * version d'Accessibl-IA, et l'enseignant doit le savoir avant. Lecture : nuage-document.js.
  */
 export const PROPRIETE_REPRISE = 'inclusia-reprise';
 export const PROPRIETE_EMPREINTE = 'inclusia-empreinte';
@@ -696,7 +696,7 @@ export function downloadOdt(bodyHtml, filename, opts) {
   var blob = new Blob([buildOdt(bodyHtml, opts)], { type: 'application/vnd.oasis.opendocument.text' });
   var a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = nomHorodate(filename || 'inclusia-vaud-document.odt');
+  a.download = nomHorodate(filename || 'accessibl-ia-document.odt');
   a.click();
   URL.revokeObjectURL(a.href);
 }

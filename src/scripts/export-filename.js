@@ -35,7 +35,7 @@ export function horodatage(date) {
  */
 export function nomHorodate(nom, date) {
   var base = String(nom == null ? '' : nom).trim();
-  if (!base) base = 'inclusia-vaud-document';
+  if (!base) base = 'accessibl-ia-document';
   // Seules les extensions que le site produit : un point dans « v1.2 » n'en est pas une.
   var m = /\.(doc|docx|odt|pdf|xml|md)$/i.exec(base);
   var ext = m ? m[0] : '';

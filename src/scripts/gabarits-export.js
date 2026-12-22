@@ -117,12 +117,12 @@ export function dateEnClair(d) {
  */
 export function habiller(contenuHtml, opts) {
   const g = gabarit(opts && opts.gabarit);
-  const titre = (opts && opts.titre ? String(opts.titre).trim() : '') || "InclusIA Vaud";
+  const titre = (opts && opts.titre ? String(opts.titre).trim() : '') || "Accessibl-IA";
   const date = dateEnClair(opts && opts.date);
   const enTete = '<p class="doc-entete" style="font-size:' + g.note + 'pt;color:' + COULEUR_NOTE + ';font-weight:bold">'
     + echapper(titre) + ' · ' + echapper(date) + '</p>';
   const fin = '<p class="doc-fin" style="font-size:' + g.note + 'pt;color:' + COULEUR_NOTE + '">'
-    + "Document préparé avec InclusIA Vaud, à partir d'instructions confiées à une IA. "
+    + "Document préparé avec Accessibl-IA, à partir d'instructions confiées à une IA. "
     + "À relire et à adapter avant de l'utiliser avec un élève.</p>";
   return enTete + (contenuHtml || '') + fin;
 }

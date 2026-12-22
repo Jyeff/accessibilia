@@ -71,7 +71,7 @@ describe('gabarits : habillage du document', () => {
 
   it("dit en fin de document d'où vient le texte, et qu'il est à relire", () => {
     // Un document imprimé circule sans l'écran qui l'accompagnait.
-    assert.match(html, /préparé avec InclusIA Vaud, à partir d'instructions confiées à une IA/);
+    assert.match(html, /préparé avec Accessibl-IA, à partir d'instructions confiées à une IA/);
     assert.match(html, /À relire et à adapter/);
   });
 
@@ -116,8 +116,8 @@ describe('gabarits : les trois formats', () => {
   it('sans gabarit, la présentation d’origine, sans en-tête ni note (planches de pictogrammes)', () => {
     const odt = enTexte(buildOdt(contenu));
     assert.match(odt, /style:font-name="Arial" fo:font-size="14pt"/);
-    assert.ok(!odt.includes("préparé avec InclusIA Vaud"));
-    assert.ok(!buildDocHtml(contenu, 'x').includes("préparé avec InclusIA Vaud"));
+    assert.ok(!odt.includes("préparé avec Accessibl-IA"));
+    assert.ok(!buildDocHtml(contenu, 'x').includes("préparé avec Accessibl-IA"));
   });
 
   it("donne au document le nom du module quand le contenu n'a pas de titre", () => {

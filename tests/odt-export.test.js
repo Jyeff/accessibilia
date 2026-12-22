@@ -216,7 +216,7 @@ describe('métadonnées du .odt (RGAA 13.3)', () => {
   it('donne au document le titre de son premier titre, et la langue française', async () => {
     const { buildOdtMetaXml, titreDocument } = await import('../src/scripts/odt-export.js');
     assert.equal(titreDocument('<p>x</p><h2>Le cycle de l&#39;eau <strong>&amp; la pluie</strong></h2>'), "Le cycle de l'eau & la pluie");
-    assert.equal(titreDocument('<p>sans titre</p>'), "Document InclusIA Vaud");
+    assert.equal(titreDocument('<p>sans titre</p>'), "Document Accessibl-IA");
     const meta = buildOdtMetaXml('<h1>A &lt; B</h1>');
     assert.match(meta, /<dc:title>A &lt; B<\/dc:title>/);
     assert.match(meta, /<dc:language>fr-FR<\/dc:language>/);

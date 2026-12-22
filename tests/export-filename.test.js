@@ -44,8 +44,8 @@ describe('horodatage des exports', () => {
   });
 
   it('retombe sur un nom par défaut plutôt que de produire un fichier sans nom', () => {
-    assert.equal(nomHorodate('', REF), 'inclusia-vaud-document-2026-08-17-22h30');
-    assert.equal(nomHorodate(null, REF), 'inclusia-vaud-document-2026-08-17-22h30');
+    assert.equal(nomHorodate('', REF), 'accessibl-ia-document-2026-08-17-22h30');
+    assert.equal(nomHorodate(null, REF), 'accessibl-ia-document-2026-08-17-22h30');
   });
 
   it('est câblé dans chaque couche de téléchargement', () => {
