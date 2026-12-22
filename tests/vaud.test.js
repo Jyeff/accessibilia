@@ -72,6 +72,7 @@ describe('instructions', () => {
       assert.ok(t.includes(EXEMPLES[m].source));
       assert.ok(t.includes(EXEMPLES[m].codes[0]));
       assert.match(t, /pages \d+ à \d+/);
+      assert.doesNotMatch(t, /[^.]\.\.(\s|$)/);
       assert.ok(t.length < 9000, `${t.length} caractères`);
     });
     it(`${m} : l’exemple n’emploie que des choix du formulaire`, () => {
@@ -86,6 +87,17 @@ describe('instructions', () => {
       if (e.temps) assert.ok(CHOIX.temps.includes(e.temps));
     });
   }
+  it('allophone : rôle, but et liens suivent le cadre de travail', () => {
+    const t = (cadre) => assembler('allophone', saisieFinale('allophone', { ...CHAMPS.allophone, ...EXEMPLES.allophone, cadre }));
+    assert.equal(CHOIX.cadres.length, 4);
+    for (const cadre of CHOIX.cadres) {
+      assert.doesNotMatch(t(cadre), /\{\w+\}|undefined/);
+      assert.ok(t(cadre).includes(`Cadre : ${cadre}.`));
+      assert.ok(t(cadre).length < 8000, `${cadre} : ${t(cadre).length}`);
+      assert.equal(/tu aides une ou un collègue de classe ordinaire/.test(t(cadre)), cadre === 'Classe ordinaire', cadre);
+    }
+    assert.match(t('Cours intensif de français (CIF)'), /tu aides .*CIF[\s\S]*objectif langagier/);
+  });
   it('garde le texte de l’enseignant tel quel, accolades comprises', () => {
     const source = 'Complète {niveau} et $&. Est-ce que 3 < 5 ?';
     assert.ok(assembler('differencier', { ...CHAMPS.differencier, source }).includes(source));

@@ -5,9 +5,12 @@
  * une personne (cadre des usages de l'IA de la DGEO, février 2026).
  */
 
+import { CADRES } from './instructions.js';
+
 const NIVEAUX_FLS = ['Débutant (A1-A2)', 'Intermédiaire (A2-B1)', 'Avancé (B1-B2)', 'Niveau inconnu'];
 
 export const CHOIX = {
+  cadres: Object.keys(CADRES),
   oral: NIVEAUX_FLS,
   ecrit: ['Grand débutant (A1.1-A1.2)', ...NIVEAUX_FLS],
   supports: [
@@ -60,13 +63,14 @@ export const CHOIX = {
 /** Valeur de départ de chaque champ, par module : elle sert aussi à « Effacer ». */
 const COMMUN = { source: '', niveau: '', discipline: '', codes: [], attentes: '', contraintes: '' };
 export const CHAMPS = {
-  allophone: { ...COMMUN, niveau_oral: '', niveau_ecrit: '', langue: '', langueAutre: '', supports: [] },
+  allophone: { ...COMMUN, cadre: '', niveau_oral: '', niveau_ecrit: '', langue: '', langueAutre: '', supports: [] },
   differencier: { ...COMMUN, but: '', options: [] },
   'amenager-evaluation': { ...COMMUN, type: 'Travail significatif (TS)', cible: '', obstacles: [], obstacleAutre: '', decides: '', temps: '', annonce: true },
 };
 
 export const EXEMPLES = {
   allophone: {
+    cadre: 'Classe ordinaire',
     source: "Séance de sciences sur le cycle de l'eau. Les élèves observent un schéma (mer, nuages, montagne, rivière), lisent un texte de dix lignes, légendent le schéma avec les mots évaporation, condensation, précipitations et ruissellement, puis expliquent en trois phrases le trajet d'une goutte d'eau.",
     niveau: '6P', discipline: 'Sciences de la nature', codes: ['MSN 26'],
     attentes: "Nommer les étapes du cycle de l'eau et les remettre dans l'ordre.",

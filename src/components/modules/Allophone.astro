@@ -6,7 +6,11 @@ import Liste from '../ui/Liste.astro';
 import Texte from '../ui/Texte.astro';
 import { CHOIX } from '../../data/formulaires.js';
 ---
-<DropzoneTextarea id="source" label="L'activité de la classe" required rows={5} placeholder="Décrivez l'activité, ou collez la fiche et le texte étudié" />
+<div class="flex flex-col gap-2">
+  <Liste id="cadre" label="Vous travaillez en" items={CHOIX.cadres} requis />
+  <p class="text-xs text-[var(--color-text-secondary)]">Le but et les conseils changent selon ce cadre.</p>
+</div>
+<DropzoneTextarea id="source" label="L'activité de départ" required rows={5} placeholder="Décrivez l'activité, ou collez la fiche et le texte étudié" />
 <ChampsPer />
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
   <Liste id="niveau_oral" label="Niveau de français à l'oral" items={CHOIX.oral} requis />

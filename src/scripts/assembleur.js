@@ -2,7 +2,7 @@
  * Assemble les instructions à copier dans une IA. Fonctions pures : la page les affiche,
  * les tests les relisent.
  */
-import { INSTRUCTIONS, REGLES_COMMUNES, REGLES_REDACTION, REGLE_DOCUMENTS } from '../data/instructions.js';
+import { INSTRUCTIONS, CADRES, REGLES_COMMUNES, REGLES_REDACTION, REGLE_DOCUMENTS } from '../data/instructions.js';
 import { objectifsPour } from '../data/per.js';
 import { documentsAJoindre } from '../data/documents.js';
 
@@ -38,6 +38,7 @@ export function assembler(module, saisie) {
   });
   const valeurs = {
     ...saisie,
+    ...(module === 'allophone' ? CADRES[saisie.cadre] || CADRES['Classe ordinaire'] : {}),
     objectifs: texteObjectifs(saisie.niveau, saisie.discipline, saisie.codes),
     documents: docs.map((d) => `${d.titre}, ${d.pages}`).join(' ; '),
   };
@@ -47,7 +48,7 @@ export function assembler(module, saisie) {
   const regleDocs = remplir(docs.length ? REGLE_DOCUMENTS.avec : REGLE_DOCUMENTS.sans, valeurs);
   return [
     '# Rôle',
-    'Tu es ' + m.role + '.',
+    'Tu es ' + remplir(m.role, valeurs) + '.',
     '',
     '# Règles valables pour toute la réponse',
     puces([...REGLES_COMMUNES, ...REGLES_REDACTION]),
@@ -56,10 +57,10 @@ export function assembler(module, saisie) {
     regleDocs,
     '',
     '# Situation',
-    puces(m.contexte.map((c) => remplir(c, valeurs))),
+    puces(m.contexte.map((c) => remplir(c, valeurs).replace(/([.?!])\.(?=\s|$)/g, '$1'))),
     '',
     '# Demande',
-    m.tache,
+    remplir(m.tache, valeurs),
     puces(contraintes),
     '',
     '# Plan de la réponse',

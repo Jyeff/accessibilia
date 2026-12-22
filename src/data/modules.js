@@ -6,7 +6,7 @@ export const MODULES = [
     description: 'Rendre une activité de la classe accessible selon le niveau de français, avec lexique bilingue et phrases modèles.',
     couleur: { fond: '#ECFDF5', trait: '#047857' },
     icone: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.05 9.5A18 18 0 016.4 9m6.1 9h7M11 21l5-10 5 10M12.75 5C11.8 10.8 8.1 15.6 3 18.1"/>',
-    ia: "Elle garde l'objectif de la discipline et règle la langue de l'activité sur les niveaux du Référentiel français langue seconde de la DGEO. Elle peut se tromper dans les traductions : faites-les relire.",
+    ia: "Elle adapte l'activité à votre cadre (classe ordinaire, CIF, groupe ou classe d'accueil) et règle la langue sur les niveaux du Référentiel français langue seconde de la DGEO. Elle peut se tromper dans les traductions : faites-les relire.",
   },
   {
     slug: 'differencier',

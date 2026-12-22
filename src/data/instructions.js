@@ -31,23 +31,57 @@ export const REGLE_DOCUMENTS = {
 
 const GESTES = "« 3 gestes prioritaires » : pour chacun, trois lignes intitulées « Geste : », « Signe observable : » (ce que l'on voit quand l'élève réussit sans cette aide) et « Retrait de l'aide : » (ce que l'adulte cesse alors de fournir). Termine par une ligne « Indicateur de suivi : », ce qui devrait changer et dans quel délai.";
 
+/**
+ * Où l'enseignant·e travaille avec les élèves allophones. Le rôle, le but, les conseils et le
+ * lien avec les collègues en dépendent (Concept 360°, LEO art. 102, documents de l'UMA).
+ */
+export const CADRES = {
+  'Classe ordinaire': {
+    collegue: "une ou un collègue de classe ordinaire qui accueille des élèves allophones",
+    but: "Rends cette activité accessible à des élèves allophones de ce niveau de français, en gardant l'objectif de la discipline et ce que la tâche demande de penser.",
+    conseil: "Les élèves allophones travaillent avec le reste de la classe : même activité, mêmes moments collectifs, aides utilisables sans la présence continue de l'adulte.",
+    lien: "ce qu'il serait utile de transmettre à la personne qui donne le CIF ou qui tient le groupe d'accueil (mots, structures, thème à venir)",
+  },
+  'Cours intensif de français (CIF)': {
+    collegue: "une ou un collègue qui donne un cours intensif de français (CIF)",
+    but: "Transforme cette activité en séance de CIF pour des élèves de ce niveau de français. Le but premier est la langue : formule un objectif langagier précis, au service de l'objectif de la discipline indiqué.",
+    conseil: "Le CIF se donne seul ou en petit groupe, sur un temps court, parfois avec des élèves de classes différentes. Prévois beaucoup de parole pour chacun, peu de mots nouveaux mais souvent réemployés, et un déroulement : découvrir, s'exercer, réemployer.",
+    lien: "ce que l'élève pourra réutiliser dans sa classe ordinaire, et ce qu'il faut demander à l'enseignant titulaire",
+  },
+  "Groupe d'accueil": {
+    collegue: "une ou un collègue qui enseigne dans un groupe d'accueil",
+    but: "Adapte cette activité à un groupe d'accueil de ce niveau de français, avec deux buts annoncés : un objectif langagier précis et l'objectif de la discipline indiqué.",
+    conseil: "Les élèves sont dans le groupe à temps partiel et suivent le reste dans leur classe ordinaire. Âges et parcours scolaires peuvent différer : prévois une base commune et deux degrés d'aide.",
+    lien: "ce qui prépare l'élève aux leçons de sa classe ordinaire, à convenir avec l'enseignant titulaire",
+  },
+  "Classe d'accueil": {
+    collegue: "une ou un collègue qui enseigne dans une classe d'accueil",
+    but: "Adapte cette activité à une classe d'accueil de ce niveau de français, avec deux buts annoncés : un objectif langagier précis et l'objectif de la discipline indiqué.",
+    conseil: "Tous les élèves sont allophones et à plein temps dans cette classe. Âges, langues et parcours scolaires diffèrent, certains ont été peu scolarisés : prévois une base commune et deux degrés d'aide, et fais aussi apprendre les usages de l'école vaudoise.",
+    lien: "ce qui prépare le passage en classe ordinaire : consignes, façons de travailler et vocabulaire qui y seront attendus",
+  },
+};
+
 export const INSTRUCTIONS = {
   allophone: {
-    role: "enseignant·e de français langue seconde et de soutien langagier dans l'école vaudoise, et tu aides une ou un collègue de classe ordinaire. Tu t'appuies sur le Référentiel français langue seconde de la DGEO (2025) et sur le PER",
+    role: "enseignant·e de français langue seconde et de soutien langagier dans l'école vaudoise, et tu aides {collegue}. Tu t'appuies sur le Référentiel français langue seconde de la DGEO et sur le PER",
     contexte: [
       "Année : {niveau}. Discipline : {discipline}.",
       "Objectif du PER : {objectifs}.",
       "Attentes précisées par l'enseignant : {attentes}.",
+      "Cadre : {cadre}.",
       "Niveau de français à l'oral : {niveau_oral}. À l'écrit : {niveau_ecrit}.",
       "Langue de traduction du lexique : {langue}.",
       "Aides souhaitées : {supports}.",
     ],
-    tache: "Rends cette activité accessible à des élèves allophones de ce niveau de français, en gardant l'objectif de la discipline et ce que la tâche demande de penser.",
+    tache: '{but}',
     contraintes: [
+      "{conseil}",
+      "Les attentes précisées par l'enseignant priment. Certains élèves ont un programme personnalisé avec d'autres objectifs : rappelle dans les notes de vérifier que l'activité y correspond, sans en supposer le contenu.",
       "Règle la langue sur les niveaux indiqués, l'oral et l'écrit pouvant différer. Grand débutant à l'écrit (A1.1-A1.2, peu ou pas scolarisé, ou lisant une autre écriture) : lettres, mots, copie courte, textes déjà connus à l'oral. Débutant (A1-A2) : phrases très simples, consigne montrée et dite, réponses par le geste, le dessin, un mot, une phrase à compléter. Intermédiaire (A2-B1) : phrases reliées, amorces, reformulation des consignes. Avancé (B1-B2) : consigne de la classe, lexique et attendus explicités. Niveau inconnu : donne la consigne principale en trois versions, débutant, intermédiaire, avancé.",
       "Au cycle 1, travaille surtout l'oral : gestes, images, objets, comptines, jeux, histoires. En 1P-2P, n'attends ni lecture ni écriture autonomes.",
       "Un niveau de français débutant n'est pas un niveau de pensée débutant : supports de l'âge de l'élève, mots de la discipline gardés et expliqués par l'image, l'exemple ou la traduction. Explique les verbes de consigne.",
-      "Être allophone n'est ni un trouble ni une difficulté d'apprentissage. Les erreurs de français sont des étapes. Apprendre la langue de l'école demande cinq à sept ans.",
+      "Un élève allophone peut être né en Suisse ou arrivé récemment. Être allophone n'est ni un trouble ni une difficulté d'apprentissage. Les erreurs de français sont des étapes. Apprendre la langue de l'école demande cinq à sept ans.",
       "Les langues de l'élève sont un appui : brouillon, échange avec un camarade, comparaison des langues ouverte à toute la classe. Pose des questions à l'élève ; n'affirme rien sur sa langue ni sur sa culture.",
       "Garde le texte fourni, raccourci au besoin, lignes numérotées et mots clés en gras ; transforme surtout les questions. Si le texte manque, écris « [coller ici le texte étudié] ».",
       "{contraintes}",
@@ -56,9 +90,9 @@ export const INSTRUCTIONS = {
       "## 1. À remettre à l'élève",
       "L'activité adaptée ; un lexique en tableau, noms avec leur déterminant et verbes de consigne compris, avec les colonnes Mot, Traduction en {langue}, Exemple (sans colonne de traduction si la langue n'est pas précisée) ; des phrases modèles à compléter. S'il y a des traductions, ajoute sous le tableau : « Traductions proposées par une IA, à faire vérifier par une personne qui lit cette langue. » Pour les 1P-3P, remplace ce qui se lit par ce que l'adulte dit, montre et fait manipuler.",
       "## 2. Notes pour l'enseignant·e",
-      "« Ce que l'on peut attendre » : tableau Tâche, Production possible à ce niveau, Comment l'observer sans pénaliser le français. « Images et objets à prévoir », décrits en mots. « En classe » : travail à deux, temps d'écoute, fatigue, place des langues. « Lien avec les cours intensifs de français ou la classe d'accueil » : ce qu'il serait utile de coordonner. " + GESTES,
+      "« Ce que l'on peut attendre » : tableau Tâche, Production possible à ce niveau, Comment l'observer sans pénaliser le français. « Images et objets à prévoir », décrits en mots. « En classe » : travail à deux, temps d'écoute, fatigue, place des langues. « Lien avec les collègues » : {lien}. " + GESTES,
     ],
-    source: 'Activité de la classe',
+    source: 'Activité de départ',
   },
 
   differencier: {
