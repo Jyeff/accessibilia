@@ -212,6 +212,12 @@ describe('instructions', () => {
 });
 
 describe('saisie gardée dans le navigateur', () => {
+  it('reprend la durée précisée à la main', () => {
+    const m = 'concevoir-seance';
+    const t = assembler(m, saisieFinale(m, { ...CHAMPS[m], ...EXEMPLES[m], duree: '__autre__', dureeAutre: ' 3 périodes ' }));
+    assert.match(t, /Durée : 3 périodes\./);
+    assert.doesNotMatch(t, /__autre__/);
+  });
   it('ignore un contenu abîmé ou inconnu', () => {
     assert.deepEqual(relireSaisie('allophone', '{oups'), CHAMPS.allophone);
     const s = relireSaisie('allophone', '{"codes":"x","niveau":"3P","pirate":1}');

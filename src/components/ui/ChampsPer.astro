@@ -2,6 +2,7 @@
 /**
  * Année, discipline et objectifs du PER : la même entrée pour tous les modules.
  * `attentes={false}` quand le module demande déjà ce que les élèves doivent savoir faire.
+ * Le contenu passé au composant se place entre la discipline et l'objectif.
  */
 import { NIVEAUX } from '../../data/per.js';
 import { URL_PER } from '../../data/documents.js';
@@ -27,6 +28,8 @@ const label = 'text-sm font-medium text-[var(--color-text-primary)]';
     </select>
   </div>
 </div>
+
+<slot />
 
 <fieldset x-show="objectifs.length" x-cloak>
   <legend class={label + ' mb-1'}>Objectif visé</legend>

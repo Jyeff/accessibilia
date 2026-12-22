@@ -6,12 +6,14 @@ import Liste from '../ui/Liste.astro';
 import Texte from '../ui/Texte.astro';
 import { CHOIX } from '../../data/formulaires.js';
 ---
-<Texte id="sujet" label="Sujet de la séance" requis exemple="Par exemple : les états de l'eau" />
-<ChampsPer />
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-  <Liste id="duree" label="Durée" items={CHOIX.durees} requis />
-  <Liste id="demarche" label="Démarche (facultatif)" items={CHOIX.demarches} vide="Laisser l'IA proposer" />
-</div>
+<ChampsPer>
+  <Texte id="sujet" label="Sujet de la séance" requis exemple="Par exemple : les états de l'eau" />
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <Liste id="duree" label="Durée" items={CHOIX.durees} requis autre="Autre durée…" />
+    <div x-show="duree === '__autre__'" x-cloak><Texte id="dureeAutre" label="Précisez la durée" requis lignes={1} exemple="Par exemple : 3 périodes sur deux jours" /></div>
+  </div>
+</ChampsPer>
+<Liste id="demarche" label="Démarche (facultatif)" items={CHOIX.demarches} vide="Laisser l'IA proposer" />
 <Cases legende="Besoins présents dans la classe" modele="besoins" items={CHOIX.besoins} aide="Facultatif. La séance y répondra pour toute la classe, sans désigner personne." />
 <Texte id="besoinAutre" label="Autre besoin" facultatif />
 <Cases legende="Moyens à ouvrir à toute la classe" modele="universels" items={CHOIX.universels} aide="Facultatif. Deux ou trois suffisent souvent : trop de choix nouveaux à la fois désorientent les élèves." />

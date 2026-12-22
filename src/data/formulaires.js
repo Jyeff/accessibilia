@@ -100,7 +100,7 @@ export const CHOIX = {
 /** Valeur de départ de chaque champ, par module : elle sert aussi à « Effacer ». */
 const COMMUN = { source: '', niveau: '', discipline: '', codes: [], contraintes: '' };
 export const CHAMPS = {
-  'concevoir-seance': { ...COMMUN, attentes: '', sujet: '', duree: '', demarche: '', besoins: [], besoinAutre: '', universels: [] },
+  'concevoir-seance': { ...COMMUN, attentes: '', sujet: '', duree: '', dureeAutre: '', demarche: '', besoins: [], besoinAutre: '', universels: [] },
   'relire-seance': { ...COMMUN, attentes: '', problemes: [], problemeAutre: '', moyens: [], moyenAutre: '' },
   allophone: { ...COMMUN, attentes: '', cadre: '', niveau_oral: '', niveau_ecrit: '', langue: '', langueAutre: '', supports: [] },
   differencier: { ...COMMUN, but: '', options: [] },

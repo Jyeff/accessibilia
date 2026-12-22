@@ -20,7 +20,10 @@ export function saisieFinale(module, f) {
     if (cycleDuNiveau(f.niveau) === 1) s.niveau_ecrit = "entrée dans l'écrit, selon l'année";
   }
   const avec = (liste, autre) => [...liste, autre.trim()].filter(Boolean);
-  if (module === 'concevoir-seance') s.besoins = avec(f.besoins, f.besoinAutre);
+  if (module === 'concevoir-seance') {
+    if (f.duree === '__autre__') s.duree = f.dureeAutre.trim();
+    s.besoins = avec(f.besoins, f.besoinAutre);
+  }
   if (module === 'relire-seance') {
     s.problemes = avec(f.problemes, f.problemeAutre);
     s.moyens = avec(f.moyens, f.moyenAutre);
