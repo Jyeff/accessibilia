@@ -1,23 +1,44 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Demarche from '../components/ui/Demarche.astro';
+import Chemins from '../components/ui/Chemins.astro';
 import { MODULES, GROUPES } from '../data/modules.js';
+import { PRINCIPES } from '../data/cua.js';
 import { lien } from '../scripts/liens.js';
 ---
 <BaseLayout>
-  <section class="text-white surface-marque">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-10">
-      <h1 class="text-3xl sm:text-4xl font-bold leading-tight max-w-3xl">Adapter une activité avec l’IA, sans quitter le PER</h1>
-      <p class="mt-3 text-lg text-white/90 max-w-2xl">Pour les classes vaudoises de la 1P à la 8P. L’application prépare les instructions et vous dit quels documents joindre ; vous les donnez à Copilot ou à Euria.</p>
+  <section class="text-white surface-marque overflow-hidden">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-10 grid md:grid-cols-2 gap-8 items-center">
+      <div class="min-w-0">
+        <h1 class="text-3xl sm:text-4xl font-bold leading-tight">Une leçon accessible à toute la classe, dès le départ</h1>
+        <p class="mt-4 text-lg">Un même objectif du PER, plusieurs chemins pour l’atteindre : c’est la conception universelle de l’apprentissage (CUA). Tous les modules partent d’elle.</p>
+        <p class="mt-3">De la 1P à la 8P. L’application prépare les instructions, vous les donnez à Copilot ou à Euria.</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href={lien('modules/concevoir-seance/')} class="bouton-clair">Concevoir une séance</a>
+          <a href={lien('cua/')} class="bouton-contour">La CUA en pratique</a>
+        </div>
+      </div>
+      <Chemins />
     </div>
   </section>
 
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-4" aria-labelledby="demarche-titre">
+    <h2 id="demarche-titre" class="text-2xl font-bold">D’abord ce qui sert à tous</h2>
+    <p class="mt-1 mb-6 max-w-3xl">Chaque module demande à l’IA de suivre cet ordre. Par exemple, pour une consigne de cinq lignes :</p>
+    <Demarche niveau={3} textes={[
+      'La consigne est longue. L’obstacle est dans la feuille, pas dans l’élève.',
+      'Elle est dite, montrée et affichée en trois étapes. Toute la classe en profite.',
+      'Un élève qui découvre le français reçoit en plus un petit lexique.',
+    ]} />
+  </section>
+
   <section class="max-w-5xl mx-auto px-4 sm:px-6 py-8" aria-labelledby="modules-titre">
-    <h2 id="modules-titre" class="text-xl font-bold mb-4">Que voulez-vous faire ?</h2>
+    <h2 id="modules-titre" class="text-2xl font-bold mb-4">Que voulez-vous faire ?</h2>
     {GROUPES.map((g) => (
     <div class="mb-7">
     <h3 class="text-lg font-bold">{g.titre}</h3>
-    <p class="text-sm text-[var(--color-text-secondary)] mb-3">{g.aide}{g.id === 'cua' && <Fragment> <a href={lien('cua/')}>Voir des idées pour les cycles 1 et 2</a></Fragment>}</p>
-    <ul role="list" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <p class="text-sm text-[var(--color-text-secondary)] mb-3">{g.aide}</p>
+    <ul role="list" class={`grid grid-cols-1 gap-4 ${g.id === 'cua' ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
       {MODULES.filter((m) => m.groupe === g.id).map((m) => (
         <li>
           <a href={lien(`modules/${m.slug}/`)} class="carte-module h-full flex flex-row md:flex-col gap-4 bg-white rounded-xl border border-[var(--color-border-strong)] p-5 no-underline transition-colors hover:border-[var(--color-accent)]">
@@ -36,8 +57,22 @@ import { lien } from '../scripts/liens.js';
     ))}
   </section>
 
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 pb-10" aria-labelledby="principes-titre">
+    <h2 id="principes-titre" class="text-2xl font-bold">Les trois principes de la CUA</h2>
+    <p class="mt-1 mb-4 max-w-3xl">Les choix sont ouverts à toute la classe, et chacun mène au même objectif.</p>
+    <ul role="list" class="grid md:grid-cols-3 gap-4">
+      {['comprendre', 'engager', 'repondre'].map((id) => PRINCIPES.find((p) => p.id === id)).map((p) => (
+        <li class="rounded-xl p-5 text-[#1A1A2E] flex flex-col" style={`background:var(--color-${p.id})`}>
+          <h3 class="text-lg font-bold">{p.court}</h3>
+          <p class="mt-1 mb-3">{p.idee}</p>
+          <p class="mt-auto"><a href={lien('cua/') + '#' + p.id} class="font-bold">Idées pour les cycles 1 et 2<span class="sr-only"> : {p.court}</span></a></p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
   <section class="max-w-5xl mx-auto px-4 sm:px-6 pb-8" aria-labelledby="etapes-titre">
-    <h2 id="etapes-titre" class="text-xl font-bold mb-3">Comment cela se passe</h2>
+    <h2 id="etapes-titre" class="text-2xl font-bold mb-3">Comment cela se passe</h2>
     <ol class="list-decimal pl-5 space-y-2 max-w-3xl">
       <li>Vous décrivez l’activité et choisissez l’année, la discipline et l’objectif.</li>
       <li>L’application indique le cahier du PER et les pages à joindre, puis assemble les instructions.</li>

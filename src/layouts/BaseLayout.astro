@@ -7,9 +7,9 @@ import '../styles/global.css';
 interface Props { title?: string; description?: string }
 const {
   title,
-  description = "Préparer des instructions pour l'IA adaptées à l'école vaudoise, de la 1P à la 8P : PER, élèves allophones, différenciation, aménagement d'évaluations.",
+  description = "Rendre une leçon accessible à toute la classe avec la conception universelle de l'apprentissage (CUA) et le PER, de la 1P à la 8P. L'application prépare les instructions à donner à l'IA.",
 } = Astro.props;
-const pageTitle = title ? `${title} - InclusIA Vaud` : 'InclusIA Vaud - Adapter avec le PER, de la 1P à la 8P';
+const pageTitle = title ? `${title} - InclusIA Vaud` : 'InclusIA Vaud - Des leçons accessibles à toute la classe, de la 1P à la 8P';
 const versionTest = import.meta.env.PUBLIC_VERSION_TEST === 'oui';
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -31,11 +31,20 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   <meta property="og:title" content={pageTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonicalURL} />
+  <script is:inline>
+    // Réglages d'affichage, posés avant le premier rendu pour que la page ne change pas d'aspect.
+    (function () {
+      try {
+        var r = JSON.parse(localStorage.getItem('inclusia-vaud-affichage') || '{}');
+        ['taille', 'espacement', 'contraste'].forEach(function (c) { if (typeof r[c] === 'string' && r[c]) document.documentElement.setAttribute('data-' + c, r[c]); });
+      } catch (e) { /* stockage refusé : affichage habituel */ }
+    })();
+  </script>
 </head>
 <body class="min-h-screen flex flex-col">
   <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+  {versionTest && <aside aria-label="Version test" class="no-print bg-amber-100 text-amber-950 text-sm text-center px-4 py-1.5">Version test : à essayer, pas encore validée.</aside>}
   <Header />
-  {versionTest && <p class="no-print bg-amber-100 text-amber-950 text-sm text-center px-4 py-1.5">Version test : à essayer, pas encore validée.</p>}
   <main id="main-content" class="flex-1" tabindex="-1">
     <noscript><p class="p-4">Les formulaires ont besoin de JavaScript.</p></noscript>
     <slot />
@@ -50,7 +59,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     (function () {
       var h = document.querySelector('header');
       if (!h || !window.ResizeObserver) return;
-      new ResizeObserver(function () { document.documentElement.style.setProperty('--hauteur-entete', h.offsetHeight + 'px'); }).observe(h);
+      // Sur téléphone, l'en-tête ne colle pas : il prendrait trop de place à l'écran.
+      new ResizeObserver(function () { document.documentElement.style.setProperty('--hauteur-entete', (getComputedStyle(h).position === 'sticky' ? h.offsetHeight : 0) + 'px'); }).observe(h);
     })();
     // Ombre de l'en-tête seulement une fois la page défilée : au repos, elle traçait
     // une ligne sombre entre l'en-tête et le bandeau, qui doivent n'en faire qu'un.

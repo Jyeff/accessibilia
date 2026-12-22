@@ -29,10 +29,10 @@ const apercu = (id) => {
     <!-- Cible de focus à l'arrivée du résultat (navigation clavier / lecteurs d'écran, RGAA) -->
     <h2 x-ref="resultHeading" tabindex="-1" class="text-base font-bold p-4">Réponse de l’IA</h2>
     <div class="no-print flex flex-wrap items-center gap-1.5 px-3 py-2 border-b border-gray-200 bg-gray-50 sticky top-[var(--hauteur-entete,4rem)] z-20 rounded-t-lg">
-      <span class="text-[11px] font-medium text-[var(--color-text-secondary)] mr-0.5">Affichage</span>
+      <span class="text-xs font-medium text-[var(--color-text-secondary)] mr-0.5">Affichage</span>
       <div class="flex items-center rounded-md border border-[var(--color-border)] overflow-hidden" role="group" aria-label="Taille du texte">
-        <button type="button" @click="zoomOut()" x-bind:disabled="zoom === 0" class="btn-toolbar-seg" aria-label="Réduire la taille du texte">A−</button>
-        <button type="button" @click="zoomIn()" x-bind:disabled="zoom === 3" class="btn-toolbar-seg text-sm border-l border-[var(--color-border)]" aria-label="Agrandir la taille du texte">A+</button>
+        <button type="button" @click="zoomOut()" x-bind:disabled="zoom === 0" class="btn-toolbar-seg" aria-label="A− : réduire la taille du texte">A−</button>
+        <button type="button" @click="zoomIn()" x-bind:disabled="zoom === 3" class="btn-toolbar-seg text-sm border-l border-[var(--color-border)]" aria-label="A+ : agrandir la taille du texte">A+</button>
       </div>
       <button type="button" @click="toggleComfort()" x-bind:aria-pressed="comfort" x-bind:class="comfort ? 'btn-toolbar-on' : ''" class="btn-toolbar choix-coche" aria-label="Activer le confort de lecture (espacement renforcé)">
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h10"/></svg>
@@ -140,6 +140,16 @@ const apercu = (id) => {
       @focusout="edition && enregistrer()" @paste="edition && collerTexte($event)" @keydown.escape="edition && terminerAuClavier($event)"
       x-html="window.__nestResultHeadings(renderedResult)" x-effect="renderedResult; $nextTick(() => window.__renderMath && window.__renderMath($el))"></div>
   </div>
+
+  <!-- Les trois questions de la CUA : c'est l'enseignant ou l'enseignante qui juge, pas l'IA. -->
+  <section class="no-print card rounded-lg p-4" aria-labelledby="questions-cua">
+    <h3 id="questions-cua" class="text-base font-bold mb-1">Avec le regard de la CUA</h3>
+    <ul class="list-disc pl-5 space-y-1 text-sm">
+      <li>L’objectif est-il resté le même pour tous ?</li>
+      <li>Les choix sont-ils ouverts à toute la classe, et peu nombreux ?</li>
+      <li>L’aide particulière répond-elle à un obstacle qui reste, sans désigner personne ?</li>
+    </ul>
+  </section>
 
   <!-- Vigilance -->
   <div x-show="vigilancePoints.length > 0" class="flex gap-2 p-3 rounded-lg bg-orange-50 border border-orange-100">

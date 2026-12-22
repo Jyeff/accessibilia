@@ -29,8 +29,8 @@ const listes = [
     </ol>
 
     {PRINCIPES.map((p) => (
-      <section>
-        <h2 class={h2}>{p.titre}</h2>
+      <section id={p.id} class="scroll-mt-20">
+        <h2 class="text-xl font-bold mt-9 mb-3 rounded-lg px-4 py-2.5" style={`background:var(--color-${p.id});color:#1A1A2E`}>{p.titre}</h2>
         <div class="grid sm:grid-cols-2 gap-x-8 gap-y-4">
           {[['Cycle 1 (1P à 4P)', p.c1], ['Cycle 2 (5P à 8P)', p.c2]].map(([nom, idees]) => (
             <div>

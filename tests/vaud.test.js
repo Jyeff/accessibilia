@@ -1,3 +1,4 @@
+import { MODULES, DEMARCHE } from '../src/data/modules.js';
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -240,5 +241,19 @@ describe('règles du projet', () => {
       if (f.endsWith('.astro') || f.startsWith('src/data')) assert.doesNotMatch(t, /(?![©↔])\p{Extended_Pictographic}/u, f);
       assert.doesNotMatch(t, /matomo|n8n|\bfetch\(|XMLHttpRequest|sendBeacon/i, f);
     }
+  });
+});
+
+describe('la CUA se voit dans l’application', () => {
+  it('chaque module dit ce que la CUA y fait, dans les trois temps de la démarche', () => {
+    assert.equal(DEMARCHE.length, 3);
+    for (const m of MODULES) {
+      assert.equal(m.cua?.length, 3, m.slug);
+      assert.match(m.cua[1], /classe|tous/, m.slug);
+    }
+  });
+  it('les trois principes ont une ancre, un nom court et une idée pour l’accueil', () => {
+    assert.deepEqual(PRINCIPES.map((p) => p.id).sort(), ['comprendre', 'engager', 'repondre']);
+    for (const p of PRINCIPES) assert.ok(p.court && p.idee, p.id);
   });
 });

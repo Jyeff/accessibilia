@@ -1,0 +1,46 @@
+---
+/** Réglages d'affichage ouverts à tous, gardés par le navigateur (voir global.css, data-taille…). */
+const REGLAGES = [
+  { cle: 'taille', nom: 'Taille du texte', choix: [['', 'Normale'], ['grand', 'Grande'], ['tres-grand', 'Très grande']] },
+  { cle: 'espacement', nom: 'Espacement', choix: [['', 'Normal'], ['aere', 'Aéré']] },
+  { cle: 'contraste', nom: 'Contraste', choix: [['', 'Normal'], ['renforce', 'Renforcé']] },
+];
+---
+<div id="affichage" class="relative">
+  <button type="button" id="affichage-bouton" aria-expanded="false" aria-controls="affichage-panneau" class="text-sm font-medium px-3 py-1.5 rounded border border-white cursor-pointer hover:bg-black/15">Affichage</button>
+  <div id="affichage-panneau" hidden class="absolute right-0 max-sm:fixed max-sm:inset-x-3 mt-2 sm:w-88 max-h-[75vh] overflow-y-auto rounded-xl bg-white text-[var(--color-text-primary)] border-2 border-[var(--color-text-primary)] p-4 space-y-4">
+    <p class="text-sm">Réglez la lecture à votre goût. Votre choix reste dans ce navigateur.</p>
+    {REGLAGES.map((r) => (
+      <fieldset>
+        <legend class="font-bold text-sm mb-1">{r.nom}</legend>
+        <div class="flex flex-wrap gap-x-4">
+          {r.choix.map(([v, nom]) => (
+            <label class="inline-flex items-center gap-2 min-h-11 text-sm cursor-pointer"><input type="radio" name={`affichage-${r.cle}`} data-reglage={r.cle} value={v} checked={!v} class="w-5 h-5" />{nom}</label>
+          ))}
+        </div>
+      </fieldset>
+    ))}
+  </div>
+</div>
+<script>
+  const CLE = 'inclusia-vaud-affichage';
+  const cadre = document.getElementById('affichage')!;
+  const bouton = document.getElementById('affichage-bouton')!;
+  const panneau = document.getElementById('affichage-panneau')!;
+  const radios = [...cadre.querySelectorAll<HTMLInputElement>('input[data-reglage]')];
+  const html = document.documentElement;
+  for (const r of radios) r.checked = (html.getAttribute('data-' + r.dataset.reglage) || '') === r.value;
+  const ouvrir = (oui: boolean) => { panneau.hidden = !oui; bouton.setAttribute('aria-expanded', String(oui)); };
+  bouton.addEventListener('click', () => ouvrir(panneau.hidden));
+  cadre.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panneau.hidden) { ouvrir(false); bouton.focus(); } });
+  document.addEventListener('click', (e) => { if (!cadre.contains(e.target as Node)) ouvrir(false); });
+  cadre.addEventListener('focusout', (e) => { if (e.relatedTarget && !cadre.contains(e.relatedTarget as Node)) ouvrir(false); });
+  panneau.addEventListener('change', () => {
+    const choix: Record<string, string> = {};
+    for (const r of radios) if (r.checked) {
+      const attribut = 'data-' + r.dataset.reglage;
+      if (r.value) { choix[r.dataset.reglage!] = r.value; html.setAttribute(attribut, r.value); } else html.removeAttribute(attribut);
+    }
+    try { localStorage.setItem(CLE, JSON.stringify(choix)); } catch { /* stockage refusé : le réglage vaut pour cette page */ }
+  });
+</script>

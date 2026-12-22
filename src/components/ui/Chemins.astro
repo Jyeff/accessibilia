@@ -1,0 +1,28 @@
+---
+/** Image de l'accueil : trois lignes, une par principe de la CUA, et un seul terminus. */
+const LIGNES = [
+  { nom: 'Comprendre', y: 80, couleur: 'var(--color-comprendre)', arrets: ['lire', 'écouter', 'manipuler'], trace: 'M10 80H300C390 80 390 205 480 205' },
+  { nom: 'S’engager', y: 205, couleur: 'var(--color-engager)', arrets: ['seul', 'à deux', 'en jouant'], trace: 'M10 205H480' },
+  { nom: 'Répondre', y: 330, couleur: 'var(--color-repondre)', arrets: ['dire', 'dessiner', 'écrire'], trace: 'M10 330H300C390 330 390 205 480 205' },
+];
+const X = [40, 145, 260];
+---
+<svg viewBox="0 0 560 385" class="w-full h-auto min-w-0" role="img" aria-labelledby="chemins-titre" font-family="inherit" fill="#fff">
+  <title id="chemins-titre">Trois lignes mènent au même objectif. Comprendre : lire, écouter ou manipuler. S’engager : seul, à deux ou en jouant. Répondre : dire, dessiner ou écrire.</title>
+  {LIGNES.map((l) => <path d={l.trace} fill="none" stroke={l.couleur} stroke-width="16" stroke-linecap="round" />)}
+  {LIGNES.map((l) => (
+    <g>
+      <text x="4" y={l.y - 24} font-size="25" font-weight="700">{l.nom}</text>
+      {l.arrets.map((a, i) => (
+        <g>
+          <circle cx={X[i]} cy={l.y} r="11" stroke="#1A1A2E" stroke-width="5" />
+          <text x={X[i]} y={l.y + 41} font-size="22" text-anchor="middle">{a}</text>
+        </g>
+      ))}
+    </g>
+  ))}
+  <circle cx="480" cy="205" r="42" stroke="#1A1A2E" stroke-width="8" />
+  <circle cx="480" cy="205" r="17" fill="#1A1A2E" />
+  <text x="480" y="284" font-size="25" font-weight="700" text-anchor="middle">Même</text>
+  <text x="480" y="314" font-size="25" font-weight="700" text-anchor="middle">objectif</text>
+</svg>

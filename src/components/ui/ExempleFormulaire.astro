@@ -7,7 +7,7 @@ interface Props {
   vertical?: boolean;
 }
 const { exemple = true, vertical = false } = Astro.props;
-const lien = 'text-xs py-1 hover:underline cursor-pointer';
+const lien = 'text-sm py-1 underline underline-offset-4 cursor-pointer';
 ---
 <script is:inline>
   document.addEventListener('alpine:init', () => {

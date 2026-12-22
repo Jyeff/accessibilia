@@ -3,6 +3,8 @@
 import Stepper from '../ui/Stepper.astro';
 import VigilanceAlert from '../ui/VigilanceAlert.astro';
 import ExempleFormulaire from '../ui/ExempleFormulaire.astro';
+import Demarche from '../ui/Demarche.astro';
+import { lien } from '../../scripts/liens.js';
 import AiRole from '../ui/AiRole.astro';
 import EtapeInstructions from '../ui/EtapeInstructions.astro';
 import ResultPanel from '../ui/ResultPanel.astro';
@@ -11,6 +13,13 @@ const { module } = Astro.props;
 ---
 <div x-data={`moduleVaud('${module.slug}')`} x-cloak @input.debounce.500ms="checkRGPD()">
   <Stepper />
+  <section x-show="step === 1" class="no-print mb-6" aria-labelledby="cua-module">
+    <div class="flex flex-wrap items-baseline justify-between gap-x-4 mb-3">
+      <h2 id="cua-module" class="text-lg font-bold">La CUA dans ce module</h2>
+      <p class="text-sm"><a href={lien('cua/')} class="text-[var(--color-accent)]">Voir des idées concrètes</a></p>
+    </div>
+    <Demarche textes={module.cua} niveau={3} numeros={false} />
+  </section>
   <VigilanceAlert />
   <form x-ref="form" x-show="step === 1" @submit.prevent="generatePrompt()" class="step-panel space-y-4">
     <div class="flex justify-end"><ExempleFormulaire /></div>

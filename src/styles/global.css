@@ -18,6 +18,10 @@
   --color-accent-hover: #1E40AF;
   /* Fond uni de l'en-tête et du bandeau de haut de page (voir .surface-marque). */
   --color-bandeau: #1E3A8A;
+  /* Les trois principes de la CUA. Aplats clairs sous un texte sombre ; toujours accompagnés du nom. */
+  --color-comprendre: #FFCB47;
+  --color-engager: #6EE0B5;
+  --color-repondre: #FFA491;
   --color-success: #047857;
   --color-warning: #92400E;
   --color-danger: #B91C1C;
@@ -65,12 +69,13 @@
   --font-body: Arial, 'Helvetica Neue', Helvetica, 'Liberation Sans', 'Segoe UI', Roboto, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.125rem;
-  --text-xl: 1.25rem;
-  --text-2xl: 1.5rem;
+  /* Rien sous 14 px : l'application suit elle-même les conseils de lisibilité qu'elle donne. */
+  --text-xs: 0.875rem;
+  --text-sm: 1rem;
+  --text-base: 1.125rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 1.75rem;
   --text-3xl: 1.875rem;
   --text-4xl: 2.25rem;
   --text-5xl: 3rem;
@@ -239,6 +244,46 @@ header a[aria-current="page"] { text-decoration: underline; text-decoration-thic
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Réglages d'affichage (Affichage.astro), posés sur <html> et gardés par le navigateur.
+   Hors couche : ils passent devant les utilitaires Tailwind. */
+html[data-taille="grand"] { font-size: 118.75%; }
+html[data-taille="tres-grand"] { font-size: 137.5%; }
+html[data-espacement="aere"] main { letter-spacing: 0.03em; word-spacing: 0.12em; }
+html[data-espacement="aere"] main :is(p, li, label, legend, dd, summary, a, span, textarea) { line-height: 1.9; }
+html[data-contraste="renforce"] {
+  --color-text-primary: #000;
+  --color-text-secondary: #000;
+  --color-accent: #0A2A8C;
+  --color-accent-hover: #000;
+  --color-bandeau: #000;
+  --color-bg-secondary: #fff;
+  --color-module-active: #fff;
+  --color-border: #000;
+  --color-border-strong: #000;
+  --color-gray-50: #fff;
+  --color-gray-200: #000;
+  --color-gray-500: #000;
+  --color-gray-600: #000;
+}
+html[data-contraste="renforce"] :is(input, textarea, select):not(:focus) { border-color: #000; border-width: 2px; }
+
+.bouton-clair, .bouton-contour { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.5rem 1.25rem; border-radius: 0.5rem; border: 2px solid #fff; font-weight: 700; text-decoration: none; }
+.bouton-clair { background: #fff; color: #1A1A2E; }
+.bouton-contour { color: #fff; }
+:is(.bouton-clair, .bouton-contour):hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* La démarche en trois arrêts sur une même ligne (Demarche.astro). */
+.demarche { display: grid; gap: 1.25rem; }
+.demarche li { position: relative; padding-left: 3.5rem; }
+.demarche li::before { content: "" / ""; position: absolute; left: 1.125rem; top: 0; bottom: -1.25rem; width: 0.375rem; background: var(--color-accent); }
+.demarche li:last-child::before { display: none; }
+.demarche-arret { position: absolute; left: 0; top: 0; width: 2.625rem; height: 2.625rem; border-radius: 9999px; border: 0.3125rem solid var(--color-accent); background: #fff; color: var(--color-text-primary); font-weight: 700; display: grid; place-items: center; }
+@media (min-width: 48rem) {
+  .demarche { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .demarche li { padding: 3.5rem 0 0; }
+  .demarche li::before { left: 0; right: -1.25rem; top: 1.125rem; bottom: auto; width: auto; height: 0.375rem; }
 }
 
 /* Skip link */

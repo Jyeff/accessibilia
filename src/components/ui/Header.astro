@@ -1,20 +1,24 @@
 ---
+import Affichage from './Affichage.astro';
 import { lien } from '../../scripts/liens.js';
 const pages = [
   { href: lien(), nom: 'Accueil' },
-  { href: lien('cua/'), nom: 'CUA' },
+  { href: lien('cua/'), nom: 'La CUA' },
   { href: lien('regles/'), nom: 'Règles' },
   { href: lien('mentions/'), nom: 'À propos' },
 ];
 const ici = Astro.url.pathname;
 ---
-<header class="no-print sticky top-0 z-50 surface-marque text-white">
+<header class="no-print sm:sticky top-0 z-50 surface-marque text-white">
   <nav class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-x-4 min-h-14 py-1" aria-label="Navigation principale">
     <a href={lien()} class="text-lg font-bold no-underline text-white">InclusIA Vaud</a>
-    <ul role="list" class="flex items-center gap-1">
+    <div class="flex flex-wrap items-center gap-x-1">
+    <ul role="list" class="flex flex-wrap items-center gap-x-1">
       {pages.map((p) => (
         <li><a href={p.href} class="text-sm font-medium no-underline text-white px-2.5 py-2 rounded hover:bg-black/15 inline-block" aria-current={ici === p.href ? 'page' : undefined}>{p.nom}</a></li>
       ))}
     </ul>
+    <Affichage />
+    </div>
   </nav>
 </header>

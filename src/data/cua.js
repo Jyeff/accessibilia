@@ -32,6 +32,9 @@ export const ETAPES = [
 /** Trois principes du CAST, avec des idées par cycle. */
 export const PRINCIPES = [
   {
+    id: 'comprendre',
+    court: 'Comprendre',
+    idee: 'La consigne est dite, montrée et affichée. Le texte peut aussi être écouté.',
     titre: 'Présenter la notion de plusieurs façons',
     c1: [
       { t: 'Dire la consigne, la montrer, puis l’afficher en trois images au plus. Une consigne à la fois, et un élève la redit.', src: ['csps'] },
@@ -45,6 +48,9 @@ export const PRINCIPES = [
     ],
   },
   {
+    id: 'repondre',
+    court: 'Répondre',
+    idee: 'On peut montrer, dire, dessiner ou écrire, avec les mêmes critères de réussite.',
     titre: 'Laisser répondre de plusieurs façons',
     c1: [
       { t: 'Répondre en montrant, en triant des images, en dessinant ou en parlant.', src: ['cast'] },
@@ -59,6 +65,9 @@ export const PRINCIPES = [
     ],
   },
   {
+    id: 'engager',
+    court: 'S’engager',
+    idee: 'Travailler seul ou à deux, pouvoir se tromper, voir les étapes et le temps qui reste.',
     titre: 'Donner envie d’entrer dans la tâche et d’y rester',
     c1: [
       { t: 'Proposer deux ateliers qui visent le même objectif, avec un objet ou une image pour choisir.' },
