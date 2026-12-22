@@ -390,6 +390,14 @@ input[type="checkbox"]:checked::before,
 input[type="radio"]:checked::before {
   transform: scale(1);
 }
+/* Menus d'un exemple chargé : gris, mais lisibles (Safari pâlit sinon le texte). */
+select:disabled {
+  background-color: #E5E7EB;
+  color: #374151;
+  -webkit-text-fill-color: #374151;
+  opacity: 1;
+  cursor: not-allowed;
+}
 input[type="checkbox"]:disabled,
 input[type="radio"]:disabled {
   opacity: 0.5;

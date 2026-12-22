@@ -6,7 +6,7 @@ import { DISCIPLINES } from '../src/data/objectifs.js';
 import { NIVEAUX, disciplinesDuNiveau, objectifsPour, cycleDuNiveau } from '../src/data/per.js';
 import { documentsAJoindre, formatPages, CAHIERS, BALISES } from '../src/data/documents.js';
 import { assembler } from '../src/scripts/assembleur.js';
-import { saisieFinale, relireSaisie } from '../src/scripts/module-vaud.js';
+import { saisieFinale, exempleReconnu, relireSaisie } from '../src/scripts/module-vaud.js';
 import { constats, partie } from '../src/scripts/constats.js';
 import { CHAMPS, CHOIX } from '../src/data/formulaires.js';
 import { EXEMPLES, NIVEAUX_EXEMPLES } from '../src/data/exemples.js';
@@ -233,6 +233,14 @@ describe('saisie gardée dans le navigateur', () => {
     const t = assembler(m, saisieFinale(m, { ...CHAMPS[m], ...EX[m], duree: '__autre__', dureeAutre: ' 3 périodes ' }));
     assert.match(t, /Durée : 3 périodes\./);
     assert.doesNotMatch(t, /__autre__/);
+  });
+  it('reconnaît un exemple rechargé, pas une saisie modifiée', () => {
+    for (const m of slugs) for (const n of NIVEAUX_EXEMPLES) {
+      const s = relireSaisie(m, JSON.stringify({ ...CHAMPS[m], ...EXEMPLES[m][n] }));
+      assert.equal(exempleReconnu(m, s), n);
+      assert.equal(exempleReconnu(m, { ...s, source: s.source + ' Autre.' }), '');
+    }
+    assert.equal(exempleReconnu('allophone', CHAMPS.allophone), '');
   });
   it('ignore un contenu abîmé ou inconnu', () => {
     assert.deepEqual(relireSaisie('allophone', '{oups'), CHAMPS.allophone);

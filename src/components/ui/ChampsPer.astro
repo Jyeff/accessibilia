@@ -13,7 +13,7 @@ const label = 'text-sm font-medium text-[var(--color-text-primary)]';
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
   <div class="flex flex-col gap-2">
     <label for="niveau" class={label}>Année <span class="text-[var(--color-danger)]" aria-hidden="true">*</span></label>
-    <select id="niveau" x-model="niveau" @change="changerNiveau()" aria-required="true" data-requis class={champ + ' select-chevron'}>
+    <select id="niveau" x-model="niveau" x-bind:disabled="!!exemple" @change="changerNiveau()" aria-required="true" data-requis class={champ + ' select-chevron'}>
       <option value="">Choisir…</option>
       {NIVEAUX.map((g) => (
         <optgroup label={g.label}>{g.items.map((n) => <option value={n}>{n}</option>)}</optgroup>
@@ -22,7 +22,7 @@ const label = 'text-sm font-medium text-[var(--color-text-primary)]';
   </div>
   <div class="flex flex-col gap-2">
     <label for="discipline" class={label}>Discipline <span class="text-[var(--color-danger)]" aria-hidden="true">*</span></label>
-    <select id="discipline" x-model="discipline" @change="changerDiscipline()" aria-required="true" data-requis class={champ + ' select-chevron'}>
+    <select id="discipline" x-model="discipline" x-bind:disabled="!!exemple" @change="changerDiscipline()" aria-required="true" data-requis class={champ + ' select-chevron'}>
       <option value="" x-text="niveau ? 'Choisir…' : 'Choisir d’abord l’année'"></option>
       <template x-for="d in disciplines" :key="d"><option x-bind:value="d" x-text="d" x-bind:selected="d === discipline"></option></template>
     </select>

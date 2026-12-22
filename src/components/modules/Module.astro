@@ -17,6 +17,7 @@ const { module } = Astro.props;
       <p class="text-xs text-[var(--color-text-secondary)]">Les champs marqués d’un astérisque <span class="text-[var(--color-danger)]" aria-hidden="true">*</span> sont obligatoires.</p>
       <ExempleFormulaire />
     </div>
+    <p x-show="exemple" x-cloak class="text-sm text-[var(--color-text-primary)]">Exemple <span x-text="exemple"></span>. Pour saisir votre activité, effacez le formulaire.</p>
     <slot />
     <Texte id="contraintes" label="Autre consigne pour l'IA" facultatif exemple="Par exemple : tenir sur une page, matériel disponible" />
     <button type="submit" class="btn btn-primary btn-lg btn-block">Préparer le prompt</button>

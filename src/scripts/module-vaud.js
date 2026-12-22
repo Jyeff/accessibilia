@@ -52,6 +52,15 @@ export function relireSaisie(module, texte) {
   return base;
 }
 
+/**
+ * Niveau de l'exemple reconnu dans une saisie, ou ''. Sert après un rechargement de la page :
+ * dès que le texte a été modifié, la saisie appartient à l'enseignant·e et rien n'est bloqué.
+ */
+export function exempleReconnu(module, saisie) {
+  return Object.entries(EXEMPLES[module])
+    .find(([, e]) => ['niveau', 'discipline', 'source'].every((k) => e[k] === saisie[k]))?.[0] || '';
+}
+
 export function creerModule(module, outils) {
   const cle = 'inclusia-vaud-' + module;
   return {
@@ -66,6 +75,9 @@ export function creerModule(module, outils) {
     renderedResult: '',
     vigilancePoints: [],
     rgpdAlerts: [],
+    // Niveau de l'exemple chargé : ses menus déroulants sont bloqués, car changer l'année ne
+    // chargerait pas un autre exemple.
+    exemple: '',
 
     anneeMoyens: ANNEE_MOYENS,
     get moyen() { return module === 'amenager-evaluation' ? '' : moyenOfficiel(this.niveau, this.discipline); },
@@ -78,6 +90,7 @@ export function creerModule(module, outils) {
       let garde = null;
       try { garde = localStorage.getItem(cle); } catch (e) { /* stockage bloqué */ }
       if (garde) Object.assign(this, relireSaisie(module, garde));
+      this.exemple = exempleReconnu(module, this.champs());
       for (const k of Object.keys(CHAMPS[module])) this.$watch(k, () => this.enregistrer());
       this.checkRGPD();
     },
@@ -102,7 +115,7 @@ export function creerModule(module, outils) {
       const textes = Object.values(this.champs()).filter((v) => typeof v === 'string');
       this.rgpdAlerts = outils.verifierDonnees(textes.join('\n'));
     },
-    fillExample(niveau) { Object.assign(this, copie(CHAMPS[module]), copie(EXEMPLES[module][niveau])); this.checkRGPD(); },
+    fillExample(niveau) { Object.assign(this, copie(CHAMPS[module]), copie(EXEMPLES[module][niveau]), { exemple: niveau }); this.checkRGPD(); },
 
     generatePrompt() {
       this.checkRGPD();
@@ -124,7 +137,7 @@ export function creerModule(module, outils) {
     resetForm() {
       window.dispatchEvent(new CustomEvent('inclusia-reset'));
       Object.assign(this, copie(CHAMPS[module]), {
-        step: 1, assembledPrompt: '', documents: [], aiResult: '', renderedResult: '', vigilancePoints: [], rgpdAlerts: [],
+        step: 1, assembledPrompt: '', documents: [], aiResult: '', renderedResult: '', vigilancePoints: [], rgpdAlerts: [], exemple: '',
       });
       this.$nextTick(() => { try { localStorage.removeItem(cle); } catch (e) { /* stockage bloqué */ } });
     },

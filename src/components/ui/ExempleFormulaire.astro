@@ -20,7 +20,7 @@ const lien = 'text-sm py-1 underline underline-offset-4 cursor-pointer';
         if (typeof this.fillExample !== 'function') return;
         this.sauvegarde = null;
         this.fillExample(niveau);
-        this.$dispatch('inclusia-feedback', 'Formulaire rempli avec un exemple de ' + niveau + ', que vous pouvez modifier.');
+        this.$dispatch('inclusia-feedback', 'Formulaire rempli. Exemple ' + niveau + '. Pour saisir votre activité, effacez le formulaire.');
       },
       effacer() {
         if (typeof this.resetForm !== 'function') return;
