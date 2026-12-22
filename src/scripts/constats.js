@@ -41,8 +41,8 @@ const RAPPELS = {
   ],
 };
 
-/** Accessibilité des supports : critères du CPHV et fiches du CSPS, résumés (voir data/cua.js). */
-const MISE_EN_PAGE = 'Avant d’imprimer : consigne et exercice sur la même page, texte aligné à gauche, police simple, contraste net, seulement des images utiles.';
+/** Accessibilité des supports : grille du CPHV et fiches du CSPS, résumées (voir data/cua.js). */
+const MISE_EN_PAGE = 'Avant d’imprimer : consigne et exercice sur la même page, tout à gauche, 14 points au moins, police sans empattement, pages numérotées. Images nettes et utiles, chacune avec un texte de remplacement.';
 
 export function constats(module, texte, champs = {}) {
   const t = String(texte || '');

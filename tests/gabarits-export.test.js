@@ -25,9 +25,14 @@ describe('gabarits : lisibilité', () => {
     assert.equal(gabarit('inconnu').id, 'classique');
   });
 
-  it('garde partout un corps de 12 pt au moins et un interligne de 1,5 au moins', () => {
+  it('.odt : pages numérotées et en-tête collé à la suite', () => {
+    const odt = enTexte(buildOdt('<h2>Exercice 1</h2><p>Consigne</p>', { gabarit: 'classique', titre: 'Essai' }));
+    assert.match(odt, /<style:footer>[\s\S]*text:page-number/);
+    assert.match(odt, /fo:keep-with-next="always"/);
+  });
+  it('garde partout un corps de 14 pt au moins (critères du CPHV) et un interligne de 1,5 au moins', () => {
     for (const g of LISTE_GABARITS) {
-      assert.ok(g.corps >= 12, `${g.id} : corps ${g.corps}`);
+      assert.ok(g.corps >= 14, `${g.id} : corps ${g.corps}`);
       assert.ok(g.interligne >= 1.5, `${g.id} : interligne ${g.interligne}`);
       assert.ok(g.titres.every((t, i, a) => t > g.corps && (i === 0 || t <= a[i - 1])), `${g.id} : titres hiérarchisés`);
     }

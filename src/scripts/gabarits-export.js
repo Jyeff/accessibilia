@@ -3,7 +3,7 @@
  *
  * Demandé en novembre 2026 : « de beaux documents, bien mis en forme », accessibles,
  * avec un choix de gabarits qui ne prenne pas de temps. Trois gabarits, un seul réglage :
- *   - Classique : le document de travail de l'enseignant, sobre et compact ;
+ *   - Classique : corps 14, le minimum à l'impression selon les critères du CPHV ;
  *   - Aéré : lisibilité renforcée, aux valeurs d'espacement du critère WCAG 1.4.12
  *     (interligne 1,5 au moins, interlettrage 0,12 em, espace entre les mots 0,16 em,
  *     espace après un paragraphe de 2 fois le corps) - pour un élève qui lit avec peine ;
@@ -29,11 +29,11 @@ export const GABARITS = {
   classique: {
     id: 'classique',
     nom: 'Classique',
-    aide: 'Sobre et compact, pour un document de travail',
+    aide: 'Corps 14, pour la classe et les élèves',
     police: 'Arial',
-    corps: 12,
+    corps: 14,
     interligne: 1.5,
-    titres: [18, 15, 13],
+    titres: [20, 17, 15],
     // Espace après un paragraphe, et après un élément de liste, en multiple du corps.
     // Les listes sont plus serrées : à 2 fois le corps après chaque puce, une liste
     // imbriquée s'étirait sur une page et l'œil ne voyait plus ce qui allait ensemble.
@@ -41,7 +41,7 @@ export const GABARITS = {
     espaceListe: 0.25,
     interlettrage: 0,
     espaceMots: 0,
-    note: 9,
+    note: 11,
   },
   aere: {
     id: 'aere',
@@ -155,6 +155,9 @@ export function cssGabarit(id) {
     'td p, th p { margin: 0; }',
     'th { background: #E8EDF5; color: ' + COULEUR_TEXTE + '; font-weight: bold; }',
     'tr { page-break-inside: avoid; }',
+    // Une consigne reste avec sa donnée, l'en-tête d'un long tableau se répète (critère 8 du CPHV).
+    'h1, h2, h3 { page-break-after: avoid; }',
+    'thead { display: table-header-group; }',
     '.doc-entete { line-height: 1.3; margin: 0 0 14pt; padding-bottom: 4pt; border-bottom: 0.75pt solid #9AA5B8; }',
     '.doc-fin { line-height: 1.3; margin: 18pt 0 0; padding-top: 4pt; border-top: 0.75pt solid #9AA5B8; }',
   ].join('\n');

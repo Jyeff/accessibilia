@@ -846,6 +846,12 @@ select.select-chevron {
   .card,
   .markdown-result { border: 0 !important; box-shadow: none !important; background: #fff !important; }
 
+  /* Corps 14 au moins sur papier, traits de tableau visibles (critères du CPHV). */
+  .markdown-result { font-size: 14pt !important; }
+  .markdown-result table { font-size: 1em; }
+  .markdown-result th, .markdown-result td { border-color: #6B7280; }
+  .markdown-result thead { display: table-header-group; }
+
   /* La largeur utile d'une feuille, pas celle d'une maquette. */
   main, .max-w-6xl { max-width: none !important; padding: 0 !important; margin: 0 !important; }
 

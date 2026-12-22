@@ -590,8 +590,8 @@ function buildOdtStylesXml(idGabarit, marge) {
     + headingStyle('Heading_20_2', 'Heading 2', titres[1], g, 2)
     + headingStyle('Heading_20_3', 'Heading 3', titres[2], g, 3)
     + '</office:styles>'
-    + '<office:automatic-styles><style:page-layout style:name="pm1"><style:page-layout-properties fo:margin="' + (marge || '2cm') + '" style:writing-mode="lr-tb"/></style:page-layout></office:automatic-styles>'
-    + '<office:master-styles><style:master-page style:name="Standard" style:page-layout-name="pm1"/></office:master-styles>'
+    + '<office:automatic-styles><style:page-layout style:name="pm1"><style:page-layout-properties fo:margin="' + (marge || '2cm') + '" style:writing-mode="lr-tb"/>' + (g ? '<style:footer-style><style:header-footer-properties fo:min-height="0.8cm" fo:margin-top="0.4cm"/></style:footer-style>' : '') + '</style:page-layout></office:automatic-styles>'
+    + '<office:master-styles><style:master-page style:name="Standard" style:page-layout-name="pm1">' + (g ? '<style:footer><text:p text:style-name="Standard">Page <text:page-number text:select-page="current">1</text:page-number></text:p></style:footer>' : '') + '</style:master-page></office:master-styles>'
     + '</office:document-styles>';
 }
 

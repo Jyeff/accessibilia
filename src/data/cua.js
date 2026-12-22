@@ -9,6 +9,7 @@ const REVUE = 'Revue suisse de pédagogie spécialisée, vol. 14, no 3, 2024';
 export const SOURCES = {
   alvarez: { ref: `Alvarez, L. La conception universelle de l’apprentissage : d’une vision partagée aux pratiques plurielles. ${REVUE}, p. 2-9.`, url: DOI + '01' },
   cphv: { ref: `Bertrand, R., Schouwey, M., Caron, V. et Sypowski, F. Concevoir des supports pédagogiques pour favoriser l’école inclusive. ${REVUE}, p. 10-16.`, url: DOI + '02' },
+  criteres: { ref: 'CPHV, Centre de compétences romand Vision et Inclusion. Les 10 critères de l’accessibilité des documents. Tous droits réservés.', url: 'https://drive.google.com/file/d/1DP_J2us3PrccwkQxRpem3S7fGW2YfUfx/view' },
   grille: { ref: `Rusconi, L. et Gäng-Pacifico, D. Universal Design for Learning Observation, Measurement Tool. ${REVUE}, p. 17-25.`, url: DOI + '03' },
   bacquele: { ref: `Bacquelé, V. L’insertion des aides numériques dans des démarches d’aménagements pédagogiques. ${REVUE}, p. 26-31.`, url: DOI + '04' },
   ayer: { ref: `Ayer, G. et Morand, R. La conception universelle de l’apprentissage dans le contexte suisse. ${REVUE}, p. 32-43.`, url: DOI + '05' },
@@ -83,10 +84,13 @@ export const CHOISIR = [
 ];
 
 export const SUPPORT = [
-  { t: 'La consigne et son exercice sur la même page.', src: ['cphv'] },
-  { t: 'Texte aligné à gauche, police simple, contraste net, rien qui flotte autour du texte.', src: ['cphv', 'csps'] },
-  { t: 'Seulement les images utiles pour apprendre, nettes et décrites en mots dans la version numérique.', src: ['cphv'] },
-  { t: 'Garder un fichier modifiable, avec de vrais titres.', src: ['cphv'] },
+  { t: 'Un fichier numérique dont le texte peut être sélectionné, modifié et lu par une synthèse vocale, plutôt qu’une photocopie ou une capture d’écran.', src: ['criteres'] },
+  { t: 'Un titre, un vrai style de titre pour chaque exercice, et des pages numérotées.', src: ['criteres'] },
+  { t: 'Une police sans empattement, 14 points au moins. Le gras pour mettre en évidence, ni italique ni souligné. L’avantage des polices dites « dys » n’est pas prouvé.', src: ['criteres'] },
+  { t: 'Un contraste net : le noir sur blanc reste le meilleur.', src: ['criteres'] },
+  { t: 'Tout aligné à gauche, dans un seul fil de lecture, sans zone de texte ni image qui flotte.', src: ['criteres'] },
+  { t: 'La consigne et sa donnée sur la même page, l’image avec sa légende. Si l’exercice continue, rappeler la consigne.', src: ['criteres'] },
+  { t: 'Seulement des images nettes et utiles, chacune avec une courte description. Dans les petits degrés, quelques images décoratives sont tolérées si on les reconnaît sans hésiter.', src: ['criteres'] },
   { t: 'Si la tâche elle-même fait obstacle, améliorer la feuille ne suffit pas : changer la tâche, pas l’objectif.', src: ['ayer'] },
 ];
 
