@@ -1,8 +1,9 @@
 ---
-// Liste d'idées de data/cua.js, chacune avec le numéro de ses sources.
-const { items, numero, ordonnee = false } = Astro.props;
+// Liste d'idées de data/cua.js. Leurs sources (`src`) ne sont pas appelées dans le texte :
+// elles sont citées ensemble en bas de la page « Découvrir la démarche ».
+const { items, ordonnee = false } = Astro.props;
 const Liste = ordonnee ? 'ol' : 'ul';
 ---
 <Liste class={`${ordonnee ? 'list-decimal' : 'list-disc'} pl-5 space-y-1.5`}>
-  {items.map((i) => <li>{i.t}{(i.src || []).map((s) => <Fragment> <a href={`#source-${s}`} aria-label={`Source ${numero(s)}`}>[{numero(s)}]</a></Fragment>)}</li>)}
+  {items.map((i) => <li>{i.t}</li>)}
 </Liste>

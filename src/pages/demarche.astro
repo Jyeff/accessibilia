@@ -11,7 +11,6 @@ const h2 = 'titre-barre text-xl font-bold mb-3';
 const volet = 'volet card rounded-xl scroll-mt-24';
 const resume = 'px-5 py-4 cursor-pointer rounded-xl';
 const ordre = Object.keys(SOURCES);
-const numero = (cle) => ordre.indexOf(cle) + 1;
 
 const PAS = [
   { qui: 'Vous', titre: 'Décrire l’activité', texte: 'L’année, la discipline, l’objectif du PER et ce qui peut faire obstacle. Plus c’est concret, plus la réponse sera utile.' },
@@ -82,20 +81,20 @@ const autres = [
         ))}
       </ol>
       <h3 class="text-lg font-bold mt-7 mb-2">Préparer une séance en quatre temps</h3>
-      <div class="max-w-4xl"><Idees items={ETAPES} numero={numero} ordonnee /></div>
+      <div class="max-w-4xl"><Idees items={ETAPES} ordonnee /></div>
       <p class="mt-4">Pour l’appliquer : <a href={lien('modules/concevoir-seance/')}>concevoir une séance</a> ou <a href={lien('modules/relire-seance/')}>relire une séance</a>.</p>
     </section>
 
     <section id="idees" class="scroll-mt-24" aria-labelledby="idees-titre">
       <h2 id="idees-titre" class={h2}>Des idées pour la classe</h2>
-      <p class="mb-4 max-w-4xl">Les trois premiers thèmes sont les trois principes de la CUA, avec des idées par cycle. Un numéro entre crochets mène à la source.</p>
+      <p class="mb-4 max-w-4xl">Les trois premiers thèmes sont les trois principes de la CUA, avec des idées par cycle.</p>
       <div class="space-y-3">
         {PRINCIPES.map((p) => (
           <details id={p.id} class={volet}>
             <summary class={resume}><h3 class="inline font-bold">{p.titre}</h3><span class="block text-sm mt-1 text-[var(--color-text-secondary)]">{p.idee}</span></summary>
             <div class="grid sm:grid-cols-2 gap-x-8 gap-y-4 px-5 pb-5">
               {[['Cycle 1 (1P à 4P)', p.c1], ['Cycle 2 (5P à 8P)', p.c2]].map(([nom, items]) => (
-                <div><h4 class="font-bold mb-1">{nom}</h4><Idees items={items} numero={numero} /></div>
+                <div><h4 class="font-bold mb-1">{nom}</h4><Idees items={items} /></div>
               ))}
             </div>
           </details>
@@ -103,7 +102,7 @@ const autres = [
         {autres.map((l) => (
           <details id={l.id} class={volet}>
             <summary class={resume}><h3 class="inline font-bold">{l.titre}</h3><span class="block text-sm mt-1 text-[var(--color-text-secondary)]">{l.idee}</span></summary>
-            <div class="px-5 pb-5 max-w-4xl"><Idees items={l.items} numero={numero} /></div>
+            <div class="px-5 pb-5 max-w-4xl"><Idees items={l.items} /></div>
           </details>
         ))}
       </div>
@@ -111,17 +110,17 @@ const autres = [
 
     <section aria-labelledby="recherche-titre">
       <h2 id="recherche-titre" class={h2}>Ce que dit la recherche</h2>
-      <p class="max-w-4xl">Une partie des principes de la CUA est appuyée par des preuves, mais son effet global sur les apprentissages reste difficile à prouver <a href="#source-alvarez" aria-label={`Source ${numero('alvarez')}`}>[{numero('alvarez')}]</a>. Dans une revue de treize études, les effets vont de presque nuls à forts selon les classes et les moyens employés <a href="#source-ok" aria-label={`Source ${numero('ok')}`}>[{numero('ok')}]</a>. Changer une chose à la fois permet de voir ce qui agit vraiment dans votre classe.</p>
+      <p class="max-w-4xl">Une partie des principes de la CUA est appuyée par des preuves, mais son effet global sur les apprentissages reste difficile à prouver. Dans une revue de treize études, les effets vont de presque nuls à forts selon les classes et les moyens employés. Changer une chose à la fois permet de voir ce qui agit vraiment dans votre classe.</p>
     </section>
 
     <section aria-label="Sources">
       <details id="sources" class={volet}>
         <summary class={resume}><h2 class="inline text-lg font-bold">Les sources</h2><span class="block text-sm mt-1 text-[var(--color-text-secondary)]">{ordre.length} articles, fiches et directives, avec leurs liens.</span></summary>
         <div class="px-5 pb-5 max-w-4xl">
-          <p class="mb-2">Les idées sont résumées et adaptées aux cycles 1 et 2 par cette application ; les documents ne sont pas copiés ici. Celles qui ne portent pas de numéro sont des propositions de l’application.</p>
-          <ol class="list-decimal pl-5 space-y-1.5 text-sm">
+          <p class="mb-2">Les idées sont résumées et adaptées aux cycles 1 et 2 par cette application ; les documents ne sont pas copiés ici. Quelques-unes sont des propositions de l’application.</p>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
             {ordre.map((c) => <li id={`source-${c}`} class="scroll-mt-24">{SOURCES[c].ref} <a href={SOURCES[c].url} class="break-words">Ouvrir la source</a></li>)}
-          </ol>
+          </ul>
         </div>
       </details>
     </section>
