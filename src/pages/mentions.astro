@@ -2,6 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { DEPOT, ORIGINE, lien } from '../scripts/liens.js';
 const h2 = 'titre-barre text-xl font-bold mt-8 mb-2';
+// Adresse de contact, publiée à la demande de l'auteur de l'adaptation. Écrite en entités HTML :
+// lisible et cliquable pour tous, sans script, mais ignorée des robots les plus simples.
+const entites = (t) => [...t].map((c) => `&#${c.codePointAt(0)};`).join('');
+const contact = ['jeanfrancois.blondelle', 'edu-vd.ch'].join('@');
+const lienContact = `<a href="${entites('mailto:' + contact)}" class="break-words">${entites(contact)}</a>`;
 ---
 <BaseLayout title="À propos et crédits">
   <article class="max-w-3xl mx-auto px-4 sm:px-6 py-8">
@@ -11,6 +16,10 @@ const h2 = 'titre-barre text-xl font-bold mt-8 mb-2';
     <h2 class={h2}>Projet d’origine</h2>
     <p>Elle est tirée d’<a href={ORIGINE}>Inclus’IA</a>, version 3.7.1, créée par Emmanuel Gaunard pour l’école française et publiée sous licence AGPL-3.0. Merci à lui. L’adaptation garde la même licence, et <a href={DEPOT}>son code source est public</a>. L’auteur d’origine n’est pas responsable des changements faits ici.</p>
     <p class="mt-2">Ce qui a changé en décembre 2026 : cinq modules seulement, limités aux années 1P à 8P ; apparence reprise d’Inclus’IA, avec la CUA au premier plan et des réglages d’affichage ; instructions réécrites pour le PER et les textes vaudois ; liste des documents à joindre ; retrait de l’IA intégrée, de la dictée, de la lecture d’images et de la mesure d’audience.</p>
+
+    <h2 class={h2}>Adaptation pour l’école vaudoise</h2>
+    <p>Jean-François Blondelle a adapté Inclus’IA pour en faire Accessibilia.</p>
+    <p class="mt-2">Une question, une idée, une erreur à signaler : <Fragment set:html={lienContact} />.</p>
 
     <h2 class={h2}>Accessibilité</h2>
     <p>L’application essaie de suivre elle-même la CUA. Le bouton « Affichage », en haut de chaque page, change la taille du texte, l’espacement et le contraste. Tout peut se faire au clavier, et les couleurs ne portent jamais seules une information. Aucun audit complet n’a été fait : si quelque chose vous gêne, <a href={DEPOT + '/issues'}>signalez-le</a>.</p>
