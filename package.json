@@ -1,5 +1,5 @@
 {
-  "name": "accessibl-ia",
+  "name": "accessibilia",
   "version": "0.1.0",
   "private": true,
   "description": "Accessibilia - instructions pour l'IA, adaptées à l'école vaudoise (1P à 8P)",
@@ -10,7 +10,7 @@
     "build:test": "node scripts/publier.mjs test",
     "build:final": "node scripts/publier.mjs final"
   },
-  "repository": { "type": "git", "url": "https://github.com/Jyeff/accessibl-ia.git" },
+  "repository": { "type": "git", "url": "https://github.com/Jyeff/accessibilia.git" },
   "contributors": ["Emmanuel Gaunard (Inclus'IA, projet d'origine)"],
   "license": "AGPL-3.0-or-later",
   "dependencies": {
