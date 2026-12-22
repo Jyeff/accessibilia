@@ -7,7 +7,7 @@ import '../styles/global.css';
 interface Props { title?: string; description?: string }
 const {
   title,
-  description = "Rendre une activité accessible à toute la classe avec la conception universelle de l'apprentissage (CUA) et le PER, de la 1P à la 8P. L'application prépare les instructions à donner à l'IA.",
+  description = "Rendre une activité accessible à toute la classe avec la conception universelle de l'apprentissage (CUA) et le PER, de la 1P à la 8P. L'application prépare le prompt à donner à l'IA.",
 } = Astro.props;
 const pageTitle = title ? `${title} - Accessibilia` : 'Accessibilia - Rendre les apprentissages accessibles avec l’IA';
 const versionTest = import.meta.env.PUBLIC_VERSION_TEST === 'oui';
@@ -97,7 +97,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         // Titre de la page : l'étape en cours (RGAA 8.6). Sans lui, les trois étapes d'un
         // module portaient le même titre, et l'historique ou la liste des onglets ne
         // disaient pas où l'on en était.
-        var ETAPES = ['Votre activité', 'Les instructions', 'La réponse de l’IA'];
+        var ETAPES = ['Votre activité', 'Le prompt', 'La réponse de l’IA'];
         if (!window.__titreBase) window.__titreBase = document.title;
         document.title = 'Étape ' + step + ' sur 3 : ' + (ETAPES[step - 1] || '') + ' - ' + window.__titreBase;
       }); });

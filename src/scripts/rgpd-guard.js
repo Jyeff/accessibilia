@@ -24,12 +24,12 @@ const NAME_PATTERN = /(?<=\S[ ,])\p{Lu}\p{Ll}+[ -]\p{Lu}\p{Ll}+/u;
 
 const MESSAGES = {
   diagnosis: "Un terme médical apparaît. Ce que l'on observe en classe renseigne mieux l'IA, et évite de lui confier une donnée de santé.",
-  avs: 'Un numéro AVS semble présent. Il partirait avec vos instructions.',
-  phone: 'Un numéro de téléphone semble présent. Il partirait avec vos instructions.',
-  email: 'Une adresse électronique est présente. Elle partirait avec vos instructions.',
-  address: 'Une adresse semble présente. Si elle est réelle, elle partirait avec vos instructions.',
-  birth: 'Une date de naissance semble présente. Elle partirait avec vos instructions.',
-  name: "Un prénom et un nom semblent présents. Sans importance pour un personnage ou un auteur ; pour une personne de l'école, ils partiraient avec vos instructions.",
+  avs: 'Un numéro AVS semble présent. Il partirait avec votre prompt.',
+  phone: 'Un numéro de téléphone semble présent. Il partirait avec votre prompt.',
+  email: 'Une adresse électronique est présente. Elle partirait avec votre prompt.',
+  address: 'Une adresse semble présente. Si elle est réelle, elle partirait avec votre prompt.',
+  birth: 'Une date de naissance semble présente. Elle partirait avec votre prompt.',
+  name: "Un prénom et un nom semblent présents. Sans importance pour un personnage ou un auteur ; pour une personne de l'école, ils partiraient avec votre prompt.",
 };
 
 const sansAccents = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');

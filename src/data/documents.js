@@ -193,7 +193,7 @@ export function documentsAJoindre({ module, niveau, discipline, codes = [] }) {
     }, {
       titre: 'Directives de la conception universelle, version 3.0 (CAST, 2024)',
       pages: 'une page',
-      pourquoi: 'Les neuf directives en français, avec leurs points de contrôle. L’essentiel est déjà dans les instructions.',
+      pourquoi: 'Les neuf directives en français, avec leurs points de contrôle. L’essentiel est déjà dans le prompt.',
       priorite: false,
       url: URL_CUA,
       ou: 'site du CAST',

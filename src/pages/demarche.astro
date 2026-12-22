@@ -14,8 +14,8 @@ const ordre = Object.keys(SOURCES);
 
 const PAS = [
   { qui: 'Vous', titre: 'Décrire l’activité', texte: 'L’année, la discipline, l’objectif du PER et ce qui peut faire obstacle. Plus c’est concret, plus la réponse sera utile.' },
-  { qui: 'Accessibilia', titre: 'Préparer les instructions', texte: 'Elles suivent la CUA. L’application indique aussi les documents utiles à joindre, avec les pages.' },
-  { qui: 'Vous', titre: 'Copier et joindre', texte: 'Vous collez les instructions dans l’IA de votre choix, avec les documents. L’application n’envoie rien elle-même.' },
+  { qui: 'Accessibilia', titre: 'Préparer le prompt', texte: 'Il suit la CUA. L’application indique aussi les documents utiles à joindre, avec les pages.' },
+  { qui: 'Vous', titre: 'Copier et joindre', texte: 'Vous collez le prompt dans l’IA de votre choix, avec les documents. L’application n’envoie rien elle-même.' },
   { qui: 'L’IA', titre: 'Faire une proposition', texte: 'Elle s’appuie sur vos réponses et sur les documents joints.' },
   { qui: 'Vous', titre: 'Garder la main', texte: 'La proposition nourrit votre réflexion pédagogique.' },
 ];
@@ -36,13 +36,13 @@ const autres = [
   { id: 'pieges', titre: 'Ce qui éloigne de l’objectif', idee: 'Des pratiques courantes, souvent bien intentionnées, et ce que la recherche en dit.', items: PIEGES },
 ];
 ---
-<BaseLayout title="Découvrir la démarche" description="Comment Accessibilia prépare vos instructions pour l’IA, et comment la conception universelle de l’apprentissage rend une activité accessible aux cycles 1 et 2.">
+<BaseLayout title="Découvrir la démarche" description="Comment Accessibilia prépare votre prompt pour l’IA, et comment la conception universelle de l’apprentissage rend une activité accessible aux cycles 1 et 2.">
   <div class="relative overflow-hidden text-white surface-marque">
     <DecorHaut />
     <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-7 flex items-center justify-between gap-6">
       <div class="min-w-0 max-w-3xl">
         <h1 class="text-3xl font-bold">Découvrir la démarche</h1>
-        <p class="mt-2">Accessibilia vous aide à préparer des activités accessibles à toute la classe. Elle s’appuie sur la conception universelle de l’apprentissage (CUA) et prépare les instructions à donner à une IA.</p>
+        <p class="mt-2">Accessibilia vous aide à préparer des activités accessibles à toute la classe. Elle s’appuie sur la conception universelle de l’apprentissage (CUA) et prépare le prompt à donner à une IA.</p>
       </div>
       <RobotHaut taille="petit" />
     </div>
@@ -71,7 +71,7 @@ const autres = [
 
     <section id="cua" class="scroll-mt-24" aria-labelledby="cua-titre">
       <h2 id="cua-titre" class={h2}>La CUA, au cœur de chaque étape</h2>
-      <p class="max-w-4xl">La conception universelle de l’apprentissage consiste à prévoir la diversité des élèves dès la préparation, plutôt qu’à corriger après coup. L’objectif est le même pour tous ; les chemins sont ouverts à tous. Les cinq modules, et toutes les instructions données à l’IA, suivent le même ordre :</p>
+      <p class="max-w-4xl">La conception universelle de l’apprentissage consiste à prévoir la diversité des élèves dès la préparation, plutôt qu’à corriger après coup. L’objectif est le même pour tous ; les chemins sont ouverts à tous. Les cinq modules, et tous les prompts, suivent le même ordre :</p>
       <ol role="list" class="grid md:grid-cols-3 gap-4 mt-4">
         {DEMARCHE.map((nom, i) => (
           <li class="card rounded-xl p-5">

@@ -33,7 +33,7 @@ const { module } = Astro.props;
     <AiRole texte={module.ia} />
     <slot />
     <Texte id="contraintes" label="Autre consigne pour l'IA" facultatif exemple="Par exemple : tenir sur une page, matériel disponible" />
-    <button type="submit" class="btn btn-primary btn-lg btn-block">Préparer les instructions</button>
+    <button type="submit" class="btn btn-primary btn-lg btn-block">Préparer le prompt</button>
   </form>
   <EtapeInstructions />
   <ResultPanel />

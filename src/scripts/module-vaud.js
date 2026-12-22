@@ -114,7 +114,7 @@ export function creerModule(module, outils) {
     },
     downloadAsDoc() { outils.telechargerDoc(this.renderedResult, cle + '.doc'); },
     downloadAsOdt() { outils.telechargerOdt(this.renderedResult, cle + '.odt'); },
-    telechargerInstructions() { outils.telechargerTexte(this.assembledPrompt, 'instructions-' + module + '.txt'); },
+    telechargerInstructions() { outils.telechargerTexte(this.assembledPrompt, 'prompt-' + module + '.txt'); },
 
     resetForm() {
       window.dispatchEvent(new CustomEvent('inclusia-reset'));
