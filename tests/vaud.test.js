@@ -251,6 +251,17 @@ describe('la CUA se voit dans l’application', () => {
       assert.match(m.cua[1], /classe|tous/, m.slug);
     }
   });
+  it('chaque module a sa couleur de titre, lisible sur le bandeau et sur l’icône', () => {
+    const lum = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255)
+      .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+      .reduce((t, c, i) => t + c * [0.2126, 0.7152, 0.0722][i], 0);
+    const contraste = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+    assert.equal(new Set(MODULES.map((m) => m.couleur.titre)).size, MODULES.length);
+    for (const { slug, couleur } of MODULES) {
+      assert.ok(contraste(couleur.titre, '#1E3A8A') >= 4.5, slug);
+      assert.ok(contraste(couleur.trait, couleur.fond) >= 4.5, slug);
+    }
+  });
   it('les trois principes ont une ancre, un nom court et une idée en résumé', () => {
     assert.deepEqual(PRINCIPES.map((p) => p.id).sort(), ['comprendre', 'engager', 'repondre']);
     for (const p of PRINCIPES) assert.ok(p.court && p.idee, p.id);

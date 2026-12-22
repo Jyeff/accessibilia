@@ -7,6 +7,7 @@ export const GROUPES = [
 ];
 
 /** `description` : une phrase, sur l'accueil et en haut de la page du module. */
+/** `couleur` : fond et trait de l'icône sur l'accueil, titre dans le bandeau bleu. Une teinte par module ; certaines se rapprochent en cas de daltonisme : le titre et l'icône suffisent donc à eux seuls. */
 export const MODULES = [
   {
     slug: 'concevoir-seance',
@@ -14,7 +15,7 @@ export const MODULES = [
     titre: 'Concevoir une séance',
     sousTitre: 'Conception universelle de l’apprentissage (CUA)',
     description: 'Anticiper les obstacles dès la préparation.',
-    couleur: { fond: '#F0FDFA', trait: '#0F766E' },
+    couleur: { fond: '#CFFAFE', trait: '#0E7490', titre: '#67E8F9' },
     icone: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5h16M4 5v14h16V5M4 10h16M10 10v9"/>',
     cua: [
       'Chercher ce qui peut bloquer dans le support, la consigne ou l’organisation, à partir des besoins que vous cochez.',
@@ -29,7 +30,7 @@ export const MODULES = [
     titre: 'Relire une séance',
     sousTitre: 'Avec le regard de la CUA',
     description: 'Revoir une séance à partir de ce que vous observez en classe.',
-    couleur: { fond: '#EEF2FF', trait: '#4338CA' },
+    couleur: { fond: '#EDE9FE', trait: '#6D28D9', titre: '#C4B5FD' },
     icone: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-5-5m2-6a8 8 0 11-16 0 8 8 0 0116 0z"/>',
     cua: [
       'Relire la séance moment par moment et chercher l’obstacle dans la séance, pas chez les élèves.',
@@ -44,7 +45,7 @@ export const MODULES = [
     titre: 'Accompagner un élève allophone',
     sousTitre: 'CUA et français langue seconde',
     description: 'Adapter une activité au niveau de français de l’élève.',
-    couleur: { fond: '#ECFDF5', trait: '#047857' },
+    couleur: { fond: '#DCFCE7', trait: '#166534', titre: '#86EFAC' },
     icone: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.05 9.5A18 18 0 016.4 9m6.1 9h7M11 21l5-10 5 10M12.75 5C11.8 10.8 8.1 15.6 3 18.1"/>',
     cua: [
       'Distinguer ce qui tient à la langue de ce que l’activité doit faire apprendre.',
@@ -59,7 +60,7 @@ export const MODULES = [
     titre: 'Différencier une consigne',
     sousTitre: 'CUA : varier les aides, pas l’objectif',
     description: 'Trois versions d’une consigne, un même objectif.',
-    couleur: { fond: '#F5F3FF', trait: '#6D28D9' },
+    couleur: { fond: '#FFE4E6', trait: '#BE123C', titre: '#FDA4AF' },
     icone: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 21v-7m0 0C12 9 5 10 5 4m7 10c0-5 7-4 7-10M12 14V4M3 6l2-2 2 2m3 0l2-2 2 2m3 0l2-2 2 2"/>',
     cua: [
       'Repérer ce qui gêne dans la consigne : longueur, mots, présentation.',
@@ -74,7 +75,7 @@ export const MODULES = [
     titre: 'Aménager une évaluation',
     sousTitre: 'CUA et Cadre général de l’évaluation',
     description: 'Lever les obstacles sans changer ce qui est évalué.',
-    couleur: { fond: '#FFFBEB', trait: '#B45309' },
+    couleur: { fond: '#FEF3C7', trait: '#B45309', titre: '#FCD34D' },
     icone: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>',
     cua: [
       'Séparer ce que l’épreuve évalue de ce qui gêne sans être évalué.',
