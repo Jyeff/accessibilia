@@ -2,8 +2,8 @@
 export const DEMARCHE = ['Repérer l’obstacle', 'Prévoir pour toute la classe', 'Ajouter une aide particulière'];
 
 export const GROUPES = [
-  { id: 'cua', titre: 'Pour toute la classe', aide: 'Préparer ou revoir une activité avec des chemins ouverts à tous.' },
-  { id: 'besoin', titre: 'Pour un besoin précis', aide: 'Ces modules partent aussi de la CUA : d’abord ce qui sert à tous, puis l’aide particulière.' },
+  { id: 'cua', titre: 'Pour toute la classe' },
+  { id: 'besoin', titre: 'Pour un besoin précis' },
 ];
 
 export const MODULES = [

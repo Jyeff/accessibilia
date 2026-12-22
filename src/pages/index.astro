@@ -3,24 +3,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import DecorHaut from '../components/ui/DecorHaut.astro';
 import Nom from '../components/ui/Nom.astro';
 import RobotHaut from '../components/ui/RobotHaut.astro';
-import { MODULES, GROUPES, DEMARCHE } from '../data/modules.js';
-import { PRINCIPES } from '../data/cua.js';
+import { MODULES, GROUPES } from '../data/modules.js';
 import { lien } from '../scripts/liens.js';
 
-const trait = (d) => `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${d}"/>`;
-const ETAPES = [
-  { texte: 'La consigne est longue. L’obstacle est dans la feuille, pas dans l’élève.', icone: trait('M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z') },
-  { texte: 'Elle est dite, montrée et affichée en trois étapes. Toute la classe en profite.', icone: trait('M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M13 7a4 4 0 11-8 0 4 4 0 018 0zM22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75') },
-  { texte: 'Un élève qui découvre le français reçoit en plus un petit lexique.', icone: trait('M12 5v14M5 12h14') },
-];
-const ICONES = {
-  comprendre: trait('M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM15 12a3 3 0 11-6 0 3 3 0 016 0z'),
-  engager: trait('M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z'),
-  repondre: trait('M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2zM8 8h8M8 12h5'),
-};
-const principes = ['comprendre', 'engager', 'repondre'].map((id) => PRINCIPES.find((p) => p.id === id));
 const cadre = 'max-w-6xl mx-auto px-4 sm:px-6 lg:px-8';
-const rond = 'w-11 h-11 rounded-full bg-[var(--color-module-active)] text-[var(--color-accent)] flex items-center justify-center mb-3';
 ---
 <BaseLayout>
   <!-- Haut de page repris d'Inclus'IA (Emmanuel Gaunard) : fond uni, pointillé et liseré ; le robot est propre à Accessibilia. -->
@@ -48,37 +34,23 @@ const rond = 'w-11 h-11 rounded-full bg-[var(--color-module-active)] text-[var(-
     </div>
   </section>
 
-  <section class={`${cadre} pt-8 pb-2`} aria-labelledby="demarche-titre">
-    <h2 id="demarche-titre" class="titre-barre text-xl font-bold">La CUA, dans tous les modules</h2>
-    <p class="mt-1 mb-4 max-w-4xl text-sm text-[var(--color-text-secondary)]">L’objectif reste le même pour tous, et la demande adressée à l’IA suit toujours le même ordre. Exemple avec une consigne de cinq lignes :</p>
-    <ol role="list" class="grid md:grid-cols-3 gap-4">
-      {DEMARCHE.map((nom, i) => (
-        <li class="card rounded-xl p-5">
-          <span class={rond}><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><Fragment set:html={ETAPES[i].icone} /></svg></span>
-          <h3 class="text-base font-bold">{i + 1}. {nom}</h3>
-          <p class="text-sm text-[var(--color-text-secondary)] mt-1">{ETAPES[i].texte}</p>
-        </li>
-      ))}
-    </ol>
-  </section>
-
+  <!-- Comme l'accueil d'Inclus'IA : seuls les modules à choisir ont l'aspect d'une carte.
+       La CUA et la démarche sont expliquées dans « Découvrir la démarche ». -->
   <section class={`${cadre} py-8`} aria-labelledby="modules-titre">
-    <h2 id="modules-titre" class="titre-barre text-xl font-bold mb-5 scroll-mt-24">Les modules</h2>
+    <h2 id="modules-titre" class="titre-barre text-xl font-bold scroll-mt-24">Choisissez un module</h2>
+    <p class="mt-1 mb-7 text-sm text-[var(--color-text-secondary)]">Chacun vous guide pas à pas et suit la CUA : repérer l’obstacle, prévoir pour toute la classe, puis ajouter une aide particulière si besoin.</p>
     {GROUPES.map((g) => (
-      <div class="mb-9">
-        <div class="flex flex-wrap items-baseline gap-x-3 mb-4 pb-2 border-b border-[var(--color-border)]">
-          <h3 class="text-base font-bold">{g.titre}</h3>
-          <p class="text-sm text-[var(--color-text-secondary)]">{g.aide}</p>
-        </div>
+      <div class="mb-9 last:mb-0">
+        <h3 class="text-base font-bold mb-4 pb-2 border-b border-[var(--color-border)]">{g.titre}</h3>
         <ul role="list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {MODULES.filter((m) => m.groupe === g.id).map((m) => (
             <li class="grid">
-              <a href={lien(`modules/${m.slug}/`)} class="carte-module group flex flex-col gap-2 bg-white rounded-2xl border border-[var(--color-border)] p-6 no-underline shadow-sm transition-all duration-200 hover:shadow-lg hover:border-[var(--color-accent)]/40 hover:-translate-y-0.5">
+              <a href={lien(`modules/${m.slug}/`)} class="carte-module group flex flex-col gap-2 relative bg-white rounded-2xl border border-[var(--color-border)] p-6 no-underline shadow-sm transition-all duration-200 hover:shadow-lg hover:border-[var(--color-accent)]/40 hover:-translate-y-0.5">
                 <span class="w-12 h-12 mb-1 rounded-xl flex items-center justify-center" style={`background:${m.couleur.fond};color:${m.couleur.trait}`}>
                   <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><Fragment set:html={m.icone} /></svg>
                 </span>
+                <svg class="absolute top-6 right-6 w-5 h-5 text-[var(--color-accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-6-6l6 6-6 6"/></svg>
                 <span class="text-lg font-bold leading-snug text-[var(--color-text-primary)] group-hover:text-[var(--color-accent)]">{m.titre}</span>
-                <span class="text-xs font-bold text-[var(--color-accent)]">{m.sousTitre}</span>
                 <span class="text-sm text-[var(--color-text-secondary)] leading-relaxed">{m.description}</span>
               </a>
             </li>
@@ -88,29 +60,5 @@ const rond = 'w-11 h-11 rounded-full bg-[var(--color-module-active)] text-[var(-
     ))}
   </section>
 
-  <section class={`${cadre} pb-10`} aria-labelledby="principes-titre">
-    <h2 id="principes-titre" class="titre-barre text-xl font-bold">Les trois principes de la CUA</h2>
-    <p class="mt-1 mb-4 text-sm text-[var(--color-text-secondary)]">Les choix sont ouverts à toute la classe, et chacun mène au même objectif.</p>
-    <ul role="list" class="grid md:grid-cols-3 gap-4">
-      {principes.map((p) => (
-        <li class="card rounded-xl p-5 flex flex-col">
-          <span class={rond}><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><Fragment set:html={ICONES[p.id]} /></svg></span>
-          <h3 class="text-base font-bold">{p.court}</h3>
-          <p class="text-sm text-[var(--color-text-secondary)] mt-1 mb-3">{p.idee}</p>
-          <p class="mt-auto text-sm"><a href={lien('demarche/') + '#' + p.id} class="text-[var(--color-accent)]">Idées pour la classe<span class="sr-only"> : {p.court}</span></a></p>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-8" aria-labelledby="etapes-titre">
-    <h2 id="etapes-titre" class="titre-barre text-xl font-bold mb-3">Comment cela se passe</h2>
-    <ol class="list-decimal pl-5 space-y-2 max-w-3xl">
-      <li>Vous décrivez l’activité et choisissez l’année, la discipline et l’objectif.</li>
-      <li>L’application indique le cahier du PER et les pages à joindre, puis assemble les instructions.</li>
-      <li>Vous copiez le tout dans <a href={lien('choisir-ia/')}>l’IA de votre choix</a>.</li>
-      <li>Vous pouvez coller la réponse ici : l’application signale ce qui mérite un second regard, et permet de la modifier et de l’imprimer.</li>
-    </ol>
-    <p class="mt-5 max-w-3xl rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-secondary)] p-4 text-sm">Accessibilia ne contient pas d’IA et n’envoie rien : ce que vous écrivez reste dans votre navigateur jusqu’à ce que vous le copiiez ailleurs. <a href={lien('choisir-ia/') + '#donnees'} class="underline">Pourquoi laisser les données d’élèves en dehors</a></p>
-  </section>
+  <p class={`${cadre} pb-10 text-sm text-[var(--color-text-secondary)]`}>Accessibilia ne contient pas d’IA et n’envoie rien : ce que vous écrivez reste dans votre navigateur jusqu’à ce que vous le copiiez ailleurs. <a href={lien('choisir-ia/') + '#donnees'}>Pourquoi laisser les données d’élèves en dehors</a></p>
 </BaseLayout>

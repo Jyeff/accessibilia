@@ -251,7 +251,7 @@ describe('la CUA se voit dans l’application', () => {
       assert.match(m.cua[1], /classe|tous/, m.slug);
     }
   });
-  it('les trois principes ont une ancre, un nom court et une idée pour l’accueil', () => {
+  it('les trois principes ont une ancre, un nom court et une idée en résumé', () => {
     assert.deepEqual(PRINCIPES.map((p) => p.id).sort(), ['comprendre', 'engager', 'repondre']);
     for (const p of PRINCIPES) assert.ok(p.court && p.idee, p.id);
   });
