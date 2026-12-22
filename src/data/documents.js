@@ -11,6 +11,8 @@ export const URL_PER = 'https://portail.ciip.ch/per/domains';
 export const URL_CAHIERS = 'https://portail.ciip.ch/per/pages/zone-telechargement-per';
 export const URL_CGE = 'https://www.vd.ch/fileadmin/user_upload/organisation/dfj/dgeo/fichiers_pdf/CGE/CGE.pdf';
 export const URL_360 = 'https://www.vd.ch/formation/enseignement-obligatoire-et-pedagogie-specialisee/concept-360';
+// Édition 2024 : même texte et mêmes pages que l'édition 2025, vérifié le 22.12.2026.
+export const URL_FLS = 'https://uma.edu-vd.ch/wp-content/uploads/2024/10/DGEO_Brochure_A4_Ref_Fr_langue_seconde_2024_WEB.pdf';
 export const URL_ALLOPHONES = 'https://www.vd.ch/formation/enseignement-obligatoire-et-pedagogie-specialisee/les-eleves-qui-parlent-une-autre-langue-allophones';
 
 const VERSION = 'PER, version 3.0, août 2024';
@@ -24,7 +26,7 @@ export const CAHIERS = {
   'capacites-1': `Cahier « Capacités transversales - Formation générale », cycle 1 (${VERSION})`,
   'capacites-2': `Cahier « Capacités transversales - Formation générale », cycle 2 (${VERSION})`,
   numerique: `Cahier « Éducation numérique », cycles 1 à 3 (${VERSION})`,
-  fls: 'Référentiel français langue seconde (DGEO, 2025)',
+  fls: 'Référentiel français langue seconde (DGEO, 2024 ou 2025)',
 };
 
 /** « pages 24 à 33 » : pages voisines réunies, dans l'ordre. */
@@ -40,7 +42,7 @@ export function formatPages(plages) {
 }
 
 const lien = (cle) => (cle === 'fls'
-  ? { url: '', ou: "à demander à l'Unité migration accueil (UMA) ou à votre établissement si vous ne l'avez pas" }
+  ? { url: URL_FLS, ou: 'PDF, site de l’Unité migration accueil' }
   : { url: URL_CAHIERS, ou: 'zone de téléchargement du PER' });
 
 /**
