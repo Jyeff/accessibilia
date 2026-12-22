@@ -24,6 +24,7 @@ export function saisieFinale(module, f) {
   if (module === 'concevoir-seance') {
     if (f.duree === '__autre__') s.duree = f.dureeAutre.trim();
     s.besoins = avec(f.besoins, f.besoinAutre);
+    if (!f.universels.length) s.universels = "aucune choisie, propose-en deux ou trois adaptées à l'objectif";
   }
   if (module === 'relire-seance') {
     s.problemes = avec(f.problemes, f.problemeAutre);

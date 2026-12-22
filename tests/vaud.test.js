@@ -221,6 +221,13 @@ describe('instructions', () => {
 });
 
 describe('saisie gardée dans le navigateur', () => {
+  it('sans aide cochée, demande à l’IA d’en proposer', () => {
+    const m = 'concevoir-seance';
+    const t = (universels) => assembler(m, saisieFinale(m, { ...CHAMPS[m], ...EX[m], universels }));
+    assert.match(t([]), /Aides pour toute la classe : aucune choisie, propose-en deux ou trois/);
+    assert.match(t([CHOIX.universels[0]]), /Aides pour toute la classe : Consigne dite/);
+    assert.doesNotMatch(t([CHOIX.universels[0]]), /propose-en deux ou trois/);
+  });
   it('reprend la durée précisée à la main', () => {
     const m = 'concevoir-seance';
     const t = assembler(m, saisieFinale(m, { ...CHAMPS[m], ...EX[m], duree: '__autre__', dureeAutre: ' 3 périodes ' }));

@@ -145,7 +145,7 @@ export const INSTRUCTIONS = {
       "Attentes précisées par l'enseignant : {attentes}.",
       "Besoins présents dans la classe, sans élève désigné : {besoins}.",
       "Démarche souhaitée : {demarche}.",
-      "Moyens à ouvrir à toute la classe : {universels}.",
+      "Aides pour toute la classe : {universels}.",
     ],
     tache: "Conçois une séance accessible à toute la classe dès le départ, selon la CUA.",
     contraintes: [
@@ -153,7 +153,7 @@ export const INSTRUCTIONS = {
       "Pars de l'objectif, cherche ce qui pourrait empêcher des élèves de l'atteindre dans une séance habituelle, puis conçois la séance pour lever ces obstacles pour tous.",
       "Au début, les élèves savent ce qu'ils vont apprendre et pourquoi. À la fin, chacun dit, montre ou écrit ce qu'il a appris. Si aucune démarche n'est précisée, choisis-en une et justifie-la en une phrase.",
       "Écris l'objectif sans y mettre le moyen : « expliquer », et non « expliquer par écrit », sauf si écrire est visé. Prévois un essai sans conséquence, où l'erreur sert à apprendre, et la disposition de la classe : places, coins, matériel que les élèves prennent seuls.",
-      "Montre la même notion de deux façons au moins (objet, geste, image, mots), avec les mêmes couleurs et les mêmes mots du début à la fin. Intègre au déroulement les moyens à ouvrir à toute la classe.",
+      "Montre la même notion de deux façons au moins (objet, geste, image, mots), avec les mêmes couleurs et les mêmes mots du début à la fin. Intègre au déroulement les aides pour toute la classe.",
       "Respecte la durée, passages d'une activité à l'autre compris. En 1P-2P, phases courtes, jeu, manipulation et langage oral ; ni lecture ni écriture autonomes.",
       "Pars des idées et documents fournis et ne leur attribue rien qui ne s'y trouve pas.",
       "{contraintes}",
