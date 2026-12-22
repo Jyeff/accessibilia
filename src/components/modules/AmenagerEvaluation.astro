@@ -8,7 +8,7 @@ import { CHOIX } from '../../data/formulaires.js';
 ---
 <p class="text-sm text-[var(--color-text-secondary)]">Un aménagement change la façon de travailler ou d’être évalué. S’il change la quantité de matière, les objectifs ou le barème, c’est une adaptation, qui passe par un programme personnalisé.</p>
 <DropzoneTextarea id="source" label="L'évaluation de la classe" required rows={6} placeholder="Collez l'évaluation vierge, avec les points" hint="L'évaluation vierge suffit : l'IA travaille sur l'épreuve, pas sur les réponses des élèves." />
-<ChampsPer />
+<ChampsPer attentes={false} />
 <Texte id="cible" label="Ce que l'évaluation vérifie, en une phrase" requis aide="C'est ce qui ne sera pas aménagé." exemple="Par exemple : résoudre un problème à deux étapes" />
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
   <div x-show="!sansEpreuve"><Liste id="type" label="Type d'évaluation" items={CHOIX.types} requis /></div>

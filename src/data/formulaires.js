@@ -98,11 +98,11 @@ export const CHOIX = {
 };
 
 /** Valeur de départ de chaque champ, par module : elle sert aussi à « Effacer ». */
-const COMMUN = { source: '', niveau: '', discipline: '', codes: [], attentes: '', contraintes: '' };
+const COMMUN = { source: '', niveau: '', discipline: '', codes: [], contraintes: '' };
 export const CHAMPS = {
-  'concevoir-seance': { ...COMMUN, sujet: '', duree: '', demarche: '', besoins: [], besoinAutre: '', universels: [] },
-  'relire-seance': { ...COMMUN, problemes: [], problemeAutre: '', moyens: [], moyenAutre: '' },
-  allophone: { ...COMMUN, cadre: '', niveau_oral: '', niveau_ecrit: '', langue: '', langueAutre: '', supports: [] },
+  'concevoir-seance': { ...COMMUN, attentes: '', sujet: '', duree: '', demarche: '', besoins: [], besoinAutre: '', universels: [] },
+  'relire-seance': { ...COMMUN, attentes: '', problemes: [], problemeAutre: '', moyens: [], moyenAutre: '' },
+  allophone: { ...COMMUN, attentes: '', cadre: '', niveau_oral: '', niveau_ecrit: '', langue: '', langueAutre: '', supports: [] },
   differencier: { ...COMMUN, but: '', options: [] },
   'amenager-evaluation': { ...COMMUN, type: 'Travail significatif (TS)', cible: '', obstacles: [], obstacleAutre: '', decides: '', temps: '', annonce: true },
 };
@@ -135,14 +135,12 @@ export const EXEMPLES = {
   differencier: {
     source: "Lis le texte documentaire sur la marmotte. Réponds aux quatre questions par des phrases complètes et justifie chaque réponse avec un passage du texte.",
     niveau: '5P', discipline: 'Français', codes: ['L1 21'],
-    attentes: "Trouver une information écrite dans le texte et montrer où elle se trouve.",
-    but: "Repérer des informations explicites dans un texte documentaire.",
+    but: "Repérer des informations explicites dans un texte documentaire et montrer où elles se trouvent.",
     options: ['Étapes numérotées', 'Prolongement ouvert pour aller plus loin'],
   },
   'amenager-evaluation': {
     source: "TS de mathématiques : problèmes additifs et multiplicatifs (12 points)\n\nExercice 1 (4 points). Lis l'énoncé, recopie la question, puis résous.\nUne classe de 21 élèves part en course d'école. Le billet de train coûte 8 francs par élève et l'entrée du musée 5 francs par élève. Combien la classe paie-t-elle en tout ?\n\nExercice 2 (4 points). Un carton contient 6 boîtes de 12 craies. On utilise 17 craies. Combien en reste-t-il ?\n\nExercice 3 (4 points). Dessine un schéma soigné, puis réponds par une phrase.\nLéa a 45 francs. Elle achète 3 livres à 9 francs. Combien lui reste-t-il ?",
     niveau: '6P', discipline: 'Mathématiques', codes: ['MSN 23'],
-    attentes: "Choisir les bonnes opérations dans un problème à deux étapes et vérifier la vraisemblance du résultat.",
     type: 'Travail significatif (TS)', cible: "Résoudre un problème à deux étapes en choisissant les bonnes opérations.",
     obstacles: ['Déchiffrer prend presque toute l’énergie', 'Copier prend le temps prévu pour réfléchir'],
     decides: 'Consignes lues à voix haute pour toute la classe', temps: '45 minutes', annonce: true,

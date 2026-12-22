@@ -6,6 +6,6 @@ import Texte from '../ui/Texte.astro';
 import { CHOIX } from '../../data/formulaires.js';
 ---
 <DropzoneTextarea id="source" label="La consigne de départ" required rows={4} placeholder="Collez la consigne ou l'exercice, tel que la classe le reçoit" />
-<ChampsPer />
+<ChampsPer attentes={false} />
 <Texte id="but" label="Ce que cette consigne doit faire apprendre" requis exemple="Par exemple : repérer des informations explicites dans un texte documentaire" />
 <Cases legende="Aides et prolongements souhaités" modele="options" items={CHOIX.options} />

@@ -234,7 +234,6 @@ export const INSTRUCTIONS = {
     contexte: [
       "Année : {niveau}. Discipline : {discipline}.",
       "Objectif du PER : {objectifs}.",
-      "Attentes précisées par l'enseignant : {attentes}.",
       "But de cette consigne, dans les mots de l'enseignant : {but}.",
       "Leviers souhaités : {options}.",
     ],
@@ -265,7 +264,6 @@ export const INSTRUCTIONS = {
     contexte: [
       "Année : {niveau}. Discipline : {discipline}. Type : {type}.",
       "Objectif du PER : {objectifs}.",
-      "Attentes précisées par l'enseignant : {attentes}.",
       "Ce que l'évaluation vérifie : {cible}.",
       "Obstacles observés en classe : {obstacles}.",
       "Aménagements déjà décidés : {decides}.",

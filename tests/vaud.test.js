@@ -133,6 +133,8 @@ describe('instructions', () => {
     });
     it(`${m} : l’exemple n’emploie que des choix du formulaire`, () => {
       const e = EXEMPLES[m];
+      assert.deepEqual(Object.keys(e).filter((k) => !(k in CHAMPS[m])), []);
+      assert.ok(exemple(m).includes((e.attentes || e.but || e.cible).replace(/\.$/, '')));
       assert.ok(disciplinesDuNiveau(e.niveau).includes(e.discipline));
       const codes = objectifsPour(e.niveau, e.discipline).map((o) => o.code);
       assert.ok(e.codes.every((c) => codes.includes(c)));

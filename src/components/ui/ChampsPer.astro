@@ -1,7 +1,11 @@
 ---
-/** Année, discipline, objectifs du PER et attentes : la même entrée pour tous les modules. */
+/**
+ * Année, discipline et objectifs du PER : la même entrée pour tous les modules.
+ * `attentes={false}` quand le module demande déjà ce que les élèves doivent savoir faire.
+ */
 import { NIVEAUX } from '../../data/per.js';
 import { URL_PER } from '../../data/documents.js';
+const { attentes = true } = Astro.props;
 const champ = 'w-full rounded-lg border px-4 py-3 text-sm bg-white';
 const label = 'text-sm font-medium text-[var(--color-text-primary)]';
 ---
@@ -37,7 +41,7 @@ const label = 'text-sm font-medium text-[var(--color-text-primary)]';
   </div>
 </fieldset>
 
-<div class="flex flex-col gap-1.5">
-  <label for="attentes" class={label}>Ce que vous attendez à la fin <span class="font-normal text-[var(--color-text-secondary)]">(facultatif, mais très utile)</span></label>
-  <textarea id="attentes" x-model="attentes" rows="2" class="w-full rounded-lg border px-3 py-2 text-sm resize-y" placeholder="Dans vos mots, l’attente ou l’étape de la progression visée"></textarea>
-</div>
+{attentes && <div class="flex flex-col gap-1.5">
+  <label for="attentes" class={label}>Ce que les élèves devraient savoir faire <span class="font-normal text-[var(--color-text-secondary)]">(facultatif)</span></label>
+  <textarea id="attentes" x-model="attentes" rows="2" class="w-full rounded-lg border px-3 py-2 text-sm resize-y" placeholder="Par exemple : nommer les trois états de l'eau et expliquer ce qui les fait changer"></textarea>
+</div>}
