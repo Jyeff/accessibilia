@@ -1,0 +1,24 @@
+---
+/** Cadre commun d'un module : étapes, garde-fou, formulaire (slot), instructions, réponse. */
+import Stepper from '../ui/Stepper.astro';
+import VigilanceAlert from '../ui/VigilanceAlert.astro';
+import ExempleFormulaire from '../ui/ExempleFormulaire.astro';
+import AiRole from '../ui/AiRole.astro';
+import EtapeInstructions from '../ui/EtapeInstructions.astro';
+import ResultPanel from '../ui/ResultPanel.astro';
+import Texte from '../ui/Texte.astro';
+const { module } = Astro.props;
+---
+<div x-data={`moduleVaud('${module.slug}')`} x-cloak @input.debounce.500ms="checkRGPD()">
+  <Stepper />
+  <VigilanceAlert />
+  <form x-ref="form" x-show="step === 1" @submit.prevent="generatePrompt()" class="step-panel space-y-4">
+    <div class="flex justify-end"><ExempleFormulaire /></div>
+    <AiRole texte={module.ia} />
+    <slot />
+    <Texte id="contraintes" label="Autre consigne pour l'IA" facultatif exemple="Par exemple : tenir sur une page, matériel disponible" />
+    <button type="submit" class="btn btn-primary btn-lg btn-block">Préparer les instructions</button>
+  </form>
+  <EtapeInstructions />
+  <ResultPanel />
+</div>

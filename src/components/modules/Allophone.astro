@@ -1,0 +1,22 @@
+---
+import DropzoneTextarea from '../ui/DropzoneTextarea.astro';
+import ChampsPer from '../ui/ChampsPer.astro';
+import Cases from '../ui/Cases.astro';
+import Liste from '../ui/Liste.astro';
+import Texte from '../ui/Texte.astro';
+import { CHOIX } from '../../data/formulaires.js';
+---
+<DropzoneTextarea id="source" label="L'activité de la classe" required rows={5} placeholder="Décrivez l'activité, ou collez la fiche et le texte étudié" />
+<ChampsPer />
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+  <Liste id="niveau_oral" label="Niveau de français à l'oral" items={CHOIX.oral} requis />
+  <div x-show="cycle !== 1"><Liste id="niveau_ecrit" label="Niveau de français à l'écrit" items={CHOIX.ecrit} requis /></div>
+  <p x-show="cycle === 1" x-cloak class="text-xs text-[var(--color-text-secondary)] self-center">Au cycle 1, le référentiel ne fixe pas de niveau à l’écrit : l’entrée dans l’écrit suit les attentes du PER.</p>
+</div>
+<p class="text-xs text-[var(--color-text-secondary)] !mt-2">Niveaux du Référentiel français langue seconde de la DGEO. Grand débutant : élève peu ou pas scolarisé, ou qui lit une autre écriture.</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+  <Liste id="langue" label="Langue pour traduire le lexique (facultatif)" items={CHOIX.langues} vide="Sans traduction" autre="Autre langue…" />
+  <div x-show="langue === '__autre__'" x-cloak><Texte id="langueAutre" label="Précisez la langue" /></div>
+</div>
+<p class="text-xs text-[var(--color-text-secondary)] !mt-2">Choisissez une langue que l’élève sait lire. Si elle est rare dans votre école, ne l’indiquez pas avec d’autres détails : ensemble, ils pourraient désigner quelqu’un.</p>
+<Cases legende="Aides souhaitées" modele="supports" items={CHOIX.supports} />

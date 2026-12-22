@@ -1,0 +1,114 @@
+/**
+ * Comportement commun des trois modules (composant Alpine) : formulaire, instructions, réponse
+ * collée. Rien n'est envoyé : tout reste dans le navigateur jusqu'à ce que l'enseignant·e copie.
+ */
+import { CHAMPS, EXEMPLES } from '../data/formulaires.js';
+import { cycleDuNiveau, disciplinesDuNiveau, objectifsPour } from '../data/per.js';
+import { documentsAJoindre } from '../data/documents.js';
+import { assembler } from './assembleur.js';
+import { constats } from './constats.js';
+
+const copie = (o) => JSON.parse(JSON.stringify(o));
+export const MAX_OBJECTIFS = 3;
+
+/** Valeurs prêtes pour l'assembleur, à partir de l'état du formulaire. */
+export function saisieFinale(module, f) {
+  const s = copie(f);
+  if (module === 'allophone') {
+    s.langue = (f.langue === '__autre__' ? f.langueAutre.trim() : f.langue).toLowerCase();
+    if (cycleDuNiveau(f.niveau) === 1) s.niveau_ecrit = "entrée dans l'écrit, selon l'année";
+  }
+  if (module === 'amenager-evaluation') {
+    s.annonce = f.annonce ? 'oui' : 'non';
+    s.obstacles = [...f.obstacles, f.obstacleAutre.trim()].filter(Boolean);
+    s.decides = f.decides.trim() || 'aucun';
+  }
+  return s;
+}
+
+/** Ne garde d'une saisie enregistrée que les champs connus, du bon type. */
+export function relireSaisie(module, texte) {
+  const base = copie(CHAMPS[module]);
+  let lu;
+  try { lu = JSON.parse(texte || '{}') || {}; } catch (e) { return base; }
+  for (const k of Object.keys(base)) {
+    if (typeof lu[k] === typeof base[k] && Array.isArray(lu[k]) === Array.isArray(base[k])) base[k] = lu[k];
+  }
+  return base;
+}
+
+export function creerModule(module, outils) {
+  const cle = 'inclusia-vaud-' + module;
+  return {
+    ...outils.makeDropzone(['source']),
+    ...copie(CHAMPS[module]),
+    module,
+    cle,
+    step: 1,
+    assembledPrompt: '',
+    documents: [],
+    aiResult: '',
+    renderedResult: '',
+    vigilancePoints: [],
+    rgpdAlerts: [],
+
+    get cycle() { return cycleDuNiveau(this.niveau); },
+    get disciplines() { return disciplinesDuNiveau(this.niveau); },
+    get objectifs() { return objectifsPour(this.niveau, this.discipline); },
+
+    init() {
+      let garde = null;
+      try { garde = localStorage.getItem(cle); } catch (e) { /* stockage bloqué */ }
+      if (garde) Object.assign(this, relireSaisie(module, garde));
+      for (const k of Object.keys(CHAMPS[module])) this.$watch(k, () => this.enregistrer());
+      this.checkRGPD();
+    },
+    champs() {
+      return Object.fromEntries(Object.keys(CHAMPS[module]).map((k) => [k, this[k]]));
+    },
+    enregistrer() {
+      try { localStorage.setItem(cle, JSON.stringify(this.champs())); } catch (e) { /* stockage bloqué */ }
+    },
+    // Un changement d'année ou de discipline retire ce qui n'existe plus dans la nouvelle liste.
+    changerNiveau() {
+      if (!this.disciplines.includes(this.discipline)) this.discipline = '';
+      this.changerDiscipline();
+    },
+    changerDiscipline() {
+      const connus = this.objectifs.map((o) => o.code);
+      this.codes = this.codes.filter((c) => connus.includes(c));
+    },
+    objectifBloque(code) { return this.codes.length >= MAX_OBJECTIFS && !this.codes.includes(code); },
+
+    checkRGPD() {
+      const textes = Object.values(this.champs()).filter((v) => typeof v === 'string');
+      this.rgpdAlerts = outils.verifierDonnees(textes.join('\n'));
+    },
+    fillExample() { Object.assign(this, copie(CHAMPS[module]), copie(EXEMPLES[module])); this.checkRGPD(); },
+
+    generatePrompt() {
+      this.checkRGPD();
+      const saisie = saisieFinale(module, this.champs());
+      this.assembledPrompt = assembler(module, saisie);
+      this.documents = documentsAJoindre({ module, niveau: this.niveau, discipline: this.discipline, codes: this.codes });
+      this.step = 2;
+    },
+    applyResult(texte) {
+      this.aiResult = texte.trim();
+      this.renderedResult = outils.markdown(this.aiResult);
+      this.vigilancePoints = constats(module, this.aiResult, this.champs());
+      this.step = 3;
+    },
+    downloadAsDoc() { outils.telechargerDoc(this.renderedResult, cle + '.doc'); },
+    downloadAsOdt() { outils.telechargerOdt(this.renderedResult, cle + '.odt'); },
+    telechargerInstructions() { outils.telechargerTexte(this.assembledPrompt, 'instructions-' + module + '.txt'); },
+
+    resetForm() {
+      window.dispatchEvent(new CustomEvent('inclusia-reset'));
+      Object.assign(this, copie(CHAMPS[module]), {
+        step: 1, assembledPrompt: '', documents: [], aiResult: '', renderedResult: '', vigilancePoints: [], rgpdAlerts: [],
+      });
+      this.$nextTick(() => { try { localStorage.removeItem(cle); } catch (e) { /* stockage bloqué */ } });
+    },
+  };
+}

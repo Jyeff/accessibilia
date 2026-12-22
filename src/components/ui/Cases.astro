@@ -1,0 +1,16 @@
+---
+/** Groupe de cases à cocher lié à un tableau du module. */
+const { legende, modele, items, aide = '' } = Astro.props;
+---
+<fieldset>
+  <legend class="text-sm font-medium text-[var(--color-text-primary)] mb-1.5">{legende}</legend>
+  {aide && <p class="text-xs text-[var(--color-text-secondary)] mb-2">{aide}</p>}
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+    {items.map((it) => (
+      <label class="flex items-center gap-2 p-2 rounded border border-gray-200 cursor-pointer hover:bg-[var(--color-module-active)] text-sm">
+        <input type="checkbox" value={it} x-model={modele} class="w-5 h-5 rounded text-[var(--color-accent)]" />
+        <span class="leading-snug">{it}</span>
+      </label>
+    ))}
+  </div>
+</fieldset>

@@ -1,0 +1,135 @@
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { DISCIPLINES } from '../src/data/objectifs.js';
+import { NIVEAUX, disciplinesDuNiveau, objectifsPour, cycleDuNiveau } from '../src/data/per.js';
+import { documentsAJoindre, formatPages, CAHIERS } from '../src/data/documents.js';
+import { assembler } from '../src/scripts/assembleur.js';
+import { saisieFinale, relireSaisie } from '../src/scripts/module-vaud.js';
+import { constats, partie } from '../src/scripts/constats.js';
+import { CHAMPS, EXEMPLES, CHOIX } from '../src/data/formulaires.js';
+import { MODULES } from '../src/data/modules.js';
+
+const slugs = MODULES.map((m) => m.slug);
+const HORS_VAUD = /\b(PAP|PPS|AESH|CASNAV|UPE2A|EANA|MDPH|LPI|CE1|CE2|CM1|CM2)\b|Éduscol|Canopé|Cnesco|Éducation nationale|baccalauréat|brevet|soixante-dix|quatre-vingt/;
+const exemple = (m) => assembler(m, saisieFinale(m, { ...CHAMPS[m], ...EXEMPLES[m] }));
+
+describe('table du PER', () => {
+  it('range chaque objectif dans le bon cycle, avec un titre et des pages', () => {
+    for (const d of DISCIPLINES) {
+      assert.ok(CAHIERS[d.cahier], d.cahier);
+      assert.equal(new Set(d.objectifs.map((o) => o.code)).size, d.objectifs.length);
+      for (const o of d.objectifs) {
+        if (/\d/.test(o.code)) assert.match(o.code, new RegExp(` ${d.cycle}\\d`), o.code);
+        assert.ok(o.titre.length > 10 && o.pages[0] <= o.pages[1], o.code);
+      }
+    }
+  });
+  it('propose l’allemand dès la 5P et l’anglais dès la 7P', () => {
+    const a = (n) => disciplinesDuNiveau(n);
+    assert.ok(!a('4P').includes('Allemand') && a('5P').includes('Allemand'));
+    assert.ok(!a('6P').includes('Anglais') && a('7P').includes('Anglais'));
+    assert.ok(a('Classe multi-âges du cycle 2').includes('Anglais'));
+  });
+  it('couvre les années 1P à 8P, et rien d’autre', () => {
+    assert.deepEqual(['1P', '4P', '5P', '8P', '9S', ''].map(cycleDuNiveau), [1, 1, 2, 2, 0, 0]);
+    assert.equal(objectifsPour('9S', 'Français').length, 0);
+  });
+});
+
+describe('documents à joindre', () => {
+  it('réunit les pages voisines', () => {
+    assert.equal(formatPages([[26, 27], [24, 25], [40, 41]]), 'pages 24 à 27, 40 à 41');
+  });
+  it('nomme le cahier et les pages pour toute discipline, tout module, toute année', () => {
+    for (const module of slugs) for (const n of NIVEAUX.flatMap((g) => g.items)) for (const d of disciplinesDuNiveau(n)) {
+      const docs = documentsAJoindre({ module, niveau: n, discipline: d });
+      if (d === 'Autre ou interdisciplinaire') continue;
+      assert.match(docs[0].pages, /^pages \d+ à \d+/, `${module} ${n} ${d}`);
+      const c = cycleDuNiveau(n);
+      assert.match(docs[0].titre, new RegExp(`cycle ${c}|cycles 1 à 3|Référentiel`));
+    }
+  });
+  it('ajoute le référentiel de langue seconde, une seule fois', () => {
+    const t = (d) => documentsAJoindre({ module: 'allophone', niveau: '3P', discipline: d }).filter((x) => /seconde/.test(x.titre)).length;
+    assert.equal(t('Mathématiques'), 1);
+    assert.equal(t('Français langue seconde'), 1);
+  });
+  it('ajoute le cadre de l’évaluation au module d’évaluation', () => {
+    const docs = documentsAJoindre({ module: 'amenager-evaluation', niveau: '6P', discipline: 'Histoire' });
+    assert.ok(docs.some((x) => /Cadre général/.test(x.titre)));
+  });
+});
+
+describe('instructions', () => {
+  for (const m of slugs) {
+    it(`${m} : complètes, vaudoises, sans champ oublié`, () => {
+      const t = exemple(m);
+      assert.doesNotMatch(t, /\{\w+\}|undefined|\[object/);
+      assert.doesNotMatch(t, HORS_VAUD);
+      assert.doesNotMatch(t, /[—–]|\p{Extended_Pictographic}/u);
+      assert.ok(t.includes(EXEMPLES[m].source));
+      assert.ok(t.includes(EXEMPLES[m].codes[0]));
+      assert.match(t, /pages \d+ à \d+/);
+      assert.ok(t.length < 9000, `${t.length} caractères`);
+    });
+    it(`${m} : l’exemple n’emploie que des choix du formulaire`, () => {
+      const e = EXEMPLES[m];
+      assert.ok(disciplinesDuNiveau(e.niveau).includes(e.discipline));
+      const codes = objectifsPour(e.niveau, e.discipline).map((o) => o.code);
+      assert.ok(e.codes.every((c) => codes.includes(c)));
+      const obst = CHOIX.obstacles.flatMap((g) => g.items);
+      assert.ok((e.supports || []).every((x) => CHOIX.supports.includes(x)));
+      assert.ok((e.options || []).every((x) => CHOIX.options.includes(x)));
+      assert.ok((e.obstacles || []).every((x) => obst.includes(x)));
+      if (e.temps) assert.ok(CHOIX.temps.includes(e.temps));
+    });
+  }
+  it('garde le texte de l’enseignant tel quel, accolades comprises', () => {
+    const source = 'Complète {niveau} et $&. Est-ce que 3 < 5 ?';
+    assert.ok(assembler('differencier', { ...CHAMPS.differencier, source }).includes(source));
+  });
+  it('sans discipline du PER, n’annonce aucun document', () => {
+    const t = assembler('differencier', { ...CHAMPS.differencier, niveau: '5P', discipline: 'Autre ou interdisciplinaire' });
+    assert.match(t, /Aucun document officiel/);
+  });
+  it('ne fixe pas de niveau écrit au cycle 1', () => {
+    const s = saisieFinale('allophone', { ...CHAMPS.allophone, niveau: '2P', niveau_ecrit: 'Avancé (B1-B2)' });
+    assert.match(s.niveau_ecrit, /entrée dans l'écrit/);
+  });
+});
+
+describe('saisie gardée dans le navigateur', () => {
+  it('ignore un contenu abîmé ou inconnu', () => {
+    assert.deepEqual(relireSaisie('allophone', '{oups'), CHAMPS.allophone);
+    const s = relireSaisie('allophone', '{"codes":"x","niveau":"3P","pirate":1}');
+    assert.deepEqual([s.codes, s.niveau, 'pirate' in s], [[], '3P', false]);
+  });
+});
+
+describe('contrôle de la réponse', () => {
+  it('signale les termes d’un autre système', () => {
+    assert.match(constats('allophone', '## 1. À remettre\nvoir le CASNAV\n## 2. Notes')[0], /CASNAV/);
+  });
+  it('signale un barème différent, pas un barème identique', () => {
+    const src = 'Ex 1 (4 points). Ex 2 (2 points).';
+    const r = (f) => constats('amenager-evaluation', `## 1. X\n## 2. Feuille\n${f}\n## 3. Y`, { source: src }).join();
+    assert.match(r('Ex 1 (4 points). Ex 2 (1 point).'), /barème/i);
+    assert.doesNotMatch(r(src), /ne sont pas ceux/);
+  });
+  it('retrouve une partie', () => {
+    assert.equal(partie('## 1. A\nun\n## 2. B\ndeux', 1).trim(), 'un');
+  });
+});
+
+describe('règles du projet', () => {
+  const fichiers = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? fichiers(p) : [p]; });
+  it('ni emoji, ni service extérieur, ni mesure d’audience dans le code des pages', () => {
+    for (const f of fichiers('src').filter((x) => /\.(astro|js)$/.test(x))) {
+      const t = readFileSync(f, 'utf8');
+      if (f.endsWith('.astro') || f.startsWith('src/data')) assert.doesNotMatch(t, /(?![©↔])\p{Extended_Pictographic}/u, f);
+      assert.doesNotMatch(t, /matomo|n8n|\bfetch\(|XMLHttpRequest|sendBeacon/i, f);
+    }
+  });
+});

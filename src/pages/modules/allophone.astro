@@ -1,0 +1,10 @@
+---
+import ModuleLayout from '../../layouts/ModuleLayout.astro';
+import Module from '../../components/modules/Module.astro';
+import Champs from '../../components/modules/Allophone.astro';
+import { MODULES } from '../../data/modules.js';
+const module = MODULES.find((m) => m.slug === 'allophone');
+---
+<ModuleLayout module={module}>
+  <Module module={module}><Champs /></Module>
+</ModuleLayout>

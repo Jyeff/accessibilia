@@ -1,0 +1,50 @@
+---
+/** « Remplir avec un exemple », « Effacer le formulaire » et « Rétablir ». */
+interface Props {
+  /** Sans le lien « Remplir avec un exemple » (modules à pictogrammes, qui ont leurs « Essayez : ») */
+  exemple?: boolean;
+  /** Liens l'un sous l'autre, à droite d'un encadré */
+  vertical?: boolean;
+}
+const { exemple = true, vertical = false } = Astro.props;
+const lien = 'text-xs py-1 hover:underline cursor-pointer';
+---
+<script is:inline>
+  document.addEventListener('alpine:init', () => {
+    Alpine.data('effacerFormulaire', () => ({
+      sauvegarde: null,
+      // Écouté avec VoiceOver le 2026-11-08 : « Remplir avec un exemple » ne disait rien, et rien
+      // n'indiquait à qui ne voit pas l'écran que le formulaire venait de se remplir.
+      remplir() {
+        if (typeof this.fillExample !== 'function') return;
+        this.sauvegarde = null;
+        this.fillExample();
+        this.$dispatch('inclusia-feedback', 'Formulaire rempli avec un exemple : relisez-le ou modifiez-le avant de générer.');
+      },
+      effacer() {
+        if (typeof this.resetForm !== 'function') return;
+        var cle = this.cle;
+        var valeur = null;
+        try { valeur = cle ? localStorage.getItem(cle) : null; } catch (e) { valeur = null; }
+        this.resetForm();
+        this.sauvegarde = valeur ? { cle: cle, valeur: valeur } : null;
+        this.$dispatch('inclusia-feedback', valeur
+          ? 'Formulaire effacé. Le lien Rétablir le remet tel qu’il était.'
+          : 'Formulaire effacé.');
+      },
+      retablir() {
+        if (!this.sauvegarde) return;
+        try { localStorage.setItem(this.sauvegarde.cle, this.sauvegarde.valeur); } catch (e) { return; }
+        location.reload();
+      }
+    }));
+  });
+</script>
+<span x-data="effacerFormulaire" @input.window="sauvegarde = null"
+  class={`inline-flex flex-wrap gap-x-3 gap-y-0 ${vertical ? 'flex-col items-end shrink-0 mt-1' : 'items-center justify-end'}`}>
+  {exemple && (
+    <button type="button" @click="remplir()" class={`${lien} text-[var(--color-accent)]`}>Remplir avec un exemple</button>
+  )}
+  <button type="button" @click="effacer()" class={`${lien} text-[var(--color-text-secondary)] hover:text-[var(--color-accent)]`}>Effacer le formulaire</button>
+  <button type="button" x-show="sauvegarde" x-cloak @click="retablir()" class={`${lien} text-[var(--color-accent)]`}>Rétablir</button>
+</span>

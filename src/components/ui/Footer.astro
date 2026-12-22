@@ -1,0 +1,11 @@
+---
+import pkg from '../../../package.json';
+import { lien, DEPOT, ORIGINE } from '../../scripts/liens.js';
+---
+<footer class="no-print bg-[var(--color-bg-secondary)] border-t border-gray-200 mt-8">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 text-xs text-[var(--color-text-secondary)] flex flex-wrap gap-x-5 gap-y-1 items-center">
+    <span>InclusIA Vaud {pkg.version}, d’après <a href={ORIGINE} class="underline">Inclus’IA</a>&nbsp;d’Emmanuel Gaunard</span>
+    <a href={DEPOT} class="underline">Code source (AGPL-3.0)</a>
+    <a href={lien('mentions/')} class="underline">À propos et crédits</a>
+  </div>
+</footer>

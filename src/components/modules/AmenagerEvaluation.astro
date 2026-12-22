@@ -1,0 +1,27 @@
+---
+import DropzoneTextarea from '../ui/DropzoneTextarea.astro';
+import ChampsPer from '../ui/ChampsPer.astro';
+import Cases from '../ui/Cases.astro';
+import Liste from '../ui/Liste.astro';
+import Texte from '../ui/Texte.astro';
+import { CHOIX } from '../../data/formulaires.js';
+---
+<p class="text-sm text-[var(--color-text-secondary)]">Un aménagement change la façon de travailler ou d’être évalué. S’il change la quantité de matière, les objectifs ou le barème, c’est une adaptation, qui passe par un programme personnalisé.</p>
+<DropzoneTextarea id="source" label="L'évaluation de la classe" required rows={6} placeholder="Collez l'évaluation vierge, avec les points" hint="L'évaluation vierge seulement, jamais le travail d'un élève." />
+<ChampsPer />
+<Texte id="cible" label="Ce que l'évaluation vérifie, en une phrase" requis aide="C'est ce qui ne sera pas aménagé." exemple="Par exemple : résoudre un problème à deux étapes" />
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+  <Liste id="type" label="Type d'évaluation" items={CHOIX.types} requis />
+  <Liste id="temps" label="Temps disponible" items={CHOIX.temps} vide="Non précisé" />
+</div>
+<fieldset class="space-y-3">
+  <legend class="text-sm font-medium text-[var(--color-text-primary)]">Ce qui fait obstacle</legend>
+  <p class="text-xs text-[var(--color-text-secondary)] !mt-1">Des obstacles observés en classe, jamais un diagnostic ni un portrait d’élève.</p>
+  {CHOIX.obstacles.map((g) => <Cases legende={g.label} modele="obstacles" items={g.items} />)}
+</fieldset>
+<Texte id="obstacleAutre" label="Autre obstacle" facultatif />
+<Texte id="decides" label="Aménagements déjà décidés" facultatif aide="En termes généraux : ne recopiez aucun document de suivi d'un élève." exemple="Par exemple : consignes lues, davantage de temps" />
+<label class="flex items-start gap-2 p-2.5 rounded-lg border border-gray-200 cursor-pointer hover:bg-[var(--color-module-active)] text-sm">
+  <input type="checkbox" x-model="annonce" class="w-5 h-5 mt-0.5 rounded text-[var(--color-accent)]" />
+  <span class="leading-snug">Préparer aussi la fiche d’annonce : objectifs, critères, façon de se préparer</span>
+</label>

@@ -1,0 +1,1 @@
+var e=`/inclusia-vaud/test/_astro/pdf.worker.TGcf_-kp.mjs`;export{e as default};

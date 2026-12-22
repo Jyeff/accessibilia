@@ -1,0 +1,352 @@
+---
+import { LISTE_GABARITS } from '../../scripts/gabarits-export.js';
+import { FORMATS_EXPORT as FORMATS } from '../../scripts/formats-export.js';
+// Aperçu schématique d'une page, dessiné en SVG : la densité des lignes et leur épaisseur
+// suffisent à montrer la différence entre les gabarits, sans image à charger. Décoratif :
+// le nom et la description du gabarit portent l'information.
+const apercu = (id) => {
+  const r = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="0.8" fill="${c}"/>`;
+  const texte = '#9AA5B8', titre = '#1F3A6B';
+  const reglages = { classique: { t: 3, l: 1.6, pas: 4.2, n: 11 }, aere: { t: 3.6, l: 2, pas: 7.8, n: 6 }, gros: { t: 5, l: 3.4, pas: 7.4, n: 6 } }[id];
+  let corps = r(8, 7, 30, 1.4, '#C5CCD8') + r(8, 13, 36, reglages.t, titre) + r(8, 13 + reglages.t + 1.2, 54, 0.6, titre);
+  for (let i = 0; i < reglages.n; i++) {
+    const y = 22 + reglages.t + i * reglages.pas;
+    if (y > 86) break;
+    corps += r(8, y, i % 3 === 2 ? 38 : 54, reglages.l, texte);
+  }
+  return `<svg viewBox="0 0 70 92" width="70" height="92" focusable="false" aria-hidden="true"><rect x="0.5" y="0.5" width="69" height="91" rx="2" fill="#fff" stroke="#C5CCD8"/>${corps}</svg>`;
+};
+---
+
+<!-- Étape 3 : Résultat IA -->
+<!-- aria-live sans aria-atomic : à l'arrivée du résultat, le focus est déplacé sur le
+     titre (h3 sr-only) et le nouveau contenu est annoncé ; aria-atomic="true" aurait fait
+     relire tout le bloc à chaque changement d'affichage (zoom/confort) - trop verbeux. -->
+<div x-show="step === 3" x-cloak class="step-panel space-y-3">
+
+  <!-- Contenu Markdown + barre d'outils d'affichage (CUA : personnalisation de la perception) -->
+  <div x-data="displayTools" x-on:inclusia-reset.window="stopSpeak()" class="card rounded-lg">
+    <!-- Cible de focus à l'arrivée du résultat (navigation clavier / lecteurs d'écran, RGAA) -->
+    <h2 x-ref="resultHeading" tabindex="-1" class="text-base font-bold p-4">Réponse de l’IA</h2>
+    <div class="no-print flex flex-wrap items-center gap-1.5 px-3 py-2 border-b border-gray-200 bg-gray-50 sticky top-[var(--hauteur-entete,4rem)] z-20 rounded-t-lg">
+      <span class="text-[11px] font-medium text-[var(--color-text-secondary)] mr-0.5">Affichage</span>
+      <div class="flex items-center rounded-md border border-[var(--color-border)] overflow-hidden" role="group" aria-label="Taille du texte">
+        <button type="button" @click="zoomOut()" x-bind:disabled="zoom === 0" class="btn-toolbar-seg" aria-label="Réduire la taille du texte">A−</button>
+        <button type="button" @click="zoomIn()" x-bind:disabled="zoom === 3" class="btn-toolbar-seg text-sm border-l border-[var(--color-border)]" aria-label="Agrandir la taille du texte">A+</button>
+      </div>
+      <button type="button" @click="toggleComfort()" x-bind:aria-pressed="comfort" x-bind:class="comfort ? 'btn-toolbar-on' : ''" class="btn-toolbar choix-coche" aria-label="Activer le confort de lecture (espacement renforcé)">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h10"/></svg>
+        Confort
+      </button>
+      <template x-if="canSpeak">
+        <button type="button" @click="speak()" x-bind:class="speaking ? 'btn-toolbar-on' : ''" class="btn-toolbar" x-bind:aria-label="speaking ? 'Arrêter la lecture audio' : 'Écouter le document'">
+          <svg x-show="!speaking" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M17.95 6.05a8 8 0 010 11.9M5 9v6h4l5 5V4L9 9H5z"/></svg>
+          <svg x-show="speaking" x-cloak class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 9h6v6H9z M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span x-text="speaking ? 'Arrêter' : 'Écouter'"></span>
+        </button>
+      </template>
+      <!-- Le résultat se corrige ici même (novembre 2026) : il fallait passer par Word ou
+           LibreOffice pour changer un mot. Bouton bascule, libellé fixe : l'état passe par
+           aria-pressed et la coche de choix-coche, pas par la seule couleur (RGAA 3.1). -->
+      <button type="button" x-ref="boutonEdition" @click="basculerEdition()" x-bind:aria-pressed="edition ? 'true' : 'false'" x-bind:class="edition ? 'btn-toolbar-on' : ''" class="btn-toolbar choix-coche">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+        Modifier le texte
+      </button>
+      <div class="ml-auto flex items-center gap-1">
+        <!-- Plus de bouton « Copier » (2026-11-08) : il copiait le Markdown de l'IA sans le dire,
+             et le collage dans Word gardait les # et les **. Le Markdown est un format de
+             « Télécharger ». -->
+        <!-- Téléchargement : un seul bouton, qui ouvre une fenêtre où l'on choisit le format et la
+             mise en page, aperçu à l'appui (demandé en novembre 2026 : la barre alignait un menu
+             et trois boutons .doc / .odt / .pdf). Élément <dialog> natif, ouvert par showModal() :
+             le navigateur y enferme le focus, ferme sur Échap et rend le reste de la page inerte.
+             Les choix sont gardés par le navigateur : on ne les refait pas à chaque document. -->
+        <div x-data="exportDialog" class="contents">
+          <button type="button" x-ref="ouvreur" @click="ouvrir()" class="btn-toolbar" aria-haspopup="dialog">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <span>Télécharger</span>
+          </button>
+          <dialog x-ref="fenetre" class="dialog-export" aria-labelledby="titre-export" @close="apresFermeture()">
+            <form @submit.prevent="telecharger()" class="p-5 sm:p-6">
+              <div class="flex items-start justify-between gap-4 mb-4">
+                <h2 id="titre-export" class="text-lg font-bold text-[var(--color-text-primary)]">Télécharger le document</h2>
+                <button type="button" @click="fermer()" class="btn-toolbar-icon" aria-label="Fermer la fenêtre">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+              </div>
+
+              <fieldset class="mb-5">
+                <legend class="text-sm font-semibold text-[var(--color-text-primary)] mb-2">Format</legend>
+                <div class="grid gap-2 sm:grid-cols-2">
+                  {FORMATS.map((f) => (
+                    <label class="choix-export">
+                      <input type="radio" name="format-export" value={f.id} x-model="format" class="w-4 h-4 mt-0.5 shrink-0 text-[var(--color-accent)]" />
+                      <span><span class="block text-sm font-semibold text-[var(--color-text-primary)]">{f.nom}</span><span class="block text-xs text-[var(--color-text-secondary)]">{f.aide}</span></span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+
+              <!-- Le Markdown n'a pas de mise en page : la proposer laisserait croire qu'elle compte. -->
+              <p x-show="format === 'md'" x-cloak class="text-sm text-[var(--color-text-secondary)] mb-4">Pas de mise en page pour le Markdown : le texte part tel quel, titres, listes et tableaux balisés.</p>
+              <fieldset x-show="['doc', 'odt'].includes(format)" class="mb-4">
+                <legend class="text-sm font-semibold text-[var(--color-text-primary)] mb-2">Mise en page</legend>
+                <div class="grid gap-2 sm:grid-cols-3">
+                  {LISTE_GABARITS.map((g) => (
+                    <label class="choix-export choix-export-gabarit">
+                      <span class="apercu-gabarit" aria-hidden="true" set:html={apercu(g.id)}></span>
+                      <span class="flex items-start gap-2">
+                        <input type="radio" name="gabarit-export" value={g.id} x-model="gabarit" class="w-4 h-4 mt-0.5 shrink-0 text-[var(--color-accent)]" />
+                        <span><span class="block text-sm font-semibold text-[var(--color-text-primary)]">{g.nom}</span><span class="block text-xs text-[var(--color-text-secondary)]">{g.aide}</span></span>
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+
+              <p class="text-xs text-[var(--color-text-secondary)] mb-4">Le document porte en tête le nom du module et la date, et rappelle à la fin qu'il vient d'une IA et qu'il est à relire.</p>
+
+              <!-- Zone d'erreur toujours présente (jamais sous x-show, wiki § 7). -->
+              <p role="status" class="text-sm text-[var(--color-danger)] font-semibold mb-3 empty:hidden" x-text="erreur"></p>
+
+              <div class="flex flex-wrap justify-end gap-2">
+                <button type="button" @click="fermer()" class="btn btn-secondary">Annuler</button>
+                <button type="submit" class="btn btn-primary">
+                  Télécharger
+                </button>
+              </div>
+            </form>
+          </dialog>
+        </div>
+      </div>
+    </div>
+    <div role="status" aria-live="polite" class="no-print">
+      <p x-show="messageVoix" x-cloak class="mx-4 mt-3 px-3 py-2 rounded-lg border border-[var(--color-warning)] bg-orange-50 text-xs text-[var(--color-warning)]" x-text="messageVoix"></p>
+    </div>
+    <!-- Mode « Modifier le texte » : la consigne n'est pas dans un role="status" (jamais sous
+         x-show, wiki § 7) ; l'annonce passe par l'événement inclusia-feedback. -->
+    <p x-show="edition" x-cloak class="no-print mx-4 mt-3 text-xs text-[var(--color-text-secondary)]">
+      Cliquez dans le texte pour le corriger. Le téléchargement, l'impression et l'écoute reprendront vos modifications. Échap pour terminer.
+    </p>
+    <p x-show="modifie && !edition" x-cloak class="no-print mx-4 mt-3 text-xs text-[var(--color-text-secondary)]">
+      Texte modifié par vous.
+      <button type="button" @click="revenirIA()" class="underline underline-offset-2 text-[var(--color-accent)] hover:text-[var(--color-accent-hover)] cursor-pointer">Revenir au texte de l'IA</button>
+    </p>
+    <!-- x-html ne relit renderedResult que lorsqu'il change : la saisie en cours n'est pas
+         écrasée par un zoom ou le mode confort. Elle est enregistrée quand le focus quitte la
+         zone, donc avant tout clic sur Télécharger ou Écouter. -->
+    <div x-ref="zone" class="p-4 markdown-result text-sm" x-bind:class="(zoom > 0 ? 'mr-zoom-' + zoom : '') + (comfort ? ' mr-comfort' : '')"
+      x-bind:contenteditable="edition ? 'true' : 'false'" x-bind:role="edition ? 'textbox' : null" x-bind:aria-multiline="edition ? 'true' : null" x-bind:aria-label="edition ? 'Réponse de l’IA, modifiable' : null"
+      @focusout="edition && enregistrer()" @paste="edition && collerTexte($event)" @keydown.escape="edition && terminerAuClavier($event)"
+      x-html="window.__nestResultHeadings(renderedResult)" x-effect="renderedResult; $nextTick(() => window.__renderMath && window.__renderMath($el))"></div>
+  </div>
+
+  <!-- Vigilance -->
+  <div x-show="vigilancePoints.length > 0" class="flex gap-2 p-3 rounded-lg bg-orange-50 border border-orange-100">
+    <svg class="w-4 h-4 text-orange-500 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"/></svg>
+    <div>
+      <p class="text-xs font-bold text-orange-800 mb-1">À contrôler avant d’utiliser cette réponse</p>
+      <ul class="space-y-0.5">
+        <template x-for="point in vigilancePoints" :key="point">
+          <li class="text-sm text-orange-900 flex items-start gap-1">
+            <span class="mt-1 shrink-0">&#8226;</span>
+            <span x-text="point"></span>
+          </li>
+        </template>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<script is:inline>
+  document.addEventListener('alpine:init', () => {
+    // Fenêtre « Télécharger ». Les méthodes du module hôte (downloadAsDoc, downloadAsOdt) et
+    // son `renderedResult` sont lus par la chaîne de portées d'Alpine : rien à écrire dans
+    // les vingt modules. Logique en méthodes : Alpine refuse sans rien dire un « try »
+    // écrit dans un attribut.
+    const CLE_FORMAT = 'inclusia-vaud-format-export';
+    const NOMS_FORMAT = { doc: 'Word', odt: 'LibreOffice', pdf: 'PDF', md: 'Markdown' };
+    Alpine.data('exportDialog', () => ({
+      format: (() => { try { const f = localStorage.getItem(CLE_FORMAT); return NOMS_FORMAT[f] ? f : 'doc'; } catch (e) { return 'doc'; } })(),
+      gabarit: window.__gabarits ? window.__gabarits.choisi() : 'classique',
+      erreur: '',
+      ouvrir() { this.erreur = ''; this.$refs.fenetre.showModal(); },
+      fermer() { this.$refs.fenetre.close(); },
+      // Le focus revient au bouton qui a ouvert la fenêtre (RGAA 7.1, motif « dialogue »).
+      apresFermeture() { this.$refs.ouvreur && this.$refs.ouvreur.focus(); },
+      async telecharger() {
+        this.erreur = '';
+        try { localStorage.setItem(CLE_FORMAT, this.format); localStorage.setItem(window.__gabarits.cle, this.gabarit); } catch (e) {}
+        const gabarit = (window.__gabarits.liste.find((g) => g.id === this.gabarit) || {}).nom || '';
+        if (this.format === 'pdf') {
+          this.$refs.fenetre.close();
+          setTimeout(() => window.print(), 100);
+          return;
+        }
+        if (this.format === 'odt') {
+          this.downloadAsOdt();
+        } else if (this.format === 'md') {
+          window.__downloadMd(this.renderedResult, 'inclusia-vaud-resultat.md');
+        } else {
+          this.downloadAsDoc();
+        }
+        this.$refs.fenetre.close();
+        // Le focus revient au bouton au même instant : lancée tout de suite, l'annonce pouvait
+        // être coupée (VoiceOver, 2026-11-08 ; même délai que nuage-ecran.js).
+        var annonce = this.format === 'md'
+          ? 'Document téléchargé : Markdown.'
+          : 'Document téléchargé : ' + NOMS_FORMAT[this.format] + ', mise en page ' + gabarit + '.';
+        setTimeout(() => window.dispatchEvent(new CustomEvent('inclusia-feedback', { detail: annonce })), 400);
+      },
+    }));
+    Alpine.data('displayTools', () => ({
+      zoom: 0,
+      comfort: false,
+      speaking: false,
+      messageVoix: '',
+      init() {
+        var self = this;
+        // À l'arrivée du résultat, on déplace le focus sur son titre pour que les
+        // utilisateurs clavier / lecteurs d'écran soient portés sur le contenu produit.
+        this.$watch('step', function (v) {
+          if (v !== 3) self.stopSpeak();
+          if (v !== 3 && self.edition) { self.enregistrer(); self.edition = false; }
+        });
+        // Nouvelle génération : la version corrigée et celle de l'IA ne valent plus.
+        this.$watch('renderedResult', function (v) {
+          if (v === self._enregistre) return;
+          self.htmlIA = null;
+          self.modifie = false;
+          self.edition = false;
+        });
+      },
+      // --- Modifier le texte -------------------------------------------------------------
+      // renderedResult appartient au module hôte : c'est lui que lisent ses téléchargements.
+      // On y écrit le texte corrigé ; htmlIA garde la version de l'IA pour pouvoir y revenir.
+      // _enregistre distingue nos propres écritures d'une nouvelle génération, qui efface
+      // tout l'état d'édition.
+      edition: false,
+      modifie: false,
+      htmlIA: null,
+      _enregistre: null,
+      basculerEdition() {
+        if (this.edition) {
+          this.enregistrer();
+          this.edition = false;
+          this.$dispatch('inclusia-feedback', this.modifie
+            ? 'Modifications enregistrées : le téléchargement, l’impression et l’écoute les reprennent.'
+            : 'Texte non modifié.');
+          return;
+        }
+        if (this.htmlIA === null) this.htmlIA = this.renderedResult;
+        this.edition = true;
+        // Entrée crée un paragraphe, pas une <div> que l'export ODF ignorerait.
+        try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch (e) {}
+        var zone = this.$refs.zone;
+        this.$nextTick(function () { zone.focus(); });
+        this.$dispatch('inclusia-feedback', 'Le résultat est modifiable. Échap pour terminer.');
+      },
+      terminerAuClavier(e) {
+        e.preventDefault();
+        this.basculerEdition();
+        this.$refs.boutonEdition.focus();
+      },
+      // Les formules affichées par KaTeX redeviennent du LaTeX : c'est sous cette forme que les
+      // exports les attendent (markdown-math.js). Le reste du nettoyage est dans
+      // edition-resultat.js, testé sous node.
+      enregistrer() {
+        var copie = this.$refs.zone.cloneNode(true);
+        copie.querySelectorAll('.katex-display, .katex').forEach(function (k) {
+          if (!copie.contains(k)) return; // formule d'un bloc déjà remplacé
+          var tex = k.querySelector('annotation[encoding="application/x-tex"]');
+          if (!tex) return;
+          var bloc = k.classList.contains('katex-display');
+          k.replaceWith(document.createTextNode(bloc ? '$$' + tex.textContent + '$$' : '$' + tex.textContent + '$'));
+        });
+        var html = window.__htmlDepuisEcran(copie.innerHTML);
+        if (html === this.commeALecran(this.renderedResult)) return;
+        this._enregistre = html;
+        this.renderedResult = html;
+        this.modifie = html !== this.commeALecran(this.htmlIA || '');
+      },
+      // Pour comparer, les deux versions passent par le même chemin : le navigateur réécrit
+      // les entités (&#39; de marked devient '), et un texte intact paraissait modifié.
+      commeALecran(html) {
+        var d = document.createElement('div');
+        d.innerHTML = window.__nestResultHeadings(html);
+        return window.__htmlDepuisEcran(d.innerHTML);
+      },
+      // Collage en texte brut : un collage depuis Word ou une page web apportait ses polices
+      // et ses couleurs, que l'export aurait gardées.
+      collerTexte(e) {
+        e.preventDefault();
+        var texte = (e.clipboardData || window.clipboardData).getData('text/plain');
+        document.execCommand('insertText', false, texte);
+      },
+      revenirIA() {
+        if (this.htmlIA === null) return;
+        this._enregistre = this.htmlIA;
+        this.renderedResult = this.htmlIA;
+        this.modifie = false;
+        this.edition = false;
+        // Le lien disparaît avec l'état « modifié » : le focus irait sinon au début de la page.
+        this.$refs.boutonEdition.focus();
+        this.$dispatch('inclusia-feedback', 'Texte de l’IA rétabli.');
+      },
+      get canSpeak() { return typeof window !== 'undefined' && 'speechSynthesis' in window; },
+      zoomIn() { if (this.zoom < 3) this.zoom += 1; },
+      zoomOut() { if (this.zoom > 0) this.zoom -= 1; },
+      toggleComfort() { this.comfort = !this.comfort; },
+      // Chrome et Edge chargent la liste des voix après coup : vide au premier appel.
+      voixDisponibles() {
+        var synth = window.speechSynthesis;
+        var v = synth.getVoices();
+        if (v.length) return Promise.resolve(v);
+        return new Promise(function (resolve) {
+          var fini = false;
+          var rendre = function () { if (!fini) { fini = true; resolve(synth.getVoices()); } };
+          synth.addEventListener('voiceschanged', rendre, { once: true });
+          setTimeout(rendre, 1500);
+        });
+      },
+      async speak() {
+        if (!this.canSpeak) return;
+        var synth = window.speechSynthesis;
+        if (this.speaking) { synth.cancel(); this.speaking = false; return; }
+        this.messageVoix = '';
+        var voix = window.__choisirVoixLocale ? window.__choisirVoixLocale(await this.voixDisponibles(), 'fr') : null;
+        if (!voix) {
+          // Pas de repli sur une voix en ligne : elle enverrait le document à un tiers.
+          this.messageVoix = "Aucune voix française n'est installée sur cet ordinateur : la lecture audio est indisponible. Les voix en ligne du navigateur ne sont pas utilisées, car elles envoient le texte à un service extérieur.";
+          return;
+        }
+        // Lire le TEXTE rendu (sans la syntaxe Markdown : #, *, |, backticks…),
+        // pas la source brute - essentiel pour l'accessibilité (déficience visuelle notamment).
+        var src = this.renderedResult || '';
+        var text = '';
+        if (src) {
+          var tmp = document.createElement('div');
+          tmp.innerHTML = src;
+          text = (tmp.textContent || tmp.innerText || '').replace(/\s+/g, ' ').trim();
+        }
+        if (!text) text = (this.aiResult || '').replace(/[#*`>|_~]/g, ' ').replace(/\s+/g, ' ').trim();
+        if (!text) return;
+        synth.cancel();
+        var u = new SpeechSynthesisUtterance(text);
+        u.voice = voix;
+        u.lang = voix.lang;
+        u.rate = 0.95;
+        var self = this;
+        u.onend = function() { self.speaking = false; };
+        u.onerror = function() { self.speaking = false; };
+        this.speaking = true;
+        synth.speak(u);
+      },
+      stopSpeak() {
+        if (this.canSpeak) { window.speechSynthesis.cancel(); }
+        this.speaking = false;
+      }
+    }));
+  });
+</script>

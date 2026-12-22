@@ -1,0 +1,136 @@
+---
+/** Champ de texte qui lit aussi un document déposé, entièrement dans le navigateur. */
+
+interface Props {
+  id: string;
+  label: string;
+  required?: boolean;
+  rows?: number;
+  placeholder?: string;
+  textareaClass?: string;
+  hint?: string;
+}
+const {
+  id,
+  label,
+  required = false,
+  rows = 3,
+  placeholder = '',
+  textareaClass = 'w-full rounded-lg border border-gray-200 px-4 py-3 pr-14 text-sm focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/20 resize-y',
+  hint = '',
+} = Astro.props;
+const acceptAttr = '.pdf,.docx,.pptx,.xlsx,.odt,.ods,.odp';
+const noteId = `${id}-piece-jointe`;
+const hintId = `${id}-hint`;
+const decrit = [hint ? hintId : null, noteId].filter(Boolean).join(' ');
+const titreTrombone = 'Joindre un document (lu dans votre navigateur)';
+---
+<div class="flex flex-col gap-1.5">
+  <label for={id} class="text-sm font-medium text-[var(--color-text-primary)]">
+    {label}{required && <span class="text-[var(--color-danger)]" aria-hidden="true"> *</span>}
+  </label>
+  {hint && <p id={hintId} class="text-[13px] leading-relaxed text-[var(--color-text-secondary)]">{hint}</p>}
+
+  <div
+    class="relative"
+    x-on:dragenter.prevent={`dzDragEnter('${id}')`}
+    x-on:dragover.prevent
+    x-on:dragleave.prevent={`dzDragLeave('${id}')`}
+    x-on:drop.prevent={`dzDrop('${id}', $event)`}
+  >
+    <textarea
+      id={id}
+      x-model={id}
+      aria-required={required ? 'true' : undefined}
+      data-requis={required ? '' : undefined}
+      rows={rows}
+      placeholder={placeholder}
+      aria-describedby={decrit}
+      class={textareaClass}
+    />
+
+    <!-- Paperclip button (bottom-right, discret) -->
+    <button
+      type="button"
+      x-on:click={`if (!dz['${id}'].busy) $refs.dzInput_${id}.click()`}
+      x-bind:aria-disabled={`dz['${id}'].busy ? 'true' : 'false'`}
+      class="absolute bottom-2.5 right-4 p-1.5 rounded-md text-gray-500 hover:text-[var(--color-accent)] hover:bg-gray-50 transition-colors cursor-pointer aria-disabled:opacity-50 aria-disabled:cursor-wait"
+      aria-label={titreTrombone}
+      title={titreTrombone}
+    >
+      <svg x-show={`!dz['${id}'].busy`} class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
+      </svg>
+      <svg x-show={`dz['${id}'].busy`} x-cloak class="w-4 h-4 animate-spin text-[var(--color-accent)]" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"/>
+      </svg>
+    </button>
+
+    <input
+      type="file"
+      multiple
+      accept={acceptAttr}
+      x-ref={`dzInput_${id}`}
+      x-on:change={`dzFileSelect('${id}', $event)`}
+      hidden
+      tabindex="-1"
+      aria-label={titreTrombone}
+    />
+
+    <!-- Drop overlay (transparent, appears only on drag) -->
+    <div
+      x-show={`dz['${id}'].drag > 0`}
+      x-cloak
+      x-transition.opacity.duration.150ms
+      class="absolute inset-0 rounded-lg border-2 border-dashed border-[var(--color-accent)] bg-[var(--color-module-active)]/95 flex items-center justify-center pointer-events-none"
+    >
+      <div class="flex items-center gap-2 text-sm font-medium text-[var(--color-accent)]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-3-3v6M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+        </svg>
+        <span>Déposez : le document est lu ici, sans envoi</span>
+      </div>
+    </div>
+  </div>
+
+  <p id={noteId} class="text-[12px] leading-relaxed text-[var(--color-text-secondary)]">
+    Pièce jointe : PDF, Word, PowerPoint, Excel ou LibreOffice, lue dans votre navigateur. Retirez les noms
+    d’élèves, et ne reprenez un texte publié que si son utilisation dans une IA est permise.
+  </p>
+
+  <!-- File list (chips, discret) -->
+  <p role="status" aria-live="polite" aria-atomic="true" class="sr-only" x-text={`dz['${id}'].files.map(f => f.name + ' : ' + (f.status === 'error' ? (f.error || 'lecture impossible') : f.status === 'done' ? 'lecture terminée' : 'lecture en cours')).join('. ')`}></p>
+  <div x-show={`dz['${id}'].files.length > 0`} x-cloak class="flex flex-wrap gap-1.5 mt-0.5">
+    <template x-for={`(f, i) in dz['${id}'].files`} x-bind:key="f.uid">
+      <span
+        class="inline-flex items-center gap-1.5 text-[11px] bg-gray-50 border border-gray-200 rounded-full pl-2 pr-0.5 py-0.5 max-w-full"
+        x-bind:class={`{ 'border-[var(--color-danger)]/40 bg-red-50': f.status === 'error', 'border-[var(--color-success)]/40 bg-green-50': f.status === 'done' }`}
+        x-bind:title="f.error || (f.stage && f.status === 'processing' ? f.stage : f.name)"
+      >
+        <svg x-show="f.status === 'done'" class="w-3 h-3 text-[var(--color-success)] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+        </svg>
+        <svg x-show="f.status === 'error'" class="w-3 h-3 text-[var(--color-danger)] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <svg x-show="f.status === 'processing'" class="w-3 h-3 text-[var(--color-accent)] animate-spin shrink-0" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"/>
+        </svg>
+        <span class="truncate max-w-[140px] text-[var(--color-text-primary)]" x-text="f.name"></span>
+        <span x-show="f.status === 'processing' && f.progress > 0" class="text-[10px] text-[var(--color-text-secondary)] shrink-0" x-text="Math.round(f.progress * 100) + '%'"></span>
+        <button
+          type="button"
+          x-on:click={`dzRemove('${id}', i); $nextTick(() => document.getElementById('${id}')?.focus())`}
+          class="w-4 h-4 flex items-center justify-center rounded-full text-gray-500 hover:text-gray-700 hover:bg-gray-200 transition-colors cursor-pointer shrink-0"
+          x-bind:aria-label="'Retirer le fichier ' + f.name"
+        >
+          <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </span>
+    </template>
+  </div>
+</div>

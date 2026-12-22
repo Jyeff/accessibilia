@@ -1,0 +1,248 @@
+---
+import Header from '../components/ui/Header.astro';
+import Footer from '../components/ui/Footer.astro';
+import { lien } from '../scripts/liens.js';
+import '../styles/global.css';
+
+interface Props { title?: string; description?: string }
+const {
+  title,
+  description = "Préparer des instructions pour l'IA adaptées à l'école vaudoise, de la 1P à la 8P : PER, élèves allophones, différenciation, aménagement d'évaluations.",
+} = Astro.props;
+const pageTitle = title ? `${title} - InclusIA Vaud` : 'InclusIA Vaud - Adapter avec le PER, de la 1P à la 8P';
+const versionTest = import.meta.env.PUBLIC_VERSION_TEST === 'oui';
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!DOCTYPE html>
+<html lang="fr-CH">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content={description} />
+  <meta name="referrer" content="no-referrer" />
+  {versionTest && <meta name="robots" content="noindex" />}
+  <title>{pageTitle}</title>
+  <link rel="canonical" href={canonicalURL} />
+  <link rel="icon" type="image/svg+xml" href={lien('favicon.svg')} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="InclusIA Vaud" />
+  <meta property="og:locale" content="fr_CH" />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonicalURL} />
+</head>
+<body class="min-h-screen flex flex-col">
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+  <Header />
+  {versionTest && <p class="no-print bg-amber-100 text-amber-950 text-sm text-center px-4 py-1.5">Version test : à essayer, pas encore validée.</p>}
+  <main id="main-content" class="flex-1" tabindex="-1">
+    <noscript><p class="p-4">Les formulaires ont besoin de JavaScript.</p></noscript>
+    <slot />
+    <p x-data="{ message: '' }" @inclusia-feedback.window="message = ''; $nextTick(() => message = $event.detail)" role="status" aria-live="polite" aria-atomic="true" x-text="message" class="sr-only"></p>
+  </main>
+  <Footer />
+
+  <script is:inline>
+    // Hauteur réelle de l'en-tête collant : texte agrandi à 200 % (RGAA 10.4), ses liens
+    // passent sur deux lignes ; la barre d'outils du résultat, collée à 4 rem en dur,
+    // glissait dessous.
+    (function () {
+      var h = document.querySelector('header');
+      if (!h || !window.ResizeObserver) return;
+      new ResizeObserver(function () { document.documentElement.style.setProperty('--hauteur-entete', h.offsetHeight + 'px'); }).observe(h);
+    })();
+    // Ombre de l'en-tête seulement une fois la page défilée : au repos, elle traçait
+    // une ligne sombre entre l'en-tête et le bandeau, qui doivent n'en faire qu'un.
+    (function () {
+      var h = document.querySelector('header');
+      if (!h) return;
+      var maj = function () { h.toggleAttribute('data-defile', window.scrollY > 4); };
+      maj();
+      window.addEventListener('scroll', maj, { passive: true });
+    })();
+    window.__copier = async function (texte) {
+      try {
+        await navigator.clipboard.writeText(texte);
+        window.dispatchEvent(new CustomEvent('inclusia-feedback', { detail: 'Texte copié.' }));
+        return true;
+      } catch (_) {
+        window.dispatchEvent(new CustomEvent('inclusia-feedback', { detail: 'Copie impossible. Sélectionnez le texte et copiez-le avec votre navigateur, ou téléchargez-le.' }));
+        return false;
+      }
+    };
+    // Focus au changement d'étape d'un module. Alpine n'applique x-show qu'à
+    // l'image suivante : cherché dès le $nextTick, le panneau « visible » était
+    // encore l'ancien, qui disparaissait ensuite en emportant le focus (mesuré :
+    // 5 fois sur 15 seulement, le focus arrivait à l'étape 2 de FALC). Deux
+    // images d'attente, et c'est bien le nouveau panneau qui est à l'écran.
+    window.__focusStepPanel = function (root, step) {
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        var panel = Array.prototype.find.call(root.querySelectorAll('.step-panel'), function (p) { return p.getClientRects().length; });
+        if (!panel) return;
+        var target = panel.querySelector('h2') || panel;
+        target.setAttribute('tabindex', '-1');
+        if (target === panel && !panel.hasAttribute('aria-label')) panel.setAttribute('aria-label', 'Étape ' + step + ' : remplir le formulaire');
+        target.focus();
+        // Titre de la page : l'étape en cours (RGAA 8.6). Sans lui, les trois étapes d'un
+        // module portaient le même titre, et l'historique ou la liste des onglets ne
+        // disaient pas où l'on en était.
+        var ETAPES = ['Remplir', 'Vérifier les instructions', 'Réponse de l’IA'];
+        if (!window.__titreBase) window.__titreBase = document.title;
+        document.title = 'Étape ' + step + ' sur 3 : ' + (ETAPES[step - 1] || '') + ' - ' + window.__titreBase;
+      }); });
+    };
+  </script>
+  <script>
+    import Alpine from 'alpinejs';
+    import { marked } from 'marked';
+    import renderMathInElement from 'katex/contrib/auto-render';
+    import 'katex/dist/katex.min.css';
+    import { makeDropzone } from '../scripts/dropzone-helper.js';
+    import { downloadDoc } from '../scripts/doc-export.js';
+    import { downloadOdt } from '../scripts/odt-export.js';
+    import { downloadMarkdown } from '../scripts/markdown-export.js';
+    import { gabaritChoisi, LISTE_GABARITS, CLE_GABARIT } from '../scripts/gabarits-export.js';
+    import { renderMarkdownWithMath, KATEX_DELIMITERS } from '../scripts/markdown-math.js';
+    import { verifierDonnees } from '../scripts/rgpd-guard.js';
+    import { nestResultHeadings, adapterTableauxEcran } from '../scripts/result-headings.js';
+    import { htmlDepuisEcran } from '../scripts/edition-resultat.js';
+    import { choisirVoixLocale } from '../scripts/voix-locale.js';
+    import { marquerColonnesDeLangue } from '../scripts/langues.js';
+    import { champsManquants, libelleNettoye, messageChamp, annonceErreurs } from '../scripts/champs-requis.js';
+    import { creerModule } from '../scripts/module-vaud.js';
+    import { nettoyerHtml } from '../scripts/nettoyer-html.js';
+
+    // Champs obligatoires : vérifiés ici, à l'envoi, plutôt que par l'attribut
+    // `required` que Firefox fait annoncer « entrée invalide » avant toute saisie
+    // (voir champs-requis.js). Écoute en phase de capture : elle passe avant le
+    // @submit.prevent des modules et peut l'arrêter.
+    // Groupe de cases à cocher : le <fieldset data-requis> est décrit d'un bloc
+    // (« au moins une case »), et c'est sa première case qui reçoit le focus - un
+    // fieldset n'en prend pas. L'id stable porte le message d'erreur.
+    let casesSansId = 0;
+    const decrireCases = (cadre) => {
+      const cases = [...cadre.querySelectorAll('input[type="checkbox"]')];
+      if (!cadre.id) cadre.id = 'cases-requises-' + (++casesSansId);
+      return { el: cases[0] || cadre, cadre, cases, type: 'cases', coches: cases.filter((x) => x.checked).length, visible: cadre.getClientRects().length > 0 && !cadre.disabled, libelle: libelleNettoye(cadre.querySelector('legend')?.textContent) };
+    };
+    const decrireChamp = (el) => {
+      if (el.tagName === 'FIELDSET') return decrireCases(el);
+      const type = el.type === 'radio' ? 'radio' : el.tagName === 'SELECT' ? 'select' : 'texte';
+      const groupe = type === 'radio' ? el.closest('fieldset') : null;
+      const libelle = groupe
+        ? groupe.querySelector('legend')?.textContent
+        : el.getAttribute('aria-label') || el.labels?.[0]?.textContent || el.placeholder;
+      return { el, type, valeur: el.value, coche: el.checked, groupe: el.name, visible: el.getClientRects().length > 0 && !el.disabled, libelle: libelleNettoye(libelle) };
+    };
+    const idErreur = (c) => (c.type === 'cases' ? c.cadre.id : c.type === 'radio' ? 'groupe-' + c.groupe : c.el.id || c.el.name || 'champ') + '-erreur';
+    const cibles = (c) => (c.type === 'cases' ? c.cases : c.type === 'radio' ? [...c.el.form.querySelectorAll(`input[type="radio"][name="${c.groupe}"]`)] : [c.el]);
+    const effacerErreur = (c) => {
+      document.getElementById(idErreur(c))?.remove();
+      for (const el of cibles(c)) {
+        el.removeAttribute('aria-invalid');
+        const reste = (el.getAttribute('aria-describedby') || '').split(' ').filter((x) => x && x !== idErreur(c));
+        reste.length ? el.setAttribute('aria-describedby', reste.join(' ')) : el.removeAttribute('aria-describedby');
+      }
+    };
+    const signalerErreur = (c) => {
+      const id = idErreur(c);
+      let msg = document.getElementById(id);
+      if (!msg) {
+        msg = document.createElement('p');
+        msg.id = id;
+        msg.className = 'champ-erreur';
+        const hote = c.type === 'cases' ? c.cadre : c.type === 'radio' ? c.el.closest('fieldset') : c.el.labels?.[0]?.parentElement || c.el.parentElement;
+        hote.appendChild(msg);
+      }
+      msg.textContent = messageChamp(c.type);
+      for (const el of cibles(c)) {
+        el.setAttribute('aria-invalid', 'true');
+        const ids = (el.getAttribute('aria-describedby') || '').split(' ').filter(Boolean);
+        if (!ids.includes(id)) el.setAttribute('aria-describedby', ids.concat(id).join(' '));
+      }
+    };
+    document.addEventListener('submit', (ev) => {
+      const form = ev.target;
+      if (!(form instanceof HTMLFormElement)) return;
+      const champs = [...form.querySelectorAll('[data-requis]')].map(decrireChamp);
+      champs.forEach(effacerErreur);
+      const manquants = champsManquants(champs);
+      if (!manquants.length) return;
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      manquants.forEach(signalerErreur);
+      manquants[0].el.focus();
+      window.dispatchEvent(new CustomEvent('inclusia-feedback', { detail: annonceErreurs(manquants.map((c) => c.libelle)) }));
+    }, true);
+    // Le message disparaît dès que le champ est rempli, pas au prochain envoi.
+    const reverifier = (ev) => {
+      const cadre = ev.target?.type === 'checkbox' ? ev.target.closest('fieldset[data-requis]') : null;
+      if (cadre) { const c = decrireCases(cadre); if (c.coches) effacerErreur(c); return; }
+      const el = ev.target;
+      if (!el?.dataset || !('requis' in el.dataset)) return;
+      const c = decrireChamp(el);
+      const rempli = c.type === 'radio' ? el.checked : champsManquants([{ ...c, visible: true }]).length === 0;
+      if (rempli) effacerErreur(c);
+    };
+    document.addEventListener('input', reverifier, true);
+    document.addEventListener('change', reverifier, true);
+    // « Remplir avec un exemple » et « Recommencer » changent les champs par le code, sans
+    // évènement de saisie : les messages restaient à côté de champs remplis ou vidés.
+    const reverifierTout = () => requestAnimationFrame(() => requestAnimationFrame(() => {
+      document.querySelectorAll('[data-requis][aria-invalid="true"]').forEach((el) => {
+        const c = decrireChamp(el);
+        const rempli = c.type === 'radio' ? !!el.form?.querySelector(`input[type="radio"][name="${c.groupe}"]:checked`) : champsManquants([{ ...c, visible: true }]).length === 0;
+        if (rempli || !c.visible) effacerErreur(c);
+      });
+      document.querySelectorAll('fieldset[data-requis]').forEach((cadre) => {
+        const c = decrireCases(cadre);
+        if (!champsManquants([c]).length) effacerErreur(c);
+      });
+    }));
+    document.addEventListener('click', reverifierTout, true);
+    window.addEventListener('inclusia-reset', () => requestAnimationFrame(() => {
+      document.querySelectorAll('.champ-erreur').forEach((p) => p.remove());
+      document.querySelectorAll('[aria-invalid="true"]').forEach((el) => el.removeAttribute('aria-invalid'));
+    }));
+
+    window.__nestResultHeadings = (html) => marquerColonnesDeLangue(adapterTableauxEcran(nestResultHeadings(html)));
+    window.__htmlDepuisEcran = htmlDepuisEcran;
+    window.__choisirVoixLocale = choisirVoixLocale;
+    window.__renderMath = (el) => {
+      if (!el) return;
+      try {
+        renderMathInElement(el, { delimiters: KATEX_DELIMITERS, throwOnError: false, ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] });
+      } catch (e) { /* formule invalide : la source reste affichée */ }
+    };
+    const lireGabarit = () => { try { return gabaritChoisi(window.localStorage); } catch (e) { return gabaritChoisi(null); } };
+    const optionsExport = () => {
+      const h1 = document.querySelector('main h1');
+      return { gabarit: lireGabarit(), titre: h1 ? h1.textContent.replace(/\s+/g, ' ').trim() : '' };
+    };
+    window.__gabarits = { liste: LISTE_GABARITS, cle: CLE_GABARIT, choisi: lireGabarit };
+    window.__downloadMd = (html, nom) => downloadMarkdown(html, nom, { titre: optionsExport().titre });
+
+    marked.setOptions({ breaks: true, gfm: true });
+    const outils = {
+      makeDropzone,
+      verifierDonnees,
+      markdown: (texte) => nettoyerHtml(renderMarkdownWithMath(texte, (s) => marked.parse(s))),
+      telechargerDoc: (html, nom) => downloadDoc(html, nom, optionsExport()),
+      telechargerOdt: (html, nom) => downloadOdt(html, nom, optionsExport()),
+      telechargerTexte: (texte, nom) => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([texte], { type: 'text/plain;charset=utf-8' }));
+        a.download = nom;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      },
+    };
+    window.Alpine = Alpine;
+    document.addEventListener('DOMContentLoaded', () => {
+      Alpine.data('moduleVaud', (nom) => creerModule(nom, outils));
+      Alpine.start();
+    });
+  </script>
+</body>
+</html>

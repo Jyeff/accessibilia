@@ -1,0 +1,43 @@
+---
+/** Année, discipline, objectifs du PER et attentes : la même entrée pour les trois modules. */
+import { NIVEAUX } from '../../data/per.js';
+import { URL_PER } from '../../data/documents.js';
+const champ = 'w-full rounded-lg border px-4 py-3 text-sm bg-white';
+const label = 'text-sm font-medium text-[var(--color-text-primary)]';
+---
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+  <div class="flex flex-col gap-2">
+    <label for="niveau" class={label}>Année <span class="text-[var(--color-danger)]" aria-hidden="true">*</span></label>
+    <select id="niveau" x-model="niveau" @change="changerNiveau()" aria-required="true" data-requis class={champ + ' select-chevron'}>
+      <option value="">Choisir…</option>
+      {NIVEAUX.map((g) => (
+        <optgroup label={g.label}>{g.items.map((n) => <option value={n}>{n}</option>)}</optgroup>
+      ))}
+    </select>
+  </div>
+  <div class="flex flex-col gap-2">
+    <label for="discipline" class={label}>Discipline <span class="text-[var(--color-danger)]" aria-hidden="true">*</span></label>
+    <select id="discipline" x-model="discipline" @change="changerDiscipline()" aria-required="true" data-requis class={champ + ' select-chevron'}>
+      <option value="" x-text="niveau ? 'Choisir…' : 'Choisir d’abord l’année'"></option>
+      <template x-for="d in disciplines" :key="d"><option x-bind:value="d" x-text="d" x-bind:selected="d === discipline"></option></template>
+    </select>
+  </div>
+</div>
+
+<fieldset x-show="objectifs.length" x-cloak>
+  <legend class={label + ' mb-1'}>Objectif visé</legend>
+  <p class="text-xs text-[var(--color-text-secondary)] mb-2">Jusqu’à trois. L’application en déduit le cahier et les pages à joindre. <a href={URL_PER} target="_blank" rel="noopener noreferrer" class="text-[var(--color-accent)]">Consulter le PER en ligne<span class="sr-only"> (nouvel onglet)</span></a></p>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5">
+    <template x-for="o in objectifs" :key="o.code">
+      <label class="flex items-start gap-2 p-2 rounded border border-gray-200 cursor-pointer hover:bg-[var(--color-module-active)] text-sm" x-bind:class="objectifBloque(o.code) ? 'opacity-60' : ''">
+        <input type="checkbox" x-bind:value="o.code" x-model="codes" x-bind:disabled="objectifBloque(o.code)" class="w-5 h-5 mt-0.5 rounded text-[var(--color-accent)]" />
+        <span class="leading-snug"><strong x-text="o.code"></strong> <span x-text="o.titre"></span></span>
+      </label>
+    </template>
+  </div>
+</fieldset>
+
+<div class="flex flex-col gap-1.5">
+  <label for="attentes" class={label}>Ce que vous attendez à la fin <span class="font-normal text-[var(--color-text-secondary)]">(facultatif, mais très utile)</span></label>
+  <textarea id="attentes" x-model="attentes" rows="2" class="w-full rounded-lg border px-3 py-2 text-sm resize-y" placeholder="Dans vos mots, l’attente ou l’étape de la progression visée"></textarea>
+</div>

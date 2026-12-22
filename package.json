@@ -1,0 +1,26 @@
+{
+  "name": "inclusia-vaud",
+  "version": "0.1.0",
+  "private": true,
+  "description": "InclusIA Vaud - instructions pour l'IA, adaptées à l'école vaudoise (1P à 8P)",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "test": "node --test 'tests/*.test.js'",
+    "build:test": "node scripts/publier.mjs test",
+    "build:final": "node scripts/publier.mjs final"
+  },
+  "repository": { "type": "git", "url": "https://github.com/Jyeff/inclusia-vaud.git" },
+  "contributors": ["Emmanuel Gaunard (Inclus'IA, projet d'origine)"],
+  "license": "AGPL-3.0-or-later",
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "alpinejs": "^3.17.4",
+    "astro": "^7.3.5",
+    "jszip": "^3.10.2",
+    "katex": "^0.18.9",
+    "marked": "^18.0.14",
+    "pdfjs-dist": "^6.3.289",
+    "tailwindcss": "^4.3.3"
+  }
+}

@@ -1,0 +1,46 @@
+---
+import { lien } from '../../scripts/liens.js';
+const stepLabels = ['Remplir', 'Vérifier les instructions', 'Réponse de l’IA'];
+---
+
+<!-- Navigation module -->
+<div x-init="$watch('step', (n) => window.__focusStepPanel($el.parentElement, n))" class="no-print flex flex-wrap items-center gap-1 sm:gap-3 mb-6 bg-gray-50 rounded-xl px-4 py-2.5 border border-[var(--color-border)]">
+  <a href={lien()} class="flex items-center justify-center min-w-6 min-h-6 gap-1 text-xs text-[var(--color-text-secondary)] hover:text-[var(--color-accent)] no-underline transition-colors shrink-0" aria-label="Retour aux modules">
+    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+    <span class="hidden sm:inline">Modules</span>
+  </a>
+  <span class="text-gray-200" aria-hidden="true">|</span>
+  <nav class="flex flex-wrap items-center gap-1.5 flex-1 justify-center" aria-label="Étapes">
+    {stepLabels.map((label, i) => (
+      <Fragment>
+        {i > 0 && <svg class="w-3 h-3 text-gray-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>}
+        <button
+          type="button"
+          aria-label={`Étape ${i + 1} : ${label}`}
+          x-bind:class={`step >= ${i + 1} ? 'bg-[var(--color-accent)] text-white shadow-sm' : 'bg-white text-[var(--color-text-secondary)] border border-[var(--color-border)]'`}
+          x-bind:aria-current={`step === ${i + 1} ? 'step' : undefined`}
+          x-bind:disabled={i === 1 ? '!assembledPrompt' : (i === 2 ? 'step < 3' : 'false')}
+          x-on:click={i === 0 ? 'step = 1' : (i === 1 ? 'if(assembledPrompt) step = 2' : 'if(step >= 3) step = 3')}
+          class="etape flex items-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-full transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap text-xs font-medium"
+        >
+          <span
+            x-bind:class={`step >= ${i + 1} ? 'bg-white/25 text-white' : 'bg-gray-100 text-gray-600'`}
+            class="w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0"
+          >{i + 1}</span>
+          <span class="hidden sm:inline">{label}</span>
+        </button>
+      </Fragment>
+    ))}
+  </nav>
+  <span x-show="step > 1" x-cloak class="text-gray-200" aria-hidden="true">|</span>
+  <button x-show="step > 1" x-cloak @click="resetForm()" class="flex items-center gap-1 text-xs text-[var(--color-text-secondary)] hover:text-[var(--color-accent)] transition-colors cursor-pointer shrink-0" aria-label="Recommencer">
+    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+    <span class="hidden sm:inline">Recommencer</span>
+  </button>
+  <div x-show="step <= 1" class="w-[85px] hidden sm:block shrink-0"></div>
+</div>
+<!-- L'astérisque n'était expliqué nulle part (RGAA 11.10). Les lecteurs d'écran
+     ne le lisent pas : ils annoncent « obligatoire » sur le champ lui-même. -->
+<p x-show="step === 1" class="no-print -mt-3 mb-4 text-xs text-[var(--color-text-secondary)]">
+  Les champs marqués d'un astérisque <span class="text-[var(--color-danger)]" aria-hidden="true">*</span> sont obligatoires.
+</p>

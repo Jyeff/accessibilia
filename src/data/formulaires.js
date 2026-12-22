@@ -1,0 +1,91 @@
+/**
+ * Champs, choix et exemples des trois formulaires.
+ *
+ * Aucun champ ne demande le portrait d'un élève : on décrit un besoin ou un obstacle, jamais
+ * une personne (cadre des usages de l'IA de la DGEO, février 2026).
+ */
+
+const NIVEAUX_FLS = ['Débutant (A1-A2)', 'Intermédiaire (A2-B1)', 'Avancé (B1-B2)', 'Niveau inconnu'];
+
+export const CHOIX = {
+  oral: NIVEAUX_FLS,
+  ecrit: ['Grand débutant (A1.1-A1.2)', ...NIVEAUX_FLS],
+  supports: [
+    'Texte raccourci et annoté',
+    'Lexique illustré, images décrites en mots',
+    'Consignes dites, montrées ou enregistrées',
+    'Phrases modèles à compléter',
+    'Questions transformées (choix multiples, vrai ou faux, relier)',
+    'Outils pour décrire, expliquer, justifier',
+  ],
+  langues: [
+    'Albanais', 'Allemand', 'Anglais', 'Arabe', 'Bosniaque', 'Bulgare', 'Chinois (mandarin)', 'Croate',
+    'Dari', 'Espagnol', 'Italien', 'Kurde', 'Pachto', 'Persan (Iran)', 'Polonais', 'Portugais',
+    'Roumain', 'Russe', 'Serbe', 'Somali', 'Tamoul', 'Thaï', 'Tigrigna', 'Turc', 'Ukrainien', 'Vietnamien',
+  ],
+  options: [
+    'Étapes numérotées',
+    'Exemple résolu en amorce',
+    'Matériel à manipuler ou support visuel',
+    'Choix de la forme de la réponse',
+    'Travail à deux',
+    'Prolongement ouvert pour aller plus loin',
+  ],
+  types: ['Travail significatif (TS)', 'Travail assimilé (TA)', 'Évaluation formative'],
+  temps: ['20 minutes', '30 minutes', '45 minutes', '1 période et demie', '2 périodes'],
+  obstacles: [
+    { label: 'Lire et comprendre la consigne', items: [
+      'Déchiffrer prend presque toute l’énergie',
+      'Une consigne longue ou double n’est pas comprise',
+      'L’information utile est difficile à repérer dans la page',
+    ] },
+    { label: 'Écrire et faire les gestes', items: [
+      'Écrire à la main est lent ou peu lisible',
+      'Copier prend le temps prévu pour réfléchir',
+      'Tracer, découper ou manier la règle est difficile',
+    ] },
+    { label: 'Se concentrer, se souvenir, s’organiser', items: [
+      'L’attention baisse avant la fin',
+      'Commencer ou passer d’un exercice à l’autre est difficile',
+      'Le temps prévu ne suffit pas',
+    ] },
+    { label: 'S’exprimer et oser', items: [
+      'Dire la réponse est plus facile que l’écrire',
+      'Le français de l’école est encore en apprentissage',
+      'La situation d’évaluation inquiète au point de bloquer',
+    ] },
+  ],
+};
+
+/** Valeur de départ de chaque champ, par module : elle sert aussi à « Effacer ». */
+const COMMUN = { source: '', niveau: '', discipline: '', codes: [], attentes: '', contraintes: '' };
+export const CHAMPS = {
+  allophone: { ...COMMUN, niveau_oral: '', niveau_ecrit: '', langue: '', langueAutre: '', supports: [] },
+  differencier: { ...COMMUN, but: '', options: [] },
+  'amenager-evaluation': { ...COMMUN, type: 'Travail significatif (TS)', cible: '', obstacles: [], obstacleAutre: '', decides: '', temps: '', annonce: true },
+};
+
+export const EXEMPLES = {
+  allophone: {
+    source: "Séance de sciences sur le cycle de l'eau. Les élèves observent un schéma (mer, nuages, montagne, rivière), lisent un texte de dix lignes, légendent le schéma avec les mots évaporation, condensation, précipitations et ruissellement, puis expliquent en trois phrases le trajet d'une goutte d'eau.",
+    niveau: '6P', discipline: 'Sciences de la nature', codes: ['MSN 26'],
+    attentes: "Nommer les étapes du cycle de l'eau et les remettre dans l'ordre.",
+    niveau_oral: 'Débutant (A1-A2)', niveau_ecrit: 'Débutant (A1-A2)', langue: 'Portugais',
+    supports: ['Lexique illustré, images décrites en mots', 'Phrases modèles à compléter'],
+  },
+  differencier: {
+    source: "Lis le texte documentaire sur la marmotte. Réponds aux quatre questions par des phrases complètes et justifie chaque réponse avec un passage du texte.",
+    niveau: '5P', discipline: 'Français', codes: ['L1 21'],
+    attentes: "Trouver une information écrite dans le texte et montrer où elle se trouve.",
+    but: "Repérer des informations explicites dans un texte documentaire.",
+    options: ['Étapes numérotées', 'Prolongement ouvert pour aller plus loin'],
+  },
+  'amenager-evaluation': {
+    source: "TS de mathématiques : problèmes additifs et multiplicatifs (12 points)\n\nExercice 1 (4 points). Lis l'énoncé, recopie la question, puis résous.\nUne classe de 21 élèves part en course d'école. Le billet de train coûte 8 francs par élève et l'entrée du musée 5 francs par élève. Combien la classe paie-t-elle en tout ?\n\nExercice 2 (4 points). Un carton contient 6 boîtes de 12 craies. On utilise 17 craies. Combien en reste-t-il ?\n\nExercice 3 (4 points). Dessine un schéma soigné, puis réponds par une phrase.\nLéa a 45 francs. Elle achète 3 livres à 9 francs. Combien lui reste-t-il ?",
+    niveau: '6P', discipline: 'Mathématiques', codes: ['MSN 23'],
+    attentes: "Choisir les bonnes opérations dans un problème à deux étapes et vérifier la vraisemblance du résultat.",
+    type: 'Travail significatif (TS)', cible: "Résoudre un problème à deux étapes en choisissant les bonnes opérations.",
+    obstacles: ['Déchiffrer prend presque toute l’énergie', 'Copier prend le temps prévu pour réfléchir'],
+    decides: 'Consignes lues à voix haute pour toute la classe', temps: '45 minutes', annonce: true,
+  },
+};
