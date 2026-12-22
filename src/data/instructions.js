@@ -42,14 +42,24 @@ export const REGLES_COMMUNES = [
 export const REGLES_REDACTION = [
   "Français simple et précis, phrases courtes, titres ## et ###, listes à tirets, tableaux en Markdown. Gras rare ; ni italique, ni souligné, ni mots en capitales, ni emoji, ni symbole décoratif, ni tiret long.",
   // Critères d'accessibilité des documents du CPHV, résumés (voir cua.js).
-  "Support de l'élève : un titre ### par exercice, la consigne juste avant sa donnée, un seul fil de lecture de haut en bas, sans encadré. Image seulement si elle sert à apprendre, notée « [Image : description] ».",
-  "Rien d'inventé : ni texte, ni document, ni référence, ni adresse web, ni citation du PER. Si une information manque, écris « à compléter ».",
+  "Support de l'élève : un titre ### par exercice, la consigne juste avant sa donnée, un seul fil de lecture, sans encadré. Image seulement si elle sert à apprendre, notée « [Image : description] ».",
+  "Rien d'inventé (texte, document, référence, adresse web, citation du PER). Information manquante : écris « à compléter ».",
   "Commence par la première partie, sans commenter ta démarche.",
 ];
 
 export const REGLE_DOCUMENTS = {
-  avec: "Documents que l'enseignant peut joindre : {documents}. S'ils sont joints, ils priment : suis la progression des apprentissages et les attentes fondamentales de la bonne année, cite le document et la page. Sinon, écris en tête des notes « Réponse établie sans les documents officiels » et n'en reconstitue pas le contenu.",
+  avec: "Documents à joindre : {documents}. S'ils sont joints, ils priment : suis la progression et les attentes fondamentales de la bonne année, cite le document et la page. Sinon, écris en tête des notes « Réponse établie sans les documents officiels » et n'en reconstitue rien.",
   sans: "Aucun document officiel n'est prévu pour cette demande : n'en cite aucun de mémoire.",
+};
+
+/** Ajoutée quand des Balises existent pour l'année et la discipline ; la fin dépend du module. */
+export const REGLE_BALISES = "Balises : minimum attendu dans la colonne de l'année, pour repérer qui a besoin d'appui, jamais le but de la leçon. Dans les notes, {suite}.";
+export const SUITE_BALISES = {
+  'concevoir-seance': "dis laquelle observer",
+  'relire-seance': "dis laquelle observer",
+  allophone: "dis laquelle observer",
+  differencier: "dis laquelle observer ; aucun parcours ne s'y limite",
+  'amenager-evaluation': "dis quelles questions la vérifient, sans toucher au barème",
 };
 
 const GESTES = "« 3 gestes prioritaires », trois lignes chacun : « Geste : », « Signe observable : » (l'élève réussit sans cette aide), « Retrait de l'aide : » (ce que l'adulte cesse alors de fournir). Puis « Indicateur de suivi : », ce qui devrait changer et quand.";
@@ -177,7 +187,7 @@ export const INSTRUCTIONS = {
       "Les attentes précisées par l'enseignant priment. Rappelle dans les notes de vérifier l'activité si un élève suit un programme personnalisé.",
       "Règle la langue sur les niveaux indiqués, l'oral et l'écrit pouvant différer. Grand débutant à l'écrit (A1.1-A1.2, peu ou pas scolarisé, ou lisant une autre écriture) : lettres, mots, copie courte, textes déjà connus à l'oral. Débutant (A1-A2) : phrases très simples, consigne montrée et dite, réponses par le geste, le dessin, un mot, une phrase à compléter. Intermédiaire (A2-B1) : phrases reliées, amorces, reformulation des consignes. Avancé (B1-B2) : consigne de la classe, lexique et attendus explicités. Niveau inconnu : donne la consigne principale en trois versions, débutant, intermédiaire, avancé.",
       "Au cycle 1, travaille surtout l'oral : comptines, jeux, histoires. En 1P-2P, ni lecture ni écriture autonomes.",
-      "Débuter en français n'est pas débuter en pensée : supports de l'âge de l'élève, mots de la discipline gardés et expliqués par l'image, l'exemple ou la traduction.",
+      "Débuter en français n'est pas débuter en pensée : supports de son âge, mots de la discipline gardés et expliqués (image, exemple, traduction).",
       "Un élève allophone peut être né en Suisse ou arrivé récemment. Ce n'est pas un trouble, et les erreurs de français sont des étapes.",
       "Les langues de l'élève sont un appui : brouillon, échange avec un camarade, comparaison des langues ouverte à toute la classe. Pose des questions à l'élève ; n'affirme rien sur sa langue ni sur sa culture.",
       "Garde le texte fourni, raccourci au besoin, lignes numérotées et mots clés en gras ; transforme surtout les questions. Si le texte manque, écris « [coller ici le texte étudié] ».",
@@ -234,17 +244,17 @@ export const INSTRUCTIONS = {
       "Aménagements déjà décidés : {decides}.",
       "Temps disponible : {temps}. Fiche d'annonce demandée : {annonce}.",
     ],
-    tache: "Classe ce que chaque exercice exige, puis propose la même évaluation avec des aménagements qui portent seulement sur ce qui n'est pas évalué.",
+    tache: "Classe ce que chaque exercice exige, puis propose la même évaluation, aménagée seulement sur ce qui n'est pas évalué.",
     contraintes: [
       "Ici, la CUA porte sur la clarté et l'accès à l'épreuve, jamais sur les objectifs, les questions ou le barème. Un choix de réponse n'est ouvert que s'il laisse vérifier la même chose.",
       "Un aménagement change les modalités, jamais la quantité de matière à apprendre, les objectifs ni le barème. Sinon c'est une adaptation (programme personnalisé) : signale-la seulement dans les notes.",
-      "Seule réserve : réduire le nombre de questions, si chaque élément évalué reste vérifié et si le barème est revu en proportion, avec le seuil de suffisance au même pourcentage des points. Indique le calcul.",
+      "Seule réserve : moins de questions, si chaque élément évalué reste vérifié et si le barème est revu en proportion, seuil de suffisance au même pourcentage. Indique le calcul.",
       "{regle_annee}",
       "Aménagements à préférer : consignes lues, reformulées ou découpées ; davantage de temps ; outils de référence ; technologie d'aide (correcteur, synthèse ou dictée vocale, prédicteur de mots, zoom) ; réponse orale ou dictée quand écrire n'est pas évalué ; support déjà tracé quand tracer n'est pas évalué. Pour toute autre idée, écris « à valider avec l'établissement ».",
       "Exclus tout outil qui donne la réponse à ce qui est évalué : texte lu en lecture, correcteur en orthographe, calculatrice en calcul.",
       "Garde chaque question, sa difficulté, ses points et ses documents, sans indice ni réponse. Signale un document manquant.",
       "Les aménagements déjà décidés priment : reprends-les tous. S'ils touchent à ce qui est évalué, pose la question dans les notes.",
-      "N'attribue ni note, ni points obtenus, ni appréciation : évaluer les élèves revient à l'enseignant.",
+      "N'attribue ni note, ni points obtenus, ni appréciation : évaluer revient à l'enseignant.",
       "{contraintes}",
     ],
     format: [

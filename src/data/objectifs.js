@@ -33,7 +33,7 @@ export const DISCIPLINES = [
     nom: "Sciences de la nature", cycle: 1, cahier: 'msn-shs-1',
     objectifs: [
       { code: 'MSN 16', titre: "Explorer des phénomènes naturels et des technologies", pages: [26, 31] },
-      { code: 'MSN 17', titre: "Corps humain Utiliser les fêtes religieuses, les anniversaires et les événements de la vie de la classe comme marqueurs temporels", pages: [65, 66] },
+      { code: 'MSN 17', titre: "Construire son schéma corporel pour tenir compte de ses besoins", pages: [32, 35] },
       { code: 'MSN 18', titre: "Explorer l'unité et la diversité du vivant", pages: [36, 39] },
       { code: 'MSN 15', titre: "Représenter des phénomènes naturels, techniques ou des situations mathématiques", pages: [24, 25] },
     ],
@@ -174,7 +174,7 @@ export const DISCIPLINES = [
   {
     nom: "Géographie", cycle: 2, cahier: 'msn-shs-2',
     objectifs: [
-      { code: 'SHS 21', titre: "Relation Homme-espace La pression et la résistance de l'air pourront être abordées par l'expérimentation d'objets gonflés, de mobiles propulsés par l'air,", pages: [39, 40] },
+      { code: 'SHS 21', titre: "Identifier les relations existant entre les activités humaines et l'organisation de l'espace", pages: [76, 87] },
       { code: 'SHS 23', titre: "S'approprier, en situation, des outils pertinents pour traiter des problématiques de Sciences humaines et sociales", pages: [72, 73] },
     ],
   },
@@ -253,7 +253,7 @@ export const DISCIPLINES = [
     objectifs: [
       { code: 'FG 22', titre: "Agir par rapport à ses besoins fondamentaux en mobilisant les ressources utiles", pages: [36, 37] },
       { code: 'FG 23', titre: "Planifier, réaliser et évaluer un projet personnel dans le cadre scolaire", pages: [40, 41] },
-      { code: 'FG 24', titre: "Assumer sa part de responsabilité dans la réalisation de projets collectifs", pages: [44, 47] },
+      { code: 'FG 24', titre: "Assumer sa part de responsabilité dans la réalisation de projets collectifs", pages: [44, 45] },
       { code: 'FG 25', titre: "Reconnaître l'altérité et développer le respect mutuel dans la communauté scolaire", pages: [46, 47] },
       { code: 'FG 26-27', titre: "Analyser des formes d'interdépendance entre le milieu et l'activité humaine", pages: [50, 51] },
       { code: 'FG 28', titre: "Développer la connaissance de soi et apprendre au contact des autres", pages: [40, 41] },

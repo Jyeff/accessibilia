@@ -2,7 +2,7 @@
  * Assemble les instructions à copier dans une IA. Fonctions pures : la page les affiche,
  * les tests les relisent.
  */
-import { INSTRUCTIONS, SOCLE_CUA, cuaSelonCycle, CADRES, regleEvaluation, REGLES_COMMUNES, REGLES_REDACTION, REGLE_DOCUMENTS } from '../data/instructions.js';
+import { INSTRUCTIONS, SOCLE_CUA, cuaSelonCycle, CADRES, regleEvaluation, REGLES_COMMUNES, REGLES_REDACTION, REGLE_DOCUMENTS, REGLE_BALISES, SUITE_BALISES } from '../data/instructions.js';
 import { objectifsPour } from '../data/per.js';
 import { documentsAJoindre } from '../data/documents.js';
 
@@ -24,6 +24,9 @@ export function texteObjectifs(niveau, discipline, codes) {
     .join(' ; ');
 }
 
+/** Sans l'éditeur ni la date, et avec les sigles du PER : l'écran donne le titre complet. */
+const titreCourt = (t) => t.replace(/ \([^)]*\)$/, '').replace('Mathématiques et Sciences de la nature - Sciences humaines et sociales', 'MSN - SHS');
+
 const puces = (lignes) => lignes.map((l) => '- ' + l).join('\n');
 
 /**
@@ -41,12 +44,13 @@ export function assembler(module, saisie) {
     ...(module === 'allophone' ? CADRES[saisie.cadre] || CADRES['Classe ordinaire'] : {}),
     regle_annee: regleEvaluation(saisie.niveau),
     objectifs: texteObjectifs(saisie.niveau, saisie.discipline, saisie.codes),
-    documents: docs.map((d) => `${d.titre}, ${d.pages}`).join(' ; '),
+    documents: docs.map((d) => `${titreCourt(d.titre)}, ${d.pages}`).join(' ; '),
   };
   const contraintes = m.contraintes
     .filter((c) => c !== '{contraintes}' || String(saisie.contraintes || '').trim())
     .map((c) => remplir(c, valeurs));
   const regleDocs = remplir(docs.length ? REGLE_DOCUMENTS.avec : REGLE_DOCUMENTS.sans, valeurs);
+  const balises = docs.some((d) => d.balises) ? [remplir(REGLE_BALISES, { suite: SUITE_BALISES[module] || 'dis laquelle observer' })] : [];
   return [
     '# Rôle',
     'Tu es ' + remplir(m.role, valeurs) + '.',
@@ -59,6 +63,7 @@ export function assembler(module, saisie) {
     '',
     '# Documents officiels',
     regleDocs,
+    ...balises,
     '',
     '# Situation',
     puces(m.contexte.map((c) => remplir(c, valeurs).replace(/([.?!])\.(?=\s|$)/g, '$1'))),

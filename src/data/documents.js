@@ -30,6 +30,43 @@ export const CAHIERS = {
   fls: 'Référentiel français langue seconde (DGEO, 2024 ou 2025)',
 };
 
+/**
+ * Balises du PER (DGEO, octobre 2020) : le minimum attendu, année par année. Deux années par
+ * fichier. Seules les pages sont notées ici : les fichiers ne disent rien de leur réutilisation,
+ * leur texte n'est donc pas repris. Aucun lien public trouvé au 22.12.2026.
+ */
+export const BALISES = {
+  'Français': { '3-4': { 'L1 11-12': 4, 'L1 13-14': 5 }, '5-6': { 'L1 21': 4, 'L1 22': 4, 'L1 23': 5, 'L1 24': 5 }, '7-8': { 'L1 21': 4, 'L1 22': 4, 'L1 23': 5, 'L1 24': 5 } },
+  'Mathématiques': {
+    '3-4': { 'MSN 11': 4, 'MSN 12': 4, 'MSN 13': 4, 'MSN 14': 4 },
+    '5-6': { 'MSN 21': 4, 'MSN 22': 4, 'MSN 23': 4, 'MSN 24': 4 },
+    '7-8': { 'MSN 21': 4, 'MSN 22': 4, 'MSN 23': 5, 'MSN 24': 5 },
+  },
+  'Sciences de la nature': { '3-4': { 'MSN 16': 4, 'MSN 17': 4, 'MSN 18': 4 }, '5-6': { 'MSN 26': 4, 'MSN 27': 4, 'MSN 28': 4 }, '7-8': { 'MSN 26': 4, 'MSN 27': 4, 'MSN 28': 4 } },
+  'Allemand': { '5-6': { 'L2 21': 4, 'L2 22': 4, 'L2 23': 4, 'L2 24': 4 }, '7-8': { 'L2 21': 4, 'L2 22': 4, 'L2 23': 4, 'L2 24': 4 } },
+};
+
+/** Fichiers de Balises utiles : celui de l'année, ou tous ceux du cycle en classe multi-âges. */
+function balisesPour(module, niveau, discipline, codes) {
+  const annee = parseInt(niveau, 10);
+  const cycle = cycleDuNiveau(niveau);
+  return Object.entries(BALISES[discipline] || {}).flatMap(([annees, pagesParCode]) => {
+    const [a, b] = annees.split('-').map(Number);
+    if (Number.isNaN(annee) ? cycle !== (a < 5 ? 1 : 2) : annee < a || annee > b) return [];
+    const pages = Object.entries(pagesParCode).filter(([c]) => !codes.length || codes.includes(c)).map(([, p]) => [p, p]);
+    if (!pages.length) return [];
+    return [{
+      titre: `Balises du PER, ${discipline.toLowerCase()} ${a}P-${b}P (DGEO, octobre 2020)`,
+      pages: formatPages(pages),
+      pourquoi: 'Le minimum attendu cette année-là, pour repérer qui a besoin de plus d’appui. Un plancher, pas le but de la leçon.',
+      priorite: module === 'differencier' || module === 'amenager-evaluation',
+      balises: true,
+      url: '',
+      ou: 'de la DGEO, sans lien public trouvé',
+    }];
+  });
+}
+
 /** « pages 24 à 33 » : pages voisines réunies, dans l'ordre. */
 export function formatPages(plages) {
   const triees = plages.map((p) => [...p]).sort((a, b) => a[0] - b[0]);
@@ -39,7 +76,7 @@ export function formatPages(plages) {
     if (d && p[0] <= d[1] + 1) d[1] = Math.max(d[1], p[1]);
     else unies.push(p);
   }
-  return 'pages ' + unies.map(([a, b]) => (a === b ? `${a}` : `${a} à ${b}`)).join(', ');
+  return (unies.length === 1 && unies[0][0] === unies[0][1] ? 'page ' : 'pages ') + unies.map(([a, b]) => (a === b ? `${a}` : `${a} à ${b}`)).join(', ');
 }
 
 const lien = (cle) => (cle === 'fls'
@@ -65,6 +102,7 @@ export function documentsAJoindre({ module, niveau, discipline, codes = [] }) {
       priorite: true,
       ...lien(d.cahier),
     });
+    out.push(...balisesPour(module, niveau, discipline, codes));
   }
   if (module === 'allophone' && discipline !== FLS) {
     const f = trouverDiscipline(niveau, FLS);

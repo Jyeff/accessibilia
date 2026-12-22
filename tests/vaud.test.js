@@ -4,7 +4,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { DISCIPLINES } from '../src/data/objectifs.js';
 import { NIVEAUX, disciplinesDuNiveau, objectifsPour, cycleDuNiveau } from '../src/data/per.js';
-import { documentsAJoindre, formatPages, CAHIERS } from '../src/data/documents.js';
+import { documentsAJoindre, formatPages, CAHIERS, BALISES } from '../src/data/documents.js';
 import { assembler } from '../src/scripts/assembleur.js';
 import { saisieFinale, relireSaisie } from '../src/scripts/module-vaud.js';
 import { constats, partie } from '../src/scripts/constats.js';
@@ -51,6 +51,31 @@ describe('documents à joindre', () => {
       const c = cycleDuNiveau(n);
       assert.match(docs[0].titre, new RegExp(`cycle ${c}|cycles 1 à 3|Référentiel`));
     }
+  });
+  it('indique les Balises de l’année et de la discipline, avec la bonne page', () => {
+    const b = (niveau, discipline, codes = [], module = 'differencier') => documentsAJoindre({ module, niveau, discipline, codes })
+      .filter((x) => x.balises).map((x) => `${x.titre.match(/\dP-\dP/)[0]} ${x.pages}`);
+    assert.deepEqual(b('7P', 'Mathématiques', ['MSN 23']), ['7P-8P page 5']);
+    assert.deepEqual(b('8P', 'Mathématiques'), ['7P-8P pages 4 à 5']);
+    assert.deepEqual(b('3P', 'Français', ['L1 13-14']), ['3P-4P page 5']);
+    assert.deepEqual(b('5P', 'Allemand'), ['5P-6P page 4']);
+    assert.deepEqual(b('Classe multi-âges du cycle 2', 'Sciences de la nature').length, 2);
+    // Pas de Balises pour ces années, ces disciplines ou ces objectifs : rien n'est annoncé.
+    for (const r of [b('2P', 'Mathématiques'), b('7P', 'Anglais'), b('6P', 'Histoire'), b('4P', 'Mathématiques', ['MSN 15'])]) assert.deepEqual(r, []);
+    for (const [d, parAnnees] of Object.entries(BALISES)) for (const [a, codes] of Object.entries(parAnnees)) {
+      const connus = objectifsPour(a[0] + 'P', d).map((o) => o.code);
+      for (const c of Object.keys(codes)) assert.ok(connus.includes(c), `${d} ${a} ${c}`);
+    }
+  });
+  it('les modules présentent les Balises comme un minimum, seulement quand il y en a', () => {
+    for (const m of slugs) {
+      const t = (niveau, discipline) => assembler(m, saisieFinale(m, { ...CHAMPS[m], niveau, discipline }));
+      assert.match(t('5P', 'Mathématiques'), /Balises : minimum attendu[^\n]*jamais le but/, m);
+      assert.doesNotMatch(t('5P', 'Histoire'), /Balises/, m);
+    }
+  });
+  it('ne mélange pas le titre d’un objectif avec le texte voisin du PER', () => {
+    for (const d of DISCIPLINES) for (const o of d.objectifs) assert.doesNotMatch(o.titre, /^(Corps humain|Relation Homme)|,$/, o.code);
   });
   it('ajoute le référentiel de langue seconde, une seule fois', () => {
     const t = (d) => documentsAJoindre({ module: 'allophone', niveau: '3P', discipline: d }).filter((x) => /seconde/.test(x.titre)).length;
