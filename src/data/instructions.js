@@ -58,7 +58,7 @@ export const REGLES_REDACTION = [
 
 /** Seuls les documents que la page propose de joindre sont cités : le prompt et l'écran concordent. */
 export const REGLE_DOCUMENTS = {
-  avec: "Si des documents sont joints à ce message, ils priment : {documents}. Suis les attentes de l'année et cite la page. Si rien n'est joint, écris en tête des notes « Réponse établie sans les documents officiels ».",
+  avec: "Si des documents sont joints à ce message, ils priment : {documents}. Suis les attentes de l'année et cite la page. Si rien n'est joint, écris {debut_notes} « Réponse établie sans les documents officiels ».",
   sans: "Aucun document officiel n'est prévu pour cette demande : n'en cite aucun de mémoire.",
 };
 
@@ -151,14 +151,53 @@ export const planAnnonce = (annonce) => (annonce === 'oui'
   ? "Date « à compléter », type, objectifs, critères, façon de se préparer, matériel et aides permises, les mêmes que dans les notes, sans dévoiler les questions."
   : "Écris seulement « Non demandée. »");
 
+/**
+ * Durée choisie, traduite en consignes chiffrées : une IA légère ne fait pas le calcul seule.
+ * Phases de 10 minutes au moins : règle fixée avec des enseignants (voir concevoir-seance).
+ */
+export function rythme(duree) {
+  const d = String(duree || '').trim();
+  const periodes = d.match(/^(\d+)\s*périodes?/i);
+  if (periodes) {
+    const n = Number(periodes[1]);
+    return n === 1
+      ? { duree: d.replace(/^1 période \(45 minutes\)$/, '1 période de 45 minutes'), phases: 'Trois ou quatre phases en tout', tableau: 'Un seul tableau', total: '45 minutes' }
+      : { duree: /périodes$/i.test(d) ? `${d} de 45 minutes` : `${d} (une période : 45 minutes)`, phases: 'Trois ou quatre phases par période', tableau: 'Un tableau par période', total: '45 minutes par période' };
+  }
+  if (/^20 à 30 minutes$/.test(d)) {
+    return { duree: d, phases: 'Deux ou trois phases en tout (découvrir, travailler, prouver)', tableau: 'Un seul tableau', total: 'entre 20 et 30 minutes' };
+  }
+  if (/moments/i.test(d)) {
+    return { duree: `${d}, de 45 minutes au plus`, phases: 'Deux à quatre phases par moment', tableau: 'Un tableau par moment', total: 'la durée du moment' };
+  }
+  return { duree: d, phases: 'Trois ou quatre phases par période de 45 minutes, moins si le temps est plus court', tableau: 'Un tableau par période ou par moment', total: 'la durée prévue' };
+}
+
 const CUA_USAGE = "Cite une directive par son numéro et son nom, seulement là où elle est vraiment mise en œuvre. Pour tout outil numérique, prévois aussi une solution sans écran.";
 const EVALUE = "ce qui est évalué, et ce que la tâche exige en plus sans être évalué";
 
 export const INSTRUCTIONS = {
+  // Mis au point par essais comparés sur plusieurs IA, dont une légère et Euria : consignes
+  // simples, durées tenables, supports qui contiennent les réponses. `redige` : lignes déjà mises
+  // en forme, que l'assembleur n'habille pas de puces.
   'concevoir-seance': {
+    redige: true,
     role: "enseignant·e de l'{ecole}, à l'aise avec la conception universelle de l'apprentissage (CUA) et le socle universel du Concept 360° (DGEO, 2019)",
+    socle: [
+      "Applique la CUA (directives du CAST 3.0) à toute la réponse : 1. repère ce qui fait obstacle dans le support ou la tâche ; 2. prévois ce qui sert à toute la classe, montré et essayé ensemble ; 3. n'ajoute une aide particulière que pour l'obstacle qui reste.",
+      ...SOCLE_CUA.slice(1),
+    ],
+    regles: [
+      "École vaudoise (Suisse) : Plan d'études romand (PER), usages romands (septante, huitante, nonante ; francs). Rien d'un autre pays.",
+      "N'allège que ce que la tâche exige en plus de l'objectif : lire, écrire, copier, tracer.",
+      "Peu d'aides, tenables par un adulte seul. Deux ou trois choix au plus, au service de l'objectif. Jamais deux efforts à la fois (écouter et copier).",
+      "N'écris que des faits sûrs, refais chaque calcul, marque « à vérifier » ce qui est douteux. Aucune référence ni citation de mémoire.",
+      "Ne pose pas de question : choisis au plus simple et signale-le dans les notes.",
+      "Français simple, phrases courtes, titres ## et ###, tableaux en Markdown. Sans emoji.",
+    ],
+    debutNotes: 'au début de la partie 3',
     contexte: [
-      "Année : {niveau}. Discipline : {discipline}. Durée : {duree}.",
+      "Année : {annee}. Discipline : {discipline}. Durée : {duree}.",
       "Sujet : {sujet}.",
       "Objectif du PER : {objectifs}.",
       "Attentes précisées par l'enseignant : {attentes}.",
@@ -166,30 +205,61 @@ export const INSTRUCTIONS = {
       "Démarche souhaitée : {demarche}.",
       "Aides pour toute la classe : {universels}.",
     ],
-    tache: "Conçois une séance accessible à toute la classe dès le départ, selon la CUA.",
+    tache: "Conçois une séance accessible à toute la classe. Garde les idées, la démarche et les aides de l'enseignant·e. Document cité mais non reçu : écris une version utilisable, notée « à remplacer par votre document ».",
     contraintes: [
-      CUA_USAGE,
-      "Cherche d'abord ce qui, dans une séance habituelle sur ce sujet, empêcherait des élèves d'atteindre l'objectif. Conçois ensuite la séance pour lever ces obstacles pour tous.",
-      "Prévois un début où les élèves apprennent le but et son utilité, un essai sans conséquence, où l'erreur sert à apprendre, et un moment final où chacun dit, montre ou écrit ce qu'il a appris.",
-      "Écris l'objectif sans y mettre le moyen : « expliquer », et non « expliquer par écrit », sauf si écrire est visé.",
-      "Montre la notion de deux façons au moins (objet, geste, image, mots), avec les mêmes mots du début à la fin.",
-      "Écris réellement les supports, prêts à imprimer, à découper ou à dire : modèle, étiquettes, énoncés, phrases à compléter, texte à lire ou à enregistrer avec les pauses où l'élève répond.",
-      "Respecte la durée, passages d'une activité à l'autre compris.",
-      pour(1, 2, "Phases courtes, jeu, manipulation et langage oral ; ni lecture ni écriture autonomes."),
-      "{contraintes}",
+      "",
+      "Étapes, dans cet ordre (une phase peut en réunir deux) :",
+      "1. Découvrir : le but, son utilité, la question ou la situation de départ, puis un modèle. L'adulte fait la tâche devant tous, sur un exemple à part.",
+      "2. Essayer ensemble, sans conséquence, sur un petit exemple : l'erreur sert à apprendre.",
+      "3. Travailler, seul ou en groupe, avec un point en cours de route. En groupe, chacun a une tâche liée à l'objectif.",
+      "4. Mettre en commun. Quand un groupe présente, les autres cherchent une information. Puis la classe revient à la question de départ.",
+      "5. Prouver : chaque élève, seul, dit, montre ou fait tout ce que demande l'objectif, sans reprendre le modèle ni l'essai.",
+      "",
+      "Durées tenables en classe :",
+      "- {phases}, de 10 minutes au moins. Seuls un lancement ou une mise en commun peuvent durer 5 minutes.",
+      "- Chaque phase compte le temps de s'installer, distribuer, expliquer et ranger.",
+      "",
+      "Et aussi :",
+      "- Montre la notion de deux façons au moins (objet, geste, image, mots), avec les mêmes mots partout.",
+      "- Pour aller plus loin : une question plus profonde, même objectif, ouverte à tous.",
+      "- Outil numérique : prévois aussi une solution sans écran.",
+      pour(1, 2, "- En 1P-2P : jeu, manipulation et langage oral, ni lecture ni écriture autonomes. La preuve peut s'observer pendant le jeu."),
+      "- {contraintes}",
     ],
     format: [
+      "Garde ces titres. Ne raccourcis jamais la partie 2.",
       "## 1. La séance",
-      "L'objectif en une phrase, puis une ligne : " + EVALUE + ". « Obstacles prévus » : tableau de trois à cinq lignes, Obstacle possible, Réponse prévue pour tous, Directive. Reprends mot pour mot chaque besoin indiqué. Niveau de précision attendu, sur un autre sujet : « La consigne tient en quatre actions dites d'un coup | Trois images numérotées au tableau, retournées au fur et à mesure | 6, stratégie ». « Déroulement » : tableau Phase et durée, Ce que fait l'adulte, Ce que font les élèves, Choix offerts. « Matériel et disposition » : trois lignes au plus.",
+      "L'objectif en une phrase, tiré des attentes ou, à défaut, du PER, sans imposer d'écrire si ce n'est pas visé. Puis deux lignes : ce que la tâche exige en plus sans être évalué ; les questions exactes de la preuve.",
+      "### Obstacles prévus",
+      "Tableau de trois à cinq lignes : Obstacle possible, Réponse prévue pour tous, Directive (numéro et nom). Reprends mot pour mot chaque besoin indiqué. Exemple : « Quatre actions dites d'un coup | Quatre images numérotées | 6, stratégie ».",
+      "### Déroulement",
+      "{tableau}, une seule ligne par phase, sans minuter l'intérieur : Phase et minutes, Ce que fait l'adulte et dit, Ce que font les élèves, Choix offerts. Dessous, écris l'addition : elle fait {total}.",
+      "### Matériel",
+      "Trois lignes au plus.",
       "## 2. À remettre aux élèves",
-      "Le but en « je », les étapes, deux ou trois critères de réussite, puis les supports complets. Aucun mot qui désigne un niveau ou une difficulté.",
-      pour(1, 3, "Écris surtout ce que l'adulte dit, montre et affiche."),
+      "Le but en « je », les étapes, deux ou trois critères de réussite. Puis chaque support utilisé, sous son titre ###, écrit en entier avec sa consigne : modèle, textes, exercices, étiquettes, fiches, feuille de la preuve.",
+      pour(1, 3, "- Écris surtout ce que l'adulte dit, montre et affiche."),
+      pour(5, 8, "- Étapes et choix à cocher : écris les cases (« - [ ] »)."),
+      "- Chaque texte d'élève contient au moins une phrase pour chaque question de la preuve. Exemple : si la preuve demande où vit un animal et ce qu'il mange, chaque texte dit les deux.",
+      "- Étiquettes à trier : mélangées, une seule place juste pour chacune, sans mot qui trahit la réponse.",
+      "- Textes à écouter : marque [pause] dans chacun, sans les réécrire ailleurs.",
+      "- Image utile seulement, notée « [Image : description] ».",
       "## 3. Notes pour l'enseignant·e",
-      "Quinze lignes au plus : ce qu'il faut observer pour savoir si l'objectif est atteint, et comment voir ou entendre chaque élève dans le temps prévu. " + AIDES + " Une question à poser aux élèves sur ce qui les a gênés ou aidés.",
+      "### Réponses attendues",
+      "Pour chaque support, essai et tri compris.",
+      "### Observer",
+      "Ce qui montre que l'objectif est atteint. Comment recueillir vingt preuves dans le temps prévu (en écouter une prend une minute). Une erreur probable et la question qui aide.",
+      "### Deux aides principales",
+      "Pour chacune, trois lignes : « Geste : » ce que fait l'adulte ; « Signe observable : » ce que l'élève réussit sans cette aide ; « Retrait de l'aide : » ce que l'adulte cesse alors de faire.",
+      "### Question aux élèves",
+      "Ce qui les a gênés ou aidés.",
     ],
     verifier: [
-      "Chaque besoin indiqué a une réponse visible dans le déroulement, pas seulement dans le tableau.",
-      "Le total des phases correspond à la durée prévue.",
+      "1. Les minutes sont justes, sans phase trop courte.",
+      "2. Les exemples du modèle et de l'essai ne servent plus ensuite.",
+      "3. Idées, besoins et aides se voient dans le déroulement.",
+      "4. Les élèves ont reçu ou fait de quoi répondre à chaque question de la preuve. Sinon, complète.",
+      "5. Chacun a le temps de donner sa preuve, et rien ne désigne un élève.",
     ],
     source: 'Idées et documents de départ',
   },

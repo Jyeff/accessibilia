@@ -265,10 +265,24 @@ describe('saisie gardée dans le navigateur', () => {
       assert.doesNotMatch(role(''), /élèves de|non précisé/, m);
     }
   });
+  it('concevoir : les phases et le total suivent la durée choisie, sous 8000 caractères', () => {
+    const m = 'concevoir-seance';
+    const t = (duree, plus = {}) => assembler(m, saisieFinale(m, { ...CHAMPS[m], ...EXEMPLES[m]['7P-8P'], ...plus, duree }));
+    assert.match(t('20 à 30 minutes'), /Deux ou trois phases en tout[\s\S]*Un seul tableau[\s\S]*entre 20 et 30 minutes/);
+    assert.match(t('1 période (45 minutes)'), /Durée : 1 période de 45 minutes\.[\s\S]*Un seul tableau[\s\S]*elle fait 45 minutes\./);
+    assert.match(t('2 périodes'), /Durée : 2 périodes de 45 minutes\.[\s\S]*Un tableau par période[\s\S]*45 minutes par période/);
+    assert.match(t('Plusieurs moments dans la semaine'), /Un tableau par moment/);
+    for (const duree of CHOIX.durees) for (const niveau of ['1P', '3P', '8P', 'Classe multi-âges du cycle 1', 'Classe multi-âges du cycle 2']) {
+      const x = t(duree, { niveau });
+      assert.match(x, /10 minutes au moins/);
+      assert.doesNotMatch(x, /\{\w+\}|undefined/);
+      assert.ok(x.length < 8000, `${niveau}, ${duree} : ${x.length}`);
+    }
+  });
   it('reprend la durée précisée à la main', () => {
     const m = 'concevoir-seance';
     const t = assembler(m, saisieFinale(m, { ...CHAMPS[m], ...EX[m], duree: '__autre__', dureeAutre: ' 3 périodes ' }));
-    assert.match(t, /Durée : 3 périodes\./);
+    assert.match(t, /Durée : 3 périodes de 45 minutes\./);
     assert.doesNotMatch(t, /__autre__/);
   });
   it('reconnaît un exemple rechargé, pas une saisie modifiée', () => {
