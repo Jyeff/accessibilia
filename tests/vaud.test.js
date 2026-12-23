@@ -110,6 +110,15 @@ describe('documents à joindre', () => {
   it('ne mélange pas le titre d’un objectif avec le texte voisin du PER', () => {
     for (const d of DISCIPLINES) for (const o of d.objectifs) assert.doesNotMatch(o.titre, /^(Corps humain|Relation Homme)|,$/, o.code);
   });
+  it('propose de joindre un à trois documents, selon le module', () => {
+    const n = (module, niveau, discipline) => documentsAJoindre({ module, niveau, discipline }).filter((x) => x.nom).map((x) => x.nom);
+    assert.deepEqual(n('concevoir-seance', '5P', 'Français'), ['Cahier « Langues », cycle 2']);
+    assert.deepEqual(n('differencier', '5P', 'Français'), ['Cahier « Langues », cycle 2', 'Balises du PER, français 5P-6P']);
+    assert.equal(n('amenager-evaluation', '6P', 'Histoire').length, 1);
+    assert.equal(n('differencier', 'Classe multi-âges du cycle 2', 'Français').length, 3);
+    assert.deepEqual(n('allophone', '6P', 'Français'), ['Cahier « Langues », cycle 2', 'Référentiel français langue seconde']);
+    assert.deepEqual(n('allophone', '1P', 'Français langue seconde'), ['Référentiel français langue seconde']);
+  });
   it('ajoute le référentiel de langue seconde, une seule fois', () => {
     const t = (d) => documentsAJoindre({ module: 'allophone', niveau: '3P', discipline: d }).filter((x) => /seconde/.test(x.titre)).length;
     assert.equal(t('Mathématiques'), 1);

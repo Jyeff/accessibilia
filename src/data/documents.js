@@ -57,6 +57,8 @@ function balisesPour(module, niveau, discipline, codes) {
     if (!pages.length) return [];
     return [{
       titre: `Balises du PER, ${discipline.toLowerCase()} ${a}P-${b}P (DGEO, octobre 2020)`,
+      // À joindre seulement là où le minimum attendu guide le travail, et non dans chaque module.
+      ...(module === 'differencier' || module === 'amenager-evaluation' ? { nom: `Balises du PER, ${discipline.toLowerCase()} ${a}P-${b}P` } : {}),
       pages: formatPages(pages),
       pourquoi: 'Le minimum attendu cette année-là, pour repérer qui a besoin de plus d’appui. Un plancher, pas le but de l’enseignement.',
       priorite: module === 'differencier' || module === 'amenager-evaluation',
@@ -131,9 +133,14 @@ const lien = (cle) => (cle === 'fls'
   ? { url: URL_FLS, ou: 'PDF, site de l’Unité migration accueil' }
   : { url: URL_CAHIERS, ou: 'zone de téléchargement du PER' });
 
+const nomCourt = (titre) => titre.replace(/ \([^)]*\)$/, '');
+
 /**
+ * Documents utiles à une demande. Ceux qui portent un `nom` apportent ce que le prompt ne contient
+ * pas : la page du prompt propose de les joindre. Les autres sont seulement cités.
+ *
  * @param {{ module: string, niveau: string, discipline: string, codes: string[] }} demande
- * @returns {{ titre: string, nom?: string, fls?: boolean, pages: string, pourquoi: string, url: string, ou: string, priorite: boolean }[]}
+ * @returns {{ titre: string, nom?: string, pages: string, pourquoi: string, url: string, ou: string, priorite: boolean }[]}
  */
 export function documentsAJoindre({ module, niveau, discipline, codes = [] }) {
   const out = [];
@@ -143,8 +150,7 @@ export function documentsAJoindre({ module, niveau, discipline, codes = [] }) {
     const liste = choisis.length ? choisis : d.objectifs;
     out.push({
       titre: CAHIERS[d.cahier],
-      nom: CAHIERS[d.cahier].replace(/ \([^)]*\)$/, ''),
-      fls: d.cahier === 'fls',
+      nom: nomCourt(CAHIERS[d.cahier]),
       pages: formatPages(liste.map((o) => o.pages)),
       pourquoi: d.cahier === 'fls'
         ? 'Apprentissages prioritaires par niveau et pistes pédagogiques.'
@@ -160,6 +166,7 @@ export function documentsAJoindre({ module, niveau, discipline, codes = [] }) {
     if (f) {
       out.push({
         titre: CAHIERS.fls,
+        nom: nomCourt(CAHIERS.fls),
         pages: cycleDuNiveau(niveau) === 1 ? 'pages 13 à 25' : 'pages 27 à 51',
         pourquoi: 'Ce que l’on peut attendre à chaque niveau de français, à l’oral et à l’écrit.',
         priorite: true,

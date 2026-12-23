@@ -15,6 +15,12 @@ const IAS = [
 <div x-show="step === 2" x-cloak class="step-panel space-y-4" x-data="copiePrompt">
   <h2 class="text-xl font-bold">Votre prompt est prêt</h2>
 
+  <div class="space-y-2">
+    <label for="prompt" class="block">Vous pouvez le lire et le modifier avant de l’envoyer.</label>
+    <textarea id="prompt" x-model="assembledPrompt" rows="10" class="w-full rounded-lg border px-4 py-3 text-sm leading-relaxed resize-y"></textarea>
+    <button type="button" x-show="promptModifie" x-cloak @click="retablir()" class="text-sm underline underline-offset-4 text-[var(--color-accent)] cursor-pointer">Rétablir le texte d’origine</button>
+  </div>
+
   <ol class="card rounded-lg p-4 sm:p-5 space-y-5 list-none">
     <li class="flex gap-3">
       <span class={numero} aria-hidden="true">1</span>
@@ -37,14 +43,19 @@ const IAS = [
     </li>
   </ol>
 
-  <template x-if="documentPrincipal">
-    <section class="card rounded-lg p-4 sm:p-5 space-y-2" aria-labelledby="joindre-titre">
-      <h3 id="joindre-titre" class={titre}><span x-text="documentPrincipal.fls ? 'Joindre le Référentiel' : 'Joindre le PER'"></span> <span class="font-normal text-[var(--color-text-secondary)]">(facultatif)</span></h3>
-      <p class="text-sm">La réponse sera plus proche du programme vaudois.</p>
-      <ul class="list-disc pl-5 space-y-2 text-sm">
-        <li>Téléchargez une seule fois ce fichier, il resservira : <strong x-text="documentPrincipal.nom"></strong>. <a x-bind:href="documentPrincipal.url" target="_blank" rel="noopener noreferrer" class={externe}><span x-text="documentPrincipal.fls ? 'Ouvrir le Référentiel' : 'Ouvrir la page du PER'"></span><span class="sr-only"> (nouvel onglet)</span></a></li>
-        <li>Dans l’IA, avant d’envoyer, ajoutez-le avec le bouton d’ajout de fichier, à côté de la case de message (le + dans Copilot). Le prompt indique déjà les pages à lire.</li>
+  <template x-if="documentsAJoindre.length">
+    <section class="card rounded-lg p-4 sm:p-5 space-y-3" aria-labelledby="joindre-titre">
+      <h3 id="joindre-titre" class={titre}><span x-text="documentsAJoindre.length === 1 ? 'Joignez 1 document' : `Joignez ${documentsAJoindre.length} documents`"></span> <span class="font-normal text-[var(--color-text-secondary)]">(facultatif)</span></h3>
+      <ul class="space-y-2 text-sm">
+        <template x-for="d in documentsAJoindre" :key="d.nom">
+          <li class="rounded-lg border border-[var(--color-border)] px-3 py-2">
+            <strong x-text="d.nom"></strong>
+            <a x-show="d.url" x-bind:href="d.url || null" target="_blank" rel="noopener noreferrer" class={externe}>Ouvrir<span class="sr-only"> <span x-text="d.nom"></span> (nouvel onglet)</span></a>
+            <span x-show="!d.url" class="text-[var(--color-text-secondary)]">si vous les avez</span>
+          </li>
+        </template>
       </ul>
+      <p class="text-sm">Dans l’IA, avant d’envoyer, cliquez sur le bouton d’ajout de fichier, à côté de la case de message (le + dans Copilot). Le prompt indique déjà les pages à lire. Gardez ces fichiers, ils resserviront.</p>
     </section>
   </template>
 
@@ -54,13 +65,12 @@ const IAS = [
     <summary class="cursor-pointer font-semibold text-[var(--color-accent)]">En savoir plus</summary>
     <div class="mt-3 space-y-5">
       <section class="space-y-2" aria-labelledby="lire-titre">
-        <h3 id="lire-titre" class={titre}>Le prompt</h3>
+        <h3 id="lire-titre" class={titre}>Autres façons d’utiliser le prompt</h3>
         <div class="flex flex-wrap gap-2">
           <button type="button" @click="copier()" class="btn btn-secondary">Copier seulement</button>
           <button type="button" @click="telechargerInstructions()" class="btn btn-secondary">Télécharger en .txt</button>
           <button type="button" @click="step = 1" class="btn btn-secondary">Revenir au formulaire</button>
         </div>
-        <pre tabindex="0" role="region" aria-label="Texte du prompt" class="text-xs whitespace-pre-wrap font-mono leading-relaxed max-h-96 overflow-y-auto bg-gray-50 border border-gray-200 rounded-lg p-3" x-text="assembledPrompt"></pre>
         <p class="text-[var(--color-text-secondary)]">Ce que vous collez dans une IA part chez son fournisseur, d’où l’intérêt d’y décrire des obstacles plutôt que des élèves. <a href={lien('choisir-ia/')} class={externe}>Ce qui distingue ces IA</a></p>
       </section>
 
@@ -92,6 +102,12 @@ const IAS = [
     Alpine.data('copiePrompt', () => ({
       message: '',
       init() { this.$watch('assembledPrompt', () => { this.message = ''; }); },
+      retablir() {
+        this.assembledPrompt = this.promptOrigine;
+        this.checkRGPD();
+        document.getElementById('prompt').focus();
+        this.$dispatch('inclusia-feedback', 'Texte d’origine rétabli.');
+      },
       // Le lien ouvre l'IA au même clic : la copie doit donc être finie avant que l'onglet change.
       async copier() {
         const ok = window.__copierAussitot(this.assembledPrompt) || await window.__copier(this.assembledPrompt);

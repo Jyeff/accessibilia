@@ -71,6 +71,7 @@ export function creerModule(module, outils) {
     cle,
     step: 1,
     assembledPrompt: '',
+    promptOrigine: '',
     documents: [],
     aiResult: '',
     renderedResult: '',
@@ -86,8 +87,8 @@ export function creerModule(module, outils) {
     get sansEpreuve() { return /^[12]P$/.test(this.niveau); },
     get cycle() { return cycleDuNiveau(this.niveau); },
     get disciplines() { return disciplinesDuNiveau(this.niveau); },
-    /** Le seul document proposé d'emblée : le cahier du PER, ou le Référentiel de langue seconde. */
-    get documentPrincipal() { return this.documents.find((d) => d.nom) || null; },
+    get documentsAJoindre() { return this.documents.filter((d) => d.nom); },
+    get promptModifie() { return this.assembledPrompt !== this.promptOrigine; },
     get objectifs() { return objectifsPour(this.niveau, this.discipline); },
 
     init() {
@@ -118,13 +119,23 @@ export function creerModule(module, outils) {
     checkRGPD() {
       const textes = Object.values(this.champs()).filter((v) => typeof v === 'string');
       this.rgpdAlerts = outils.verifierDonnees(textes.join('\n'));
+      if (!this.promptModifie) return;
+      // Prompt modifié à la main : seulement ce que la modification y ajoute.
+      const connues = [...outils.verifierDonnees(this.promptOrigine), ...this.rgpdAlerts].map((a) => a.id);
+      this.rgpdAlerts.push(...outils.verifierDonnees(this.assembledPrompt).filter((a) => !connues.includes(a.id)));
     },
     fillExample(niveau) { Object.assign(this, copie(CHAMPS[module]), copie(EXEMPLES[module][niveau]), { exemple: niveau }); this.checkRGPD(); },
 
     generatePrompt() {
       this.checkRGPD();
       const saisie = saisieFinale(module, this.champs());
-      this.assembledPrompt = assembler(module, saisie);
+      const prompt = assembler(module, saisie);
+      // Formulaire inchangé : les modifications du prompt sont gardées. Sinon, on demande avant de les perdre.
+      const garder = this.assembledPrompt && this.promptModifie && (prompt === this.promptOrigine
+        || !window.confirm('Vos réponses ont changé : le prompt va être réécrit, et les modifications que vous y avez faites seront perdues. Continuer ?'));
+      if (garder) { this.step = 2; return; }
+      this.assembledPrompt = prompt;
+      this.promptOrigine = prompt;
       this.documents = documentsAJoindre({ module, niveau: this.niveau, discipline: this.discipline, codes: this.codes });
       this.step = 2;
     },
@@ -150,7 +161,7 @@ export function creerModule(module, outils) {
     resetForm() {
       window.dispatchEvent(new CustomEvent('inclusia-reset'));
       Object.assign(this, copie(CHAMPS[module]), {
-        step: 1, assembledPrompt: '', documents: [], aiResult: '', renderedResult: '', vigilancePoints: [], rgpdAlerts: [], exemple: '',
+        step: 1, assembledPrompt: '', promptOrigine: '', documents: [], aiResult: '', renderedResult: '', vigilancePoints: [], rgpdAlerts: [], exemple: '',
       });
       this.$nextTick(() => { try { localStorage.removeItem(cle); } catch (e) { /* stockage bloqué */ } });
     },
