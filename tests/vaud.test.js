@@ -275,6 +275,8 @@ describe('saisie gardée dans le navigateur', () => {
     for (const duree of CHOIX.durees) for (const niveau of ['1P', '3P', '8P', 'Classe multi-âges du cycle 1', 'Classe multi-âges du cycle 2']) {
       const x = t(duree, { niveau });
       assert.match(x, /10 minutes au moins/);
+      assert.match(x, /sur un cas nouveau[^\n]*Aucun indice/);
+      assert.match(x, /répartis les passages/);
       assert.doesNotMatch(x, /\{\w+\}|undefined/);
       assert.ok(x.length < 8000, `${niveau}, ${duree} : ${x.length}`);
     }

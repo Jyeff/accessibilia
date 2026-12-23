@@ -100,6 +100,6 @@ export function assembler(module, saisie) {
     '',
     '# Avant de répondre, vérifie',
     m.redige ? m.verifier.map((v) => remplir(v, valeurs)).join('\n') : puces([...m.verifier, ...VERIFIER.commun]),
-    VERIFIER.fin,
+    m.fin || VERIFIER.fin,
   ].join('\n');
 }
