@@ -86,7 +86,7 @@ describe('documents à joindre', () => {
     for (const m of slugs) for (const cadre of m === 'allophone' ? CHOIX.cadres : ['']) for (const niveau of ['1P', '3P', '5P', 'Classe multi-âges du cycle 1']) {
       const t = assembler(m, saisieFinale(m, { ...CHAMPS[m], ...EX[m], cadre, niveau, discipline: 'Mathématiques', codes: [niveau === '5P' ? 'MSN 22' : 'MSN 12'] }));
       assert.equal(/pas le minimum attendu/.test(t), m !== 'amenager-evaluation', m);
-      assert.equal(/Balises :/.test(t), niveau !== '1P', m);
+      assert.equal(/Balises :/.test(t), niveau !== '1P' && ['differencier', 'amenager-evaluation'].includes(m), m);
       assert.ok(t.length < 8000, `${m} ${cadre} ${niveau} : ${t.length}`);
     }
   });
@@ -103,7 +103,8 @@ describe('documents à joindre', () => {
   it('les modules présentent les Balises comme un minimum, seulement quand il y en a', () => {
     for (const m of slugs) {
       const t = (niveau, discipline) => assembler(m, saisieFinale(m, { ...CHAMPS[m], niveau, discipline }));
-      assert.match(t('5P', 'Mathématiques'), /Balises : minimum attendu[^\n]*jamais le but/, m);
+      if (['differencier', 'amenager-evaluation'].includes(m)) assert.match(t('5P', 'Mathématiques'), /Balises : minimum attendu[^\n]*jamais le but/, m);
+      else assert.doesNotMatch(t('5P', 'Mathématiques'), /Balises/, m);
       assert.doesNotMatch(t('5P', 'Histoire'), /Balises/, m);
     }
   });
@@ -118,6 +119,13 @@ describe('documents à joindre', () => {
     assert.equal(n('differencier', 'Classe multi-âges du cycle 2', 'Français').length, 3);
     assert.deepEqual(n('allophone', '6P', 'Français'), ['Cahier « Langues », cycle 2', 'Référentiel français langue seconde']);
     assert.deepEqual(n('allophone', '1P', 'Français langue seconde'), ['Référentiel français langue seconde']);
+  });
+  it('le prompt ne cite que les documents que la page propose de joindre', () => {
+    for (const m of slugs) for (const n of ['2P', '4P', '5P', '8P']) for (const discipline of ['Français', 'Mathématiques']) {
+      const t = assembler(m, saisieFinale(m, { ...CHAMPS[m], niveau: n, discipline }));
+      const annonce = t.match(/ils priment : ([^\n]+?)\. Suis/)[1].split(' ; ');
+      assert.equal(annonce.length, documentsAJoindre({ module: m, niveau: n, discipline }).filter((x) => x.nom).length, `${m} ${n}`);
+    }
   });
   it('ajoute le référentiel de langue seconde, une seule fois', () => {
     const t = (d) => documentsAJoindre({ module: 'allophone', niveau: '3P', discipline: d }).filter((x) => /seconde/.test(x.titre)).length;
@@ -207,6 +215,16 @@ describe('instructions', () => {
     const c = { besoins: ['L’attention est difficile à maintenir'] };
     assert.match(constats('concevoir-seance', '## 1. S\n## 2. F\nx', c).join(), /n’est pas repris/);
     assert.doesNotMatch(constats('concevoir-seance', "## 1. S\nL'attention est difficile à maintenir\n## 2. F\nx", c).join(), /n’est pas repris/);
+  });
+  it('finit par une vérification, après le texte de départ, et ne garde que les règles de l’année', () => {
+    for (const m of slugs) {
+      const titres = [...exemple(m).matchAll(/^# (.+)$/gm)].map((x) => x[1]);
+      assert.deepEqual(titres.slice(-3), ['Demande', 'Plan de la réponse', 'Avant de répondre, vérifie'], m);
+      assert.match(titres.at(-4), /départ|relire|classe/, m);
+    }
+    const t = (niveau) => assembler('concevoir-seance', saisieFinale('concevoir-seance', { ...CHAMPS['concevoir-seance'], niveau }));
+    const petits = (niveau) => /ni lecture ni écriture autonomes/.test(t(niveau));
+    assert.deepEqual(['2P', '3P', '6P', 'Classe multi-âges du cycle 1', 'Classe multi-âges du cycle 2', ''].map(petits), [true, false, false, true, false, true]);
   });
   it('évaluation : suit le Cadre général selon l’année', () => {
     const t = (niveau) => assembler('amenager-evaluation', saisieFinale('amenager-evaluation', { ...CHAMPS['amenager-evaluation'], niveau, annonce: true }));

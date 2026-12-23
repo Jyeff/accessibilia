@@ -11,6 +11,17 @@
 
 import { cycleDuNiveau } from './per.js';
 
+/** Contrainte réservée aux années `de` à `a` : inutile de donner à l'IA des règles sans objet. */
+const pour = (de, a, texte) => ({ de, a, texte });
+
+/** Vrai si la contrainte concerne l'année choisie ; sans année, on la garde. */
+export function concerne({ de, a }, niveau) {
+  const annee = parseInt(niveau, 10);
+  if (!Number.isNaN(annee)) return annee >= de && annee <= a;
+  const cycle = cycleDuNiveau(niveau);
+  return !cycle || (cycle === 1 ? de <= 4 : a >= 5);
+}
+
 /**
  * Socle de tous les modules : la conception universelle de l'apprentissage (CUA), placée avant
  * toute autre règle par l'assembleur. Trois principes et neuf directives du CAST (version 3.0,
@@ -33,43 +44,51 @@ export function cuaSelonCycle(niveau) {
 }
 
 export const REGLES_COMMUNES = [
-  "École vaudoise (Suisse) : cycle 1 = 1P à 4P (4 à 8 ans), cycle 2 = 5P à 8P (8 à 12 ans). Référence : Plan d'études romand (PER). Aucun programme, niveau de classe, sigle ou dispositif d'un autre pays. Usages romands : septante, huitante, nonante ; francs et centimes.",
-  "Distingue ce qui est visé (l'objectif), les savoir-faire de la discipline qui y mènent, et ce que la tâche exige en plus : lire, écrire, copier, tracer. N'allège que ce troisième groupe. Lire est un moyen en mathématiques, l'objectif en lecture.",
-  "Retire ce qui ne sert pas l'objectif. Jamais deux efforts en même temps (écouter et copier).",
-  "Propose peu d'aides, tenables chaque jour en classe. Un outil qui compense un obstacle durable ne se retire pas sans l'avis de l'équipe.",
+  "École vaudoise (Suisse) : Plan d'études romand (PER) et usages romands (septante, huitante, nonante ; francs et centimes). Rien d'un autre pays : ni programme, ni niveau, ni sigle.",
+  "Sépare ce qui est visé (l'objectif) de ce que la tâche exige en plus : lire, écrire, copier, tracer. N'allège que ce second groupe. Lire est un moyen en mathématiques, l'objectif en lecture.",
+  "Peu d'aides, tenables chaque jour en classe. Deux ou trois choix au plus, tous au service de l'objectif. Jamais deux efforts à la fois (écouter et copier).",
+  "Aucune référence, page ou citation de mémoire. Information manquante : écris « à compléter ».",
 ];
 
 export const REGLES_REDACTION = [
-  "Français simple et précis, phrases courtes, titres ## et ###, listes à tirets, tableaux en Markdown. Gras rare ; ni italique, ni souligné, ni mots en capitales, ni emoji, ni symbole décoratif, ni tiret long.",
+  "Français simple, phrases courtes, titres ## et ###, tableaux en Markdown. Sans emoji ni tiret long.",
   // Critères d'accessibilité des documents du CPHV, résumés (voir cua.js).
-  "Support de l'élève : un titre ### par exercice, la consigne juste avant sa donnée, un seul fil de lecture, sans encadré. Image seulement si elle sert à apprendre, notée « [Image : description] ».",
-  "Rien d'inventé (texte, document, référence, adresse web, citation du PER). Information manquante : écris « à compléter ».",
-  "Commence par la première partie, sans commenter ta démarche.",
+  "Support de l'élève : un titre ### par exercice, la consigne juste avant sa donnée. Image seulement si elle sert à apprendre, notée « [Image : description] ».",
 ];
 
+/** Seuls les documents que la page propose de joindre sont cités : le prompt et l'écran concordent. */
 export const REGLE_DOCUMENTS = {
-  avec: "Documents utiles (pages du PDF) : {documents}. Joints, ils priment : suis la progression et les attentes fondamentales de l'année, cite le document et la page. Sinon, écris en tête des notes « Réponse établie sans les documents officiels » et n'en reconstitue rien.",
+  avec: "Si des documents sont joints à ce message, ils priment : {documents}. Suis les attentes de l'année et cite la page. Si rien n'est joint, écris en tête des notes « Réponse établie sans les documents officiels ».",
   sans: "Aucun document officiel n'est prévu pour cette demande : n'en cite aucun de mémoire.",
 };
 
-/** Ajoutée quand des Balises existent pour l'année et la discipline ; la fin dépend du module. */
-export const REGLE_BALISES = "Balises : minimum attendu dans la colonne de l'année, pour repérer qui a besoin d'appui, jamais le but de la leçon. Dans les notes, {suite}.";
+/** Ajoutée quand les Balises sont à joindre ; la fin dépend du module. */
+export const REGLE_BALISES = "Balises : minimum attendu dans la colonne de l'année, pour repérer qui a besoin d'appui, jamais le but de la séance. Si elles sont jointes, {suite}.";
 
 /** Moyen officiel de l'année (moyens.js) : l'IA connaît parfois son titre, jamais son contenu exact. */
-export const REGLE_MOYEN = "Moyen officiel : {moyen}. N'en cite rien de mémoire (activité, page) : seulement ce qui est fourni.";
+export const REGLE_MOYEN = "Moyen officiel : {moyen}. N'en cite rien de mémoire (activité, page).";
 
 /** Ajoutée en mathématiques, pour les années où une aide à la planification existe (1P à 5P). */
-export const REGLE_PLANIFICATION = "L'aide à la planification répartit l'année ; ce n'est pas le minimum attendu. Une activité qui y figure peut être citée, sans inventer son déroulement.";
+export const REGLE_PLANIFICATION = "Si l'aide à la planification est jointe, elle répartit l'année ; ce n'est pas le minimum attendu.";
 
 export const SUITE_BALISES = {
-  'concevoir-seance': "dis laquelle observer",
-  'relire-seance': "dis laquelle observer",
-  allophone: "dis laquelle observer",
-  differencier: "dis laquelle observer ; aucun parcours ne s'y limite",
-  'amenager-evaluation': "dis quelles questions la vérifient, sans toucher au barème",
+  differencier: "dis dans les notes laquelle observer ; aucun parcours ne s'y limite",
+  'amenager-evaluation': "dis dans les notes quelles questions la vérifient, sans toucher au barème",
 };
 
-const GESTES = "« 3 gestes prioritaires », trois lignes chacun : « Geste : », « Signe observable : » (l'élève réussit sans cette aide), « Retrait de l'aide : » (ce que l'adulte cesse alors de fournir). Puis « Indicateur de suivi : », ce qui devrait changer et quand.";
+const AIDES = "Pour les deux aides principales, trois lignes chacune : « Geste : », « Signe observable : » (l'élève réussit sans cette aide), « Retrait de l'aide : » (ce que l'adulte cesse alors de fournir, ou « rien, cet outil reste »).";
+
+/** Trois aides décrites, pour les modules dont les notes portent l'essentiel du conseil. */
+const GESTES = "« 3 gestes prioritaires », trois lignes chacun : « Geste : », « Signe observable : » (l'élève réussit sans cette aide), « Retrait de l'aide : » (ce que l'adulte cesse alors de fournir, ou « rien, cet outil reste »).";
+
+/** Dernière partie du prompt : une IA tient davantage compte de ce qui vient à la fin. */
+export const VERIFIER = {
+  commun: [
+    "L'objectif est le même pour tous, et rien ne désigne un élève.",
+    "Chaque support cité est écrit en entier et correspond à sa consigne.",
+  ],
+  fin: "Corrige ce qui doit l'être, puis réponds directement par la partie 1, sans parler de cette vérification.",
+};
 
 /**
  * Où l'enseignant·e travaille avec les élèves allophones. Le rôle, le but, les conseils et le
@@ -92,7 +111,7 @@ export const CADRES = {
     collegue: "une ou un collègue qui enseigne dans un groupe d'accueil",
     but: "Adapte cette activité à un groupe d'accueil de ce niveau de français, avec deux buts annoncés : un objectif langagier précis et l'objectif de la discipline indiqué.",
     conseil: "Les élèves sont dans le groupe à temps partiel et suivent le reste dans leur classe ordinaire. Âges et parcours scolaires peuvent différer : prévois une base commune et deux degrés d'aide.",
-    lien: "ce qui prépare l'élève aux leçons de sa classe ordinaire, à convenir avec l'enseignant titulaire",
+    lien: "ce qui prépare l'élève aux activités de sa classe ordinaire, à convenir avec l'enseignant titulaire",
   },
   "Classe d'accueil": {
     collegue: "une ou un collègue qui enseigne dans une classe d'accueil",
@@ -129,11 +148,11 @@ export function regleEvaluation(niveau) {
 
 /** Troisième partie du module d'évaluation : décrite seulement si la fiche est demandée. */
 export const planAnnonce = (annonce) => (annonce === 'oui'
-  ? "Date « à compléter », type, objectifs, critères, façon de se préparer, matériel et aides permises, sans dévoiler les questions."
+  ? "Date « à compléter », type, objectifs, critères, façon de se préparer, matériel et aides permises, les mêmes que dans les notes, sans dévoiler les questions."
   : "Écris seulement « Non demandée. »");
 
-const CUA_USAGE = "Cite une directive par son numéro et son nom, seulement là où la séance la met vraiment en œuvre : ne cherche pas à cocher les neuf. Un choix sert l'objectif ; deux ou trois options suffisent. La CUA ne remplace pas les aménagements décidés pour un élève. Un outil numérique ne fait jamais à la place de l'élève ce qui est visé : prévois aussi une solution sans écran.";
-const EVALUER = "distingue ce qui est évalué de ce que la tâche exige en plus (lire, écrire, tracer) et n'ouvre des choix que sur ce second point";
+const CUA_USAGE = "Cite une directive par son numéro et son nom, seulement là où elle est vraiment mise en œuvre. Pour tout outil numérique, prévois aussi une solution sans écran.";
+const EVALUE = "ce qui est évalué, et ce que la tâche exige en plus sans être évalué";
 
 export const INSTRUCTIONS = {
   'concevoir-seance': {
@@ -150,21 +169,27 @@ export const INSTRUCTIONS = {
     tache: "Conçois une séance accessible à toute la classe dès le départ, selon la CUA.",
     contraintes: [
       CUA_USAGE,
-      "Pars de l'objectif, cherche ce qui pourrait empêcher des élèves de l'atteindre dans une séance habituelle, puis conçois la séance pour lever ces obstacles pour tous.",
-      "Au début, les élèves savent ce qu'ils vont apprendre et pourquoi. À la fin, chacun dit, montre ou écrit ce qu'il a appris. Si aucune démarche n'est précisée, choisis-en une et justifie-la en une phrase.",
-      "Écris l'objectif sans y mettre le moyen : « expliquer », et non « expliquer par écrit », sauf si écrire est visé. Prévois un essai sans conséquence, où l'erreur sert à apprendre, et la disposition de la classe : places, coins, matériel que les élèves prennent seuls.",
-      "Montre la même notion de deux façons au moins (objet, geste, image, mots), avec les mêmes couleurs et les mêmes mots du début à la fin. Intègre au déroulement les aides pour toute la classe.",
-      "Respecte la durée, passages d'une activité à l'autre compris. En 1P-2P, phases courtes, jeu, manipulation et langage oral ; ni lecture ni écriture autonomes.",
-      "Pars des idées et documents fournis et ne leur attribue rien qui ne s'y trouve pas.",
+      "Cherche d'abord ce qui, dans une séance habituelle sur ce sujet, empêcherait des élèves d'atteindre l'objectif. Conçois ensuite la séance pour lever ces obstacles pour tous.",
+      "Prévois un début où les élèves apprennent le but et son utilité, un essai sans conséquence, où l'erreur sert à apprendre, et un moment final où chacun dit, montre ou écrit ce qu'il a appris.",
+      "Écris l'objectif sans y mettre le moyen : « expliquer », et non « expliquer par écrit », sauf si écrire est visé.",
+      "Montre la notion de deux façons au moins (objet, geste, image, mots), avec les mêmes mots du début à la fin.",
+      "Écris réellement les supports, prêts à imprimer, à découper ou à dire : modèle, étiquettes, énoncés, phrases à compléter, texte à lire ou à enregistrer avec les pauses où l'élève répond.",
+      "Respecte la durée, passages d'une activité à l'autre compris.",
+      pour(1, 2, "Phases courtes, jeu, manipulation et langage oral ; ni lecture ni écriture autonomes."),
       "{contraintes}",
     ],
     format: [
       "## 1. La séance",
-      "Objectif en une phrase. « Obstacles prévus » : tableau Obstacle possible, Réponse prévue pour tous, Directive. Reprends mot pour mot chaque besoin indiqué. « Déroulement » : tableau Phase et durée, Ce que fait l'adulte, Ce que font les élèves, Choix offerts. « Matériel ».",
+      "L'objectif en une phrase, puis une ligne : " + EVALUE + ". « Obstacles prévus » : tableau de trois à cinq lignes, Obstacle possible, Réponse prévue pour tous, Directive. Reprends mot pour mot chaque besoin indiqué. Niveau de précision attendu, sur un autre sujet : « La consigne tient en quatre actions dites d'un coup | Trois images numérotées au tableau, retournées au fur et à mesure | 6, stratégie ». « Déroulement » : tableau Phase et durée, Ce que fait l'adulte, Ce que font les élèves, Choix offerts. « Matériel et disposition » : trois lignes au plus.",
       "## 2. À remettre aux élèves",
-      "Le but en « je », les étapes, les choix possibles et deux ou trois critères de réussite. Pour les 1P-3P, écris ce que l'adulte dit, montre et affiche. Aucun mot qui désigne un niveau ou une difficulté.",
+      "Le but en « je », les étapes, deux ou trois critères de réussite, puis les supports complets. Aucun mot qui désigne un niveau ou une difficulté.",
+      pour(1, 3, "Écris surtout ce que l'adulte dit, montre et affiche."),
       "## 3. Notes pour l'enseignant·e",
-      "« Vérifier l'apprentissage » : " + EVALUER + ". « Directives mises en œuvre » : celles qui le sont, et une que la séance laisse de côté. « Pour la prochaine fois » : deux questions à poser aux élèves sur ce qui les a gênés ou aidés. " + GESTES + " Un choix ouvert à tous reste : écris alors « rien, ce choix reste ».",
+      "Quinze lignes au plus : ce qu'il faut observer pour savoir si l'objectif est atteint, et comment voir ou entendre chaque élève dans le temps prévu. " + AIDES + " Une question à poser aux élèves sur ce qui les a gênés ou aidés.",
+    ],
+    verifier: [
+      "Chaque besoin indiqué a une réponse visible dans le déroulement, pas seulement dans le tableau.",
+      "Le total des phases correspond à la durée prévue.",
     ],
     source: 'Idées et documents de départ',
   },
@@ -182,17 +207,23 @@ export const INSTRUCTIONS = {
     contraintes: [
       CUA_USAGE,
       "Commence par ce qui fonctionne déjà. Appuie chaque remarque sur un élément précis de la séance. Si la description n'en dit rien, écris « non précisé » : ne conclus pas à un manque.",
-      "Cherche l'obstacle dans la séance, pas chez les élèves. Présente les causes comme des hypothèses à vérifier.",
-      "Trois à cinq améliorations au plus, compatibles avec les limites matérielles, les plus utiles et les plus simples d'abord. Garde l'objectif et ce qui marche. Si l'objectif contient un moyen qui n'est pas visé (« par écrit »), signale-le.",
+      "Présente les causes comme des hypothèses à vérifier.",
+      "Trois à cinq améliorations au plus, compatibles avec les limites matérielles, les plus utiles et les plus simples d'abord. Si l'objectif contient un moyen qui n'est pas visé (« par écrit »), signale-le.",
+      "Écris réellement les supports que tes améliorations ajoutent, prêts à imprimer ou à dire : consigne récrite, texte découpé, étiquettes, phrases à compléter.",
       "{contraintes}",
     ],
     format: [
       "## 1. Relecture",
-      "« Ce qui fonctionne déjà ». Puis un tableau d'une ligne par moment (Entrée et but, Présentation de la notion, Travail et réponses des élèves, Engagement et entraide, Conclusion et bilan) : Moment, Ce que fait l'adulte, Ce que vivent les élèves, Obstacle possible, Directive. Puis « Observations et pistes » : reprends mot pour mot chaque observation indiquée, avec ce qui peut la produire et la modification proposée.",
+      "« Ce qui fonctionne déjà » : trois lignes au plus. « Obstacles repérés » : tableau de trois à six lignes, dans l'ordre de la séance, Moment, Obstacle possible, Ce qui le montre dans la description, Directive. « Observations et pistes » : reprends mot pour mot chaque observation indiquée, avec ce qui peut la produire et la modification proposée.",
       "## 2. Séance revue",
-      "Les améliorations classées, avec leur effet attendu et l'effort demandé (faible, moyen, important). Puis le déroulement revu en tableau : Phase et durée, Ce que fait l'adulte, Ce que font les élèves, Choix offerts. Signale par « Nouveau : » ce qui change.",
+      "Les améliorations classées, avec leur effet attendu et l'effort demandé (faible, moyen, important). Le déroulement revu en tableau : Phase et durée, Ce que fait l'adulte, Ce que font les élèves, Choix offerts. Signale par « Nouveau : » ce qui change. Puis les supports ajoutés, complets.",
       "## 3. Notes pour l'enseignant·e",
-      "« Vérifier l'apprentissage » : " + EVALUER + ". « Par quoi commencer » : une seule modification à essayer d'abord, ce qu'il faut observer, et une question à poser aux élèves sur ce qui les gêne. " + GESTES + " Un choix ouvert à tous reste : écris alors « rien, ce choix reste ».",
+      "Quinze lignes au plus : " + EVALUE + ". « Par quoi commencer » : une seule modification à essayer d'abord, ce qu'il faut observer, et une question à poser aux élèves sur ce qui les gêne. " + AIDES,
+    ],
+    verifier: [
+      "Chaque remarque s'appuie sur un élément réellement écrit dans la séance.",
+      "Chaque observation indiquée a une modification visible dans le déroulement revu.",
+      "Le total des phases correspond à la durée de la séance, si elle est donnée.",
     ],
     source: 'Séance à relire',
   },
@@ -211,20 +242,26 @@ export const INSTRUCTIONS = {
     tache: '{but}',
     contraintes: [
       "{conseil}",
-      "Les attentes précisées par l'enseignant priment. Rappelle dans les notes de vérifier l'activité si un élève suit un programme personnalisé.",
       "Règle la langue sur les niveaux indiqués, l'oral et l'écrit pouvant différer. {regle_niveaux}",
-      "Au cycle 1, travaille surtout l'oral : comptines, jeux, histoires. En 1P-2P, ni lecture ni écriture autonomes.",
+      pour(1, 4, "Travaille surtout l'oral : comptines, jeux, histoires. En 1P-2P, ni lecture ni écriture autonomes."),
       "Débuter en français n'est pas débuter en pensée : supports de son âge, mots de la discipline gardés et expliqués (image, exemple, traduction).",
-      "Un élève allophone peut être né en Suisse ou arrivé récemment. Ce n'est pas un trouble, et les erreurs de français sont des étapes.",
-      "Les langues de l'élève sont un appui : brouillon, échange avec un camarade, comparaison des langues ouverte à toute la classe. Pose des questions à l'élève ; n'affirme rien sur sa langue ni sur sa culture.",
+      "Les langues de l'élève sont un appui : brouillon, échange avec un camarade, comparaison ouverte à toute la classe. N'affirme rien sur son parcours, sa langue ni sa culture.",
       "Garde le texte fourni, raccourci au besoin, lignes numérotées et mots clés en gras ; transforme surtout les questions. Si le texte manque, écris « [coller ici le texte étudié] ».",
+      "Écris réellement les supports, prêts à imprimer, à découper ou à dire : consignes, questions, étiquettes, banque de mots, phrases à compléter.",
       "{contraintes}",
     ],
     format: [
       "## 1. À remettre à l'élève",
-      "L'activité adaptée ; un lexique en tableau, noms avec leur déterminant et verbes de consigne compris, avec les colonnes Mot, Traduction en {langue}, Exemple (sans traduction si la langue n'est pas précisée) ; des phrases modèles à compléter. S'il y a des traductions, ajoute sous le tableau : « Traductions proposées par une IA, à faire vérifier par une personne qui lit cette langue. » Pour les 1P-3P, remplace ce qui se lit par ce que l'adulte dit, montre et fait manipuler.",
+      "Le but en « je », puis l'activité adaptée, exercice par exercice. Un lexique en tableau de douze mots au plus, noms avec leur déterminant et verbes de consigne compris : Mot, Traduction en {langue}, Exemple (sans traduction si la langue n'est pas précisée). Des phrases modèles à compléter, pour décrire, expliquer ou justifier selon la tâche. S'il y a des traductions, ajoute sous le tableau : « Traductions proposées par une IA, à faire vérifier par une personne qui lit cette langue. »",
+      pour(1, 3, "Remplace ce qui se lit par ce que l'adulte dit, montre et fait manipuler."),
       "## 2. Notes pour l'enseignant·e",
-      "« Pour toute la classe » : deux ou trois aides à offrir d'emblée à tous. « Ce que l'on peut attendre » : tableau Tâche, Production possible à ce niveau, Comment l'observer sans pénaliser le français. « Images et objets à prévoir ». « En classe » : travail à deux, temps d'écoute, fatigue, place des langues. « Lien avec les collègues » : {lien}. " + GESTES,
+      "Ce qui est visé, et ce que la tâche exige en plus. « Pour toute la classe » : deux ou trois aides à offrir d'emblée à tous. « Ce que l'on peut attendre » : tableau Tâche, Production possible à ce niveau, Comment l'observer sans pénaliser le français. « En classe » : images et objets à préparer, durée de chaque étape, travail à deux, temps d'écoute et fatigue, place des langues. " + GESTES + " « Lien avec les collègues » : {lien}. Si un élève suit un programme personnalisé, rappelle de vérifier l'activité.",
+    ],
+    verifier: [
+      "L'élève doit penser autant que les autres : seule la langue est allégée.",
+      "Ni le lexique, ni une amorce, ni une banque de mots ne donne la réponse attendue : leurs exemples portent sur un autre sujet.",
+      "Si l'écriture n'est pas visée, l'élève peut répondre autrement jusqu'au bout.",
+      "Chaque phrase destinée à l'élève correspond à son niveau de français, et chaque mot difficile gardé figure dans le lexique.",
     ],
     source: 'Activité de départ',
   },
@@ -239,22 +276,26 @@ export const INSTRUCTIONS = {
     ],
     tache: "Écris trois versions de cette consigne qui visent exactement le même objectif, avec un étayage différent.",
     contraintes: [
-      "Les trois versions partagent une base commune, conçue pour tous : même information sous deux formes au moins (écrite, dite, montrée), deux façons de répondre au choix. Les aides restent à la disposition de chacun.",
-      "La différenciation porte sur le chemin, pas sur la destination : supports, étapes et aides, forme de la production, durée, matériel, travail seul ou à plusieurs.",
+      "Les trois versions partagent une base commune, conçue pour tous : même information sous deux formes au moins (écrite, dite, montrée), deux façons de répondre au choix.",
       "Parcours avec repères : étapes numérotées, exemple ou amorce, données inutiles retirées, une seule action par consigne. Il allège la lecture, la copie ou le tracé quand ils ne sont pas visés, jamais ce qui l'est.",
-      "Parcours direct : consigne claire et complète, sans aide ajoutée.",
+      "Parcours direct : consigne claire et complète. Les outils restent à disposition, sans être imposés.",
       "Parcours avec défi : justification, contrainte, généralisation ou création sur le même objectif. Ni plus d'exercices, ni programme de l'année suivante.",
       "Mêmes mots de la discipline dans les trois parcours, expliqués au besoin. Une aide ne donne jamais la réponse : elle amène l'élève à dire comment il le sait.",
-      "Tout élève peut prendre un parcours ou en changer en cours de tâche : pas de groupes de niveau figés.",
-      "En 1P-2P, la consigne est orale : écris ce que l'adulte dit, montre et donne à manipuler. En 3P-4P, une ou deux phrases très courtes à lire.",
-      "La différenciation relève de l'enseignement ordinaire pour tous. Si une version demandait de changer l'objectif, dis-le dans les notes et ne l'écris pas : ce serait une adaptation, qui passe par un programme personnalisé.",
+      pour(1, 2, "La consigne est orale : écris ce que l'adulte dit, montre et donne à manipuler."),
+      pour(3, 4, "Une ou deux phrases très courtes à lire par consigne."),
+      "Écris réellement les supports, prêts à imprimer ou à dire : tableau à remplir, exemple traité, étiquettes, phrases à compléter. Garde les données et toutes les tâches de la consigne de départ dans chaque parcours, avec la place pour répondre.",
+      "Changer l'objectif serait une adaptation, qui passe par un programme personnalisé : ne l'écris pas.",
       "{contraintes}",
     ],
     format: [
       "## 1. À remettre aux élèves",
-      "Trois sous-titres : « Parcours avec repères », « Parcours direct », « Parcours avec défi ». Pour chacun, la consigne, puis deux ou trois critères de réussite en « je ». Aucun mot qui désigne un niveau d'élève (soutien, faible, avancé, difficulté).",
+      "Trois sous-titres : « Parcours avec repères », « Parcours direct », « Parcours avec défi ». Pour chacun, la consigne, ses supports complets, puis deux ou trois critères de réussite en « je ». Aucun mot qui désigne un niveau d'élève (soutien, faible, avancé, difficulté).",
       "## 2. Notes pour l'enseignant·e",
-      "« Pour toute la classe » : les obstacles repérés dans la consigne de départ et ce que la base commune prévoit pour les lever. Puis : ce que chaque parcours change et pourquoi ; relances possibles ; comment laisser choisir et changer de parcours ; ce qu'il faut observer pour l'objectif. " + GESTES,
+      "L'objectif en une phrase, puis une ligne : " + EVALUE + ". « Pour toute la classe » : tableau Obstacle dans la consigne de départ, Réponse prévue pour tous, Directive (numéro et nom). « Matériel à préparer » : tout ce que citent les trois feuilles, avec les mesures ou les données utiles. « Les trois parcours » : ce qui change et pourquoi. « Relances » : quatre questions à poser pendant le travail. « En classe » : mise en route commune, erreur fréquente à anticiper, comment laisser chaque élève choisir un parcours et en changer, ce qu'il faut observer. " + GESTES,
+    ],
+    verifier: [
+      "Les trois parcours visent exactement le même objectif et font travailler la même notion.",
+      "Aucune aide ne donne la réponse. Résous chaque exercice : il est réalisable et sa question n'a pas de sens ambigu.",
     ],
     source: 'Consigne de départ',
   },
@@ -277,20 +318,24 @@ export const INSTRUCTIONS = {
       "{regle_annee}",
       "Aménagements à préférer : consignes lues, reformulées ou découpées ; davantage de temps ; outils de référence ; technologie d'aide (correcteur, synthèse ou dictée vocale, prédicteur de mots, zoom) ; réponse orale ou dictée quand écrire n'est pas évalué ; support déjà tracé quand tracer n'est pas évalué. Pour toute autre idée, écris « à valider avec l'établissement ».",
       "Exclus tout outil qui donne la réponse à ce qui est évalué : texte lu en lecture, correcteur en orthographe, calculatrice en calcul.",
-      "Garde chaque question, sa difficulté, ses points et ses documents, sans indice ni réponse. Signale un document manquant.",
-      "Les aménagements déjà décidés priment : reprends-les tous. S'ils touchent à ce qui est évalué, pose la question dans les notes.",
-      "N'attribue ni note, ni points obtenus, ni appréciation : évaluer revient à l'enseignant.",
+      "Signale un document manquant.",
+      "Reprends tous les aménagements déjà décidés. S'ils touchent à ce qui est évalué, pose la question dans les notes.",
+      "N'attribue ni note, ni points obtenus, ni appréciation.",
       "{contraintes}",
     ],
     format: [
       "## 1. Ce que l'évaluation exige",
       "Tableau : Exercice et exigence ; Évalué, savoir-faire de la discipline ou simple moyen ; Aménagé, oui ou non.",
       "## 2. Feuille de l'élève",
-      "Même titre que celle de la classe, sans mention d'aménagement. Objectifs en « je », puis chaque exercice : points, consignes une par ligne, place pour répondre.",
+      "Écrite en entier, prête à imprimer. Même titre que celle de la classe, sans mention d'aménagement. Objectifs en « je », puis chaque exercice : points, consignes une par ligne, données, place suffisante pour répondre. N'ajoute ni choix ni question.",
       "## 3. Fiche d'annonce",
       "{plan_annonce}",
       "## 4. Notes pour l'enseignant·e",
-      "« Pour toute la classe » : ce qui rend déjà l'épreuve plus accessible. « Aménagements retenus », pour l'obstacle qui reste, trois à six : l'aide, l'exigence allégée, aide provisoire (dis à quel signe la retirer) ou compensation. « Contrôle du barème ». « À ne pas aménager », et pourquoi. Dernière ligne, mot pour mot : « Aménagements à faire autoriser par le conseil de direction, parents informés ; cette proposition ne remplace ni sa décision ni un programme personnalisé. »",
+      "« Pour toute la classe » : ce qui rend déjà l'épreuve plus accessible. « Aménagements retenus », pour l'obstacle qui reste : trois à six, pour chacun l'aide, l'exigence allégée, aide provisoire (dis à quel signe la retirer) ou compensation, et son emploi concret dans chaque exercice. « Pendant l'épreuve et à la correction » : ce qu'il faut observer, les réponses acceptables à prévoir, ce que l'épreuve annonce sans le vérifier. « Contrôle du barème ». « À ne pas aménager », et pourquoi. Dernière ligne, mot pour mot : « Aménagements à faire autoriser par le conseil de direction, parents informés ; cette proposition ne remplace ni sa décision ni un programme personnalisé. »",
+    ],
+    verifier: [
+      "Toutes les questions de départ sont là, avec les mêmes points et la même difficulté.",
+      "Rien sur la feuille ne donne la réponse, même un exemple ou une amorce.",
     ],
     source: "Évaluation de la classe",
   },
