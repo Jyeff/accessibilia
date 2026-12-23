@@ -22,7 +22,8 @@ const apercu = (id) => {
 <!-- aria-live sans aria-atomic : à l'arrivée du résultat, le focus est déplacé sur le
      titre (h3 sr-only) et le nouveau contenu est annoncé ; aria-atomic="true" aurait fait
      relire tout le bloc à chaque changement d'affichage (zoom/confort) - trop verbeux. -->
-<div x-show="step === 3" x-cloak class="step-panel space-y-3">
+<div x-show="step === 3 && renderedResult" x-cloak class="step-panel space-y-3">
+  <button type="button" @click="autreReponse()" class="no-print text-sm underline underline-offset-4 text-[var(--color-accent)] cursor-pointer">Coller une autre réponse</button>
 
   <!-- Contenu Markdown + barre d'outils d'affichage (CUA : personnalisation de la perception) -->
   <div x-data="displayTools" x-on:inclusia-reset.window="stopSpeak()" class="card rounded-lg">

@@ -133,7 +133,7 @@ const lien = (cle) => (cle === 'fls'
 
 /**
  * @param {{ module: string, niveau: string, discipline: string, codes: string[] }} demande
- * @returns {{ titre: string, pages: string, pourquoi: string, url: string, ou: string, priorite: boolean }[]}
+ * @returns {{ titre: string, nom?: string, fls?: boolean, pages: string, pourquoi: string, url: string, ou: string, priorite: boolean }[]}
  */
 export function documentsAJoindre({ module, niveau, discipline, codes = [] }) {
   const out = [];
@@ -143,6 +143,8 @@ export function documentsAJoindre({ module, niveau, discipline, codes = [] }) {
     const liste = choisis.length ? choisis : d.objectifs;
     out.push({
       titre: CAHIERS[d.cahier],
+      nom: CAHIERS[d.cahier].replace(/ \([^)]*\)$/, ''),
+      fls: d.cahier === 'fls',
       pages: formatPages(liste.map((o) => o.pages)),
       pourquoi: d.cahier === 'fls'
         ? 'Apprentissages prioritaires par niveau et pistes pédagogiques.'

@@ -4,6 +4,7 @@ import Stepper from '../ui/Stepper.astro';
 import VigilanceAlert from '../ui/VigilanceAlert.astro';
 import ExempleFormulaire from '../ui/ExempleFormulaire.astro';
 import EtapeInstructions from '../ui/EtapeInstructions.astro';
+import CollerReponse from '../ui/CollerReponse.astro';
 import ResultPanel from '../ui/ResultPanel.astro';
 import Texte from '../ui/Texte.astro';
 const { module } = Astro.props;
@@ -23,5 +24,6 @@ const { module } = Astro.props;
     <button type="submit" class="btn btn-primary btn-lg btn-block">Préparer le prompt</button>
   </form>
   <EtapeInstructions />
+  <CollerReponse />
   <ResultPanel />
 </div>

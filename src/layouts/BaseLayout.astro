@@ -71,6 +71,24 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       maj();
       window.addEventListener('scroll', maj, { passive: true });
     })();
+    // Copie immédiate, sans attente : utile quand le même clic ouvre un autre onglet, car le
+    // presse-papiers asynchrone est refusé dès que la page n'a plus le focus.
+    window.__copierAussitot = function (texte) {
+      var zone = document.createElement('textarea');
+      var avant = document.activeElement;
+      zone.value = texte;
+      zone.setAttribute('readonly', '');
+      zone.setAttribute('aria-hidden', 'true');
+      zone.style.cssText = 'position:fixed;top:0;left:-9999px;font-size:16px';
+      document.body.appendChild(zone);
+      zone.select();
+      zone.setSelectionRange(0, texte.length);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      zone.remove();
+      if (avant && avant.focus) avant.focus({ preventScroll: true });
+      return ok;
+    };
     window.__copier = async function (texte) {
       try {
         await navigator.clipboard.writeText(texte);

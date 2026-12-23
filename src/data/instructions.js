@@ -48,7 +48,7 @@ export const REGLES_REDACTION = [
 ];
 
 export const REGLE_DOCUMENTS = {
-  avec: "Documents à joindre : {documents}. S'ils sont joints, ils priment : suis la progression et les attentes fondamentales de la bonne année, cite le document et la page. Sinon, écris en tête des notes « Réponse établie sans les documents officiels » et n'en reconstitue rien.",
+  avec: "Documents utiles (pages du PDF) : {documents}. Joints, ils priment : suis la progression et les attentes fondamentales de l'année, cite le document et la page. Sinon, écris en tête des notes « Réponse établie sans les documents officiels » et n'en reconstitue rien.",
   sans: "Aucun document officiel n'est prévu pour cette demande : n'en cite aucun de mémoire.",
 };
 

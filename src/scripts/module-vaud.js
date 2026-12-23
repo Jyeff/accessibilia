@@ -86,6 +86,8 @@ export function creerModule(module, outils) {
     get sansEpreuve() { return /^[12]P$/.test(this.niveau); },
     get cycle() { return cycleDuNiveau(this.niveau); },
     get disciplines() { return disciplinesDuNiveau(this.niveau); },
+    /** Le seul document proposé d'emblée : le cahier du PER, ou le Référentiel de langue seconde. */
+    get documentPrincipal() { return this.documents.find((d) => d.nom) || null; },
     get objectifs() { return objectifsPour(this.niveau, this.discipline); },
 
     init() {
@@ -130,6 +132,15 @@ export function creerModule(module, outils) {
       this.aiResult = texte.trim();
       this.renderedResult = outils.markdown(this.aiResult);
       this.vigilancePoints = constats(module, this.aiResult, saisieFinale(module, this.champs()));
+      this.montrerEtape3();
+    },
+    autreReponse() {
+      Object.assign(this, { aiResult: '', renderedResult: '', vigilancePoints: [] });
+      this.montrerEtape3();
+    },
+    // Déjà à l'étape 3, le panneau change sans que `step` change : le focus est placé ici.
+    montrerEtape3() {
+      if (this.step === 3) window.__focusStepPanel(document.querySelector('form.step-panel').parentElement, 3);
       this.step = 3;
     },
     downloadAsDoc() { outils.telechargerDoc(this.renderedResult, cle + '.doc'); },

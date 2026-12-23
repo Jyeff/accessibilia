@@ -18,8 +18,8 @@ const stepLabels = ['Votre activité', 'Le prompt', 'La réponse de l’IA'];
           aria-label={`Étape ${i + 1} : ${label}`}
           x-bind:class={`step >= ${i + 1} ? 'bg-[var(--color-accent)] text-white shadow-sm' : 'bg-white text-[var(--color-text-secondary)] border border-[var(--color-border)]'`}
           x-bind:aria-current={`step === ${i + 1} ? 'step' : undefined`}
-          x-bind:disabled={i === 1 ? '!assembledPrompt' : (i === 2 ? 'step < 3' : 'false')}
-          x-on:click={i === 0 ? 'step = 1' : (i === 1 ? 'if(assembledPrompt) step = 2' : 'if(step >= 3) step = 3')}
+          x-bind:disabled={i ? '!assembledPrompt' : 'false'}
+          x-on:click={i ? `if (assembledPrompt) step = ${i + 1}` : 'step = 1'}
           class="etape flex items-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-full transition-all cursor-pointer disabled:cursor-not-allowed whitespace-nowrap text-xs font-medium"
         >
           <span
