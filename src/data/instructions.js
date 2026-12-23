@@ -33,7 +33,7 @@ export function cuaSelonCycle(niveau) {
 }
 
 export const REGLES_COMMUNES = [
-  "École obligatoire vaudoise (Suisse) : cycle 1 = 1P à 4P (4 à 8 ans), cycle 2 = 5P à 8P (8 à 12 ans). Référence : le Plan d'études romand (PER). Aucun programme, niveau de classe, sigle ou dispositif d'un autre pays. Usages suisses romands : septante, huitante, nonante ; francs et centimes.",
+  "École vaudoise (Suisse) : cycle 1 = 1P à 4P (4 à 8 ans), cycle 2 = 5P à 8P (8 à 12 ans). Référence : Plan d'études romand (PER). Aucun programme, niveau de classe, sigle ou dispositif d'un autre pays. Usages romands : septante, huitante, nonante ; francs et centimes.",
   "Distingue ce qui est visé (l'objectif), les savoir-faire de la discipline qui y mènent, et ce que la tâche exige en plus : lire, écrire, copier, tracer. N'allège que ce troisième groupe. Lire est un moyen en mathématiques, l'objectif en lecture.",
   "Retire ce qui ne sert pas l'objectif. Jamais deux efforts en même temps (écouter et copier).",
   "Propose peu d'aides, tenables chaque jour en classe. Un outil qui compense un obstacle durable ne se retire pas sans l'avis de l'équipe.",
@@ -137,7 +137,7 @@ const EVALUER = "distingue ce qui est évalué de ce que la tâche exige en plus
 
 export const INSTRUCTIONS = {
   'concevoir-seance': {
-    role: "enseignant·e de l'école vaudoise, à l'aise avec la conception universelle de l'apprentissage (CUA) et le socle universel du Concept 360° (DGEO, 2019)",
+    role: "enseignant·e de l'{ecole}, à l'aise avec la conception universelle de l'apprentissage (CUA) et le socle universel du Concept 360° (DGEO, 2019)",
     contexte: [
       "Année : {niveau}. Discipline : {discipline}. Durée : {duree}.",
       "Sujet : {sujet}.",
@@ -170,7 +170,7 @@ export const INSTRUCTIONS = {
   },
 
   'relire-seance': {
-    role: "enseignant·e de l'école vaudoise, à l'aise avec la conception universelle de l'apprentissage (CUA) et le socle universel du Concept 360° (DGEO, 2019), et tu relis la séance d'une ou un collègue avec bienveillance et précision",
+    role: "enseignant·e de l'{ecole}, à l'aise avec la conception universelle de l'apprentissage (CUA) et le socle universel du Concept 360° (DGEO, 2019), et tu relis la séance d'une ou un collègue avec bienveillance et précision",
     contexte: [
       "Année : {niveau}. Discipline : {discipline}.",
       "Objectif du PER : {objectifs}.",
@@ -198,7 +198,7 @@ export const INSTRUCTIONS = {
   },
 
   allophone: {
-    role: "enseignant·e de français langue seconde et de soutien langagier dans l'école vaudoise, et tu aides {collegue}. Tu t'appuies sur le Référentiel français langue seconde de la DGEO et sur le PER",
+    role: "enseignant·e de français langue seconde et de soutien langagier dans l'{ecole}, et tu aides {collegue}. Tu t'appuies sur le Référentiel français langue seconde de la DGEO et sur le PER",
     contexte: [
       "Année : {niveau}. Discipline : {discipline}.",
       "Objectif du PER : {objectifs}.",
@@ -230,7 +230,7 @@ export const INSTRUCTIONS = {
   },
 
   differencier: {
-    role: "enseignant·e de l'école vaudoise, à l'aise avec la différenciation en classe hétérogène",
+    role: "enseignant·e de l'{ecole}, à l'aise avec la différenciation en classe hétérogène",
     contexte: [
       "Année : {niveau}. Discipline : {discipline}.",
       "Objectif du PER : {objectifs}.",
@@ -260,7 +260,7 @@ export const INSTRUCTIONS = {
   },
 
   'amenager-evaluation': {
-    role: "enseignant·e spécialisé·e dans l'école vaudoise, et tu aides une ou un collègue à aménager une évaluation",
+    role: "enseignant·e spécialisé·e dans l'{ecole}, et tu aides une ou un collègue à aménager une évaluation",
     contexte: [
       "Année : {niveau}. Discipline : {discipline}. Type : {type}.",
       "Objectif du PER : {objectifs}.",

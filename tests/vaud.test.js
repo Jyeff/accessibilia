@@ -237,6 +237,16 @@ describe('saisie gardée dans le navigateur', () => {
     assert.match(t([CHOIX.universels[0]]), /Aides pour toute la classe : Consigne dite/);
     assert.doesNotMatch(t([CHOIX.universels[0]]), /propose-en deux ou trois/);
   });
+  it('annonce l’année et l’âge des élèves dès le rôle', () => {
+    for (const m of slugs) {
+      const role = (niveau) => assembler(m, saisieFinale(m, { ...CHAMPS[m], niveau })).split('\n')[1];
+      assert.match(role('1P'), /école vaudoise, en 1P \(élèves de 4 à 5 ans\)[,.]/, m);
+      assert.match(role('8P'), /école vaudoise, en 8P \(élèves de 11 à 12 ans\)[,.]/, m);
+      assert.match(role('Classe multi-âges du cycle 2'), /école vaudoise, en classe multi-âges \(8 à 12 ans\)[,.]/, m);
+      assert.match(role(''), /école vaudoise,? /, m);
+      assert.doesNotMatch(role(''), /élèves de|non précisé/, m);
+    }
+  });
   it('reprend la durée précisée à la main', () => {
     const m = 'concevoir-seance';
     const t = assembler(m, saisieFinale(m, { ...CHAMPS[m], ...EX[m], duree: '__autre__', dureeAutre: ' 3 périodes ' }));

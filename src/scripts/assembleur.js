@@ -3,7 +3,7 @@
  * les tests les relisent.
  */
 import { INSTRUCTIONS, SOCLE_CUA, cuaSelonCycle, CADRES, regleEvaluation, REGLES_COMMUNES, REGLES_REDACTION, REGLE_DOCUMENTS, REGLE_BALISES, SUITE_BALISES, REGLE_PLANIFICATION, REGLE_MOYEN, planAnnonce, regleNiveauxFls } from '../data/instructions.js';
-import { objectifsPour } from '../data/per.js';
+import { objectifsPour, classeAvecAge } from '../data/per.js';
 import { documentsAJoindre } from '../data/documents.js';
 import { moyenOfficiel } from '../data/moyens.js';
 
@@ -46,6 +46,7 @@ export function assembler(module, saisie) {
     regle_annee: regleEvaluation(saisie.niveau),
     plan_annonce: planAnnonce(saisie.annonce),
     regle_niveaux: regleNiveauxFls(saisie.niveau_oral, saisie.niveau_ecrit),
+    ecole: ['école vaudoise', classeAvecAge(saisie.niveau)].filter(Boolean).join(', '),
     objectifs: texteObjectifs(saisie.niveau, saisie.discipline, saisie.codes),
     documents: docs.map((d) => `${titreCourt(d.titre)}, ${d.pages}`).join(' ; '),
   };
